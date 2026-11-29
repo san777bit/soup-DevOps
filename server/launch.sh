@@ -57,7 +57,8 @@ for ((i = 0; i < NUM_GPUS; i++)); do
   p=$((BASE_PORT + i))
   log "starting replica $i on GPU $i, port $p"
   # shellcheck disable=SC2086
-  CUDA_VISIBLE_DEVICES=$i nohup vllm serve "$MODEL_DIR" \
+  # setsid: the servers outlive the notebook cell / shell that started them
+  CUDA_VISIBLE_DEVICES=$i setsid nohup vllm serve "$MODEL_DIR" \
     --served-model-name "$SERVED_MODEL" --host 127.0.0.1 --port "$p" \
     --dtype half --gpu-memory-utilization "$GPU_MEM_UTIL" --max-model-len "$MAX_MODEL_LEN" \
     $VLLM_EXTRA_ARGS \
@@ -67,7 +68,7 @@ done
 
 # ---- 4. router (answers 503 on /health until all replicas are ready) ----
 log "starting router on :$PORT -> $BACKENDS"
-SERVED_MODEL="$SERVED_MODEL" nohup python "$HERE/router.py" --port "$PORT" --backends "$BACKENDS" \
+SERVED_MODEL="$SERVED_MODEL" setsid nohup python "$HERE/router.py" --port "$PORT" --backends "$BACKENDS" \
   > "$LOG_DIR/router.log" 2>&1 &
 
 until curl -sf "http://127.0.0.1:$PORT/health" > /dev/null; do

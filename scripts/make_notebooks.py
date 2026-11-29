@@ -122,9 +122,91 @@ cd /kaggle/working/soup && cat results/T4_MATRIX.md && tar czf /kaggle/working/t
 ]
 
 
+FULL_RUN = [
+    ("markdown", """
+# Full contest run of one configuration
+
+Settings: **GPU T4 x2**, Internet On. Inputs: contest kit, wheels dataset (optional), weights dataset (optional).
+One run ≈ 10 min start + 5 min quality + 25 min loadgen. Results go to `/kaggle/working/out/<TAG>` and
+`/kaggle/working/<TAG>.tgz`; copy them into `results/` of the repository.
+Edit the configuration cell, then Run All. To try another variant in the same session: run the last
+cell (stops replicas, router and the GPU logger), change `TAG` and the config, run from the config cell again.
+"""),
+    ("code", f"""
+%%bash
+set -euo pipefail
+cd /kaggle/working
+[ -d soup ] && git -C soup pull -q || git clone -q --depth 1 {REPO_URL} soup
+git -C soup log --oneline -1
+pip install -q pyarrow transformers huggingface_hub aiohttp
+"""),
+    ("code", """
+# ---- configuration of this run: everything is passed to server/launch.sh and router.py as env vars ----
+CFG = {
+    "TAG": "h1-awq-dp2",
+    "MODEL_REPO": "Qwen/Qwen3-8B-AWQ",
+    "MODEL_REV": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "MODEL_DIR": "/tmp/models/Qwen3-8B-AWQ",   # or a folder inside an attached weights dataset
+    "NUM_GPUS": "2",
+    "GPU_MEM_UTIL": "0.92",
+    "MAX_MODEL_LEN": "8192",
+    # JSON values must not contain spaces: VLLM_EXTRA_ARGS is word-split by the shell
+    "VLLM_EXTRA_ARGS": "",
+    "ROUTER_SLACK": "4",
+    "ROUTER_MAX_INFLIGHT": "0",
+}
+with open("/kaggle/working/run.env", "w") as f:
+    for k, v in CFG.items():
+        f.write(f"{k}='{v}'\\n")
+print(open("/kaggle/working/run.env").read())
+"""),
+    ("code", """
+%%bash
+# start: install (offline if a wheels dataset is attached), weights, two replicas, router. Prints the start time.
+set -a; source /kaggle/working/run.env; set +a
+mkdir -p /kaggle/working/out/$TAG
+time bash /kaggle/working/soup/server/launch.sh 2>&1 | tee /kaggle/working/out/$TAG/launch.txt
+"""),
+    ("code", f"""
+%%bash
+set -a; source /kaggle/working/run.env; set +a
+cd /kaggle/working/out/$TAG
+{FIND_KIT}
+setsid nohup nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used \\
+  --format=csv,noheader,nounits -l 1 > gpu.csv 2>/dev/null &
+time python "$KIT/quality.py" --out quality.json 2>&1 | tail -5
+"""),
+    ("code", f"""
+%%bash
+# ~25 min: S3, S1, S2, S4. Every loadgen line gets a unix timestamp so GPU load can be split by scenario.
+set -a; source /kaggle/working/run.env; set +a
+cd /kaggle/working/out/$TAG
+{FIND_KIT}
+python -u "$KIT/loadgen.py" --out run.json 2>&1 | while IFS= read -r l; do printf '%s %s\\n' "$(date +%s.%N)" "$l"; done | tee loadgen.log
+"""),
+    ("code", f"""
+%%bash
+set -a; source /kaggle/working/run.env; set +a
+cd /kaggle/working/out/$TAG
+{FIND_KIT}
+python "$KIT/score.py" --run run.json --quality quality.json | tee score.txt
+python /kaggle/working/soup/scripts/gpu_util.py --smi gpu.csv --log loadgen.log --json gpu_util.json | tee -a score.txt
+curl -s localhost:8000/router/stats > router_stats.json; cat router_stats.json; echo
+cp /kaggle/working/run.env . ; cp -r /tmp/serve_logs ./serve_logs 2>/dev/null || true
+cd /kaggle/working/out && tar czf /kaggle/working/$TAG.tgz $TAG && ls -la /kaggle/working/$TAG.tgz
+"""),
+    ("code", """
+%%bash
+# stop everything before the next variant
+pkill -f "vllm serve" || true; pkill -f "server/router.py" || true; pkill -f "nvidia-smi --query-gpu" || true
+sleep 15; nvidia-smi --query-gpu=index,memory.used --format=csv
+"""),
+]
+
+
 def main():
     for name, cells in [("prepare_wheels", PREPARE_WHEELS), ("prepare_weights", PREPARE_WEIGHTS),
-                        ("day1_t4_matrix", DAY1)]:
+                        ("day1_t4_matrix", DAY1), ("full_run", FULL_RUN)]:
         p = ROOT / "notebooks" / f"{name}.ipynb"
         p.write_text(json.dumps(nb(cells), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print("wrote", p.relative_to(ROOT))
