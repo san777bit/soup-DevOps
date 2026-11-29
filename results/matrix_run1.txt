@@ -1,0 +1,85 @@
+env: {'nvidia_smi': 'Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB', 'vllm': '0.34.0', 'torch': '2.14.0+cu130 13.0'}
+
+=== [1/12] fp16-tp2: kit baseline settings
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  5.13it/s]Fetching 12 files:  42%|████▏     | 5/12 [00:00<00:00, 16.72it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:07<00:06,  1.31s/it]Fetching 12 files:  67%|██████▋   | 8/12 [00:19<00:05,  1.31s/it]Fetching 12 files:  75%|███████▌  | 9/12 [00:52<00:26,  8.77s/it]Fetching 12 files:  83%|████████▎ | 10/12 [01:12<00:22, 11.05s/it]Fetching 12 files: 100%|██████████| 12/12 [01:12<00:00,  7.06s/it]Fetching 12 files: 100%|██████████| 12/12 [01:18<00:00,  6.55s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.06286296000007496 s, tpot 33.07319190410937 ms
+  S1-like: 128.50992169411774 ms p50, 211 tok/s
+  S2-like: all 64 done in 222.1 s
+
+=== [2/12] awq: official 4-bit AWQ, one GPU
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  5.21it/s]Fetching 9 files:  44%|████▍     | 4/9 [00:00<00:00, 15.69it/s]Fetching 9 files:  67%|██████▋   | 6/9 [00:00<00:00, 13.50it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:05<00:01,  1.03s/it]Fetching 9 files: 100%|██████████| 9/9 [00:29<00:00,  5.94s/it]Fetching 9 files: 100%|██████████| 9/9 [00:29<00:00,  3.28s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.04254476100004467 s, tpot 26.08852114872785 ms
+  S1-like: 100.42550994901956 ms p50, 131 tok/s
+  S2-like: all 32 done in 204.7 s
+
+=== [3/12] awq-kv8: fp8 KV cache on Turing?
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 413.92it/s]
+  ERROR: did not start:   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines |     wait_for_engine_startup( |     ~~~~~~~~~~~~~~~~~~~~~~~^ |         handshake_socket, |         ^^^^^^^^^^^^^^^^^ |     ...<4 lines>... |         launch, |         ^^^^^^^ |     ) |     ^ |   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1477
+
+=== [4/12] awq-eager: cost of no CUDA graphs
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 425.37it/s]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.1156637149999824 s, tpot 56.14089557142873 ms
+  S1-like: 100.61206360784377 ms p50, 130 tok/s
+  S2-like: all 32 done in 204.3 s
+
+=== [5/12] awq-tp2: S3 latency vs single GPU
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 380.45it/s]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.04319287299995267 s, tpot 14.182920315068937 ms
+  S1-like: 99.17836355686329 ms p50, 259 tok/s
+  S2-like: all 64 done in 221.5 s
+
+=== [6/12] awq-ngram: 
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 421.89it/s]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.04168519399991055 s, tpot 25.517551604696354 ms
+  S1-like: 125.05102879999957 ms p50, 96 tok/s
+  S2-like: all 32 done in 222.8 s
+
+=== [7/12] awq-draft06: 
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 413.77it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  6.64it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00,  6.48it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:01<00:00,  4.40it/s]Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  1.37it/s]Fetching 7 files: 100%|██████████| 7/7 [00:03<00:00,  2.01it/s]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.12968696799998725 s, tpot 21.57636948532247 ms
+  S1-like: 144.56609398823596 ms p50, 85 tok/s
+  S2-like: all 32 done in 279.5 s
+
+=== [8/12] awq-draft17: 
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 422.58it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:00,  9.83it/s]Fetching 9 files:  22%|██▏       | 2/9 [00:00<00:00,  9.83it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:00<00:00,  8.62it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:05<00:00,  1.12it/s]Fetching 9 files: 100%|██████████| 9/9 [00:08<00:00,  1.50s/it]Fetching 9 files: 100%|██████████| 9/9 [00:08<00:00,  1.02it/s]
+  ERROR: did not start:   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines |     wait_for_engine_startup( |     ~~~~~~~~~~~~~~~~~~~~~~~^ |         handshake_socket, |         ^^^^^^^^^^^^^^^^^ |     ...<4 lines>... |         launch, |         ^^^^^^^ |     ) |     ^ |   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1477
+
+=== [9/12] awq-eagle3: allowed by organisers (lossless verification, head trained on ShareGPT + ultrachat train_sft)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 401.30it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  4.08it/s]Fetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  9.34it/s]Fetching 4 files: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.07770002300003398 s, tpot 16.50287559686969 ms
+  S1-like: 61.10277235686368 ms p50, 171 tok/s
+  S2-like: all 32 done in 201.5 s
+
+=== [10/12] w4a16: compressed-tensors GPTQ int4
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:00<00:01,  6.48it/s]Fetching 11 files:  18%|█▊        | 2/11 [00:00<00:01,  7.06it/s]Fetching 11 files:  64%|██████▎   | 7/11 [00:00<00:00, 14.87it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:00<00:00, 13.41it/s]Fetching 11 files:  91%|█████████ | 10/11 [00:20<00:00, 13.41it/s]Fetching 11 files: 100%|██████████| 11/11 [00:28<00:00,  4.32s/it]Fetching 11 files: 100%|██████████| 11/11 [00:28<00:00,  2.56s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.042114822000257846 s, tpot 26.029533091977456 ms
+  S1-like: 100.34367387843125 ms p50, 131 tok/s
+  S2-like: all 32 done in 204.7 s
+
+=== [11/12] gptq8: community GPTQ int8
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:   8%|▊         | 1/13 [00:00<00:03,  3.38it/s]Fetching 13 files:  23%|██▎       | 3/13 [00:00<00:01,  8.50it/s]Fetching 13 files:  38%|███▊      | 5/13 [00:00<00:00, 10.40it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 14.86it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:01<00:00,  6.54it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:19<00:00,  6.54it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:22<00:08,  4.16s/it]Fetching 13 files:  92%|█████████▏| 12/13 [00:41<00:07,  7.39s/it]Fetching 13 files: 100%|██████████| 13/13 [00:41<00:00,  3.19s/it]
+  api: {'chat_nonstream_64': False, 'no_think_tag': True, 'chat_stream_usage_64': False, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft None s, tpot None ms
+  S1-like: None ms p50, 0 tok/s
+  S2-like: all 32 done in 0.1 s
+
+=== [12/12] w8a8: int8 activations: INT8 tensor cores on SM75?
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:00<00:01,  3.49it/s]Fetching 5 files:  80%|████████  | 4/5 [00:01<00:00,  3.30it/s]Fetching 5 files: 100%|██████████| 5/5 [00:37<00:00, 10.34s/it]Fetching 5 files: 100%|██████████| 5/5 [00:37<00:00,  7.51s/it]
+  api: {'chat_nonstream_64': False, 'no_think_tag': True, 'chat_stream_usage_64': False, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft None s, tpot None ms
+  S1-like: None ms p50, 0 tok/s
+  S2-like: all 32 done in 0.1 s
+
+report: /kaggle/working/soup/results/T4_MATRIX.md

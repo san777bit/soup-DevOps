@@ -72,7 +72,7 @@ MODELS = {  # name: (repo, revision); edit after the day-1 matrix
 for name, (repo, rev) in MODELS.items():
     t = time.time()
     snapshot_download(repo, revision=rev, local_dir=f"/kaggle/working/weights/{name}",
-                      allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.py"])
+                      allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.py", "*.jinja"])
     with open(f"/kaggle/working/weights/{name}/SOURCE.txt", "w") as f:
         f.write(f"https://huggingface.co/{repo} revision {rev}\\n")
     print(name, f"{time.time() - t:.0f}s")

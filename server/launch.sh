@@ -47,7 +47,7 @@ if [[ ! -f "$MODEL_DIR/config.json" ]]; then
 import os
 from huggingface_hub import snapshot_download
 snapshot_download(os.environ["MODEL_REPO"], revision=os.environ["MODEL_REV"], local_dir=os.environ["MODEL_DIR"],
-                  allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model"])
+                  allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.jinja"])
 EOF
 fi
 

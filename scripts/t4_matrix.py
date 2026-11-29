@@ -140,7 +140,7 @@ def download(repo_rev: tuple[str, str], models_dir: Path, dry: bool) -> str:
     from huggingface_hub import snapshot_download
     dst = models_dir / repo.replace("/", "__")
     snapshot_download(repo, revision=rev, local_dir=str(dst),
-                      allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.py"])
+                      allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.py", "*.jinja"])
     return str(dst)
 
 
