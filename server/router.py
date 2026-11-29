@@ -1,0 +1,272 @@
+"""OpenAI-compatible router in front of N engine replicas (one per GPU).
+
+- Prefix affinity: requests of one dialog (same system prompt + first user message)
+  stick to the same replica so its prefix cache is reused.
+- Load balance: a new dialog goes to the least loaded replica; a sticky dialog moves
+  away only when its replica is ahead of the least loaded one by more than --slack.
+- Admission: optional per-replica in-flight limit; when all replicas are full the
+  router answers 429 with Retry-After (not an error for the load generator).
+- Streaming is passed through chunk by chunk, request bodies are forwarded unchanged.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import logging
+import os
+import time
+from collections import OrderedDict
+
+from aiohttp import ClientConnectorError, ClientSession, ClientTimeout, TCPConnector, web
+
+log = logging.getLogger("router")
+
+SERVED_MODEL = os.environ.get("SERVED_MODEL", "qwen3-8b")
+HEALTH_TASK = web.AppKey("health_task", asyncio.Task)
+
+
+class Backend:
+    __slots__ = ("idx", "url", "inflight", "healthy", "fails", "total", "errors")
+
+    def __init__(self, idx: int, url: str):
+        self.idx = idx
+        self.url = url.rstrip("/")
+        self.inflight = 0
+        self.healthy = False
+        self.fails = 0
+        self.total = 0
+        self.errors = 0
+
+
+def affinity_key(body: dict) -> str | None:
+    """System prompt + first user message for chat; prompt head for completions."""
+    parts: list[str] = []
+    msgs = body.get("messages")
+    if isinstance(msgs, list) and msgs:
+        for m in msgs:
+            if not isinstance(m, dict):
+                continue
+            role = m.get("role")
+            content = m.get("content")
+            if not isinstance(content, str):
+                content = json.dumps(content, sort_keys=True, ensure_ascii=False)
+            if role == "system":
+                parts.append("s:" + content)
+            elif role == "user":
+                parts.append("u:" + content)
+                break
+    else:
+        prompt = body.get("prompt")
+        if isinstance(prompt, str):
+            parts.append("p:" + prompt[:4096])
+    if not parts:
+        return None
+    return hashlib.blake2b("\x00".join(parts).encode(), digest_size=16).hexdigest()
+
+
+class Router:
+    def __init__(self, urls: list[str], slack: int, max_inflight: int, retry_after: int,
+                 sticky_cap: int = 100_000):
+        self.backends = [Backend(i, u) for i, u in enumerate(urls)]
+        self.slack = slack
+        self.max_inflight = max_inflight  # 0 = unlimited
+        self.retry_after = retry_after
+        self.sticky: OrderedDict[str, int] = OrderedDict()
+        self.sticky_cap = sticky_cap
+        self.rejected = 0
+        self.sticky_hits = 0
+        self.sticky_moves = 0
+        self.session: ClientSession | None = None
+
+    # ---------- scheduling ----------
+    def _full(self, b: Backend) -> bool:
+        return self.max_inflight > 0 and b.inflight >= self.max_inflight
+
+    def pick(self, key: str | None, exclude: set[int]) -> Backend | None:
+        """Choose a backend and reserve a slot on it (synchronously, no await)."""
+        cands = [b for b in self.backends if b.idx not in exclude and b.healthy]
+        if not cands:  # nothing known healthy (startup / health glitch): try anyway
+            cands = [b for b in self.backends if b.idx not in exclude]
+        if not cands:
+            return None
+        least = min(cands, key=lambda b: (b.inflight, b.total))
+        chosen = least
+        if key is not None:
+            idx = self.sticky.get(key)
+            if idx is not None:
+                b = self.backends[idx]
+                if b in cands and not self._full(b) and b.inflight - least.inflight <= self.slack:
+                    chosen = b
+                    self.sticky_hits += 1
+                else:
+                    self.sticky_moves += 1
+            self.sticky[key] = chosen.idx
+            self.sticky.move_to_end(key)
+            if len(self.sticky) > self.sticky_cap:
+                self.sticky.popitem(last=False)
+        if self._full(chosen):
+            return None
+        chosen.inflight += 1
+        chosen.total += 1
+        return chosen
+
+    # ---------- handlers ----------
+    def _too_busy(self) -> web.Response:
+        self.rejected += 1
+        return web.json_response(
+            {"error": {"message": "server busy, retry later", "type": "rate_limit", "code": 429}},
+            status=429, headers={"Retry-After": str(self.retry_after)})
+
+    async def proxy_post(self, request: web.Request) -> web.StreamResponse:
+        raw = await request.read()
+        try:
+            body = json.loads(raw)
+        except ValueError:
+            body = {}
+        key = affinity_key(body) if isinstance(body, dict) else None
+        path = request.path_qs
+        tried: set[int] = set()
+        while True:
+            b = self.pick(key, tried)
+            if b is None:
+                if tried:
+                    return web.json_response(
+                        {"error": {"message": "no backend available", "code": 503}}, status=503)
+                return self._too_busy()
+            try:
+                return await self._forward(request, b, path, raw)
+            except ClientConnectorError as e:  # nothing sent to the client yet: try another replica
+                log.warning("backend %s unreachable: %s", b.url, e)
+                b.healthy = False
+                b.errors += 1
+                tried.add(b.idx)
+            finally:
+                b.inflight -= 1
+
+    async def _forward(self, request: web.Request, b: Backend, path: str, raw: bytes) -> web.StreamResponse:
+        assert self.session is not None
+        async with self.session.post(b.url + path, data=raw,
+                                     headers={"Content-Type": "application/json"}) as r:
+            ctype = r.headers.get("Content-Type", "application/json")
+            if ctype.startswith("text/event-stream"):
+                resp = web.StreamResponse(status=r.status, headers={
+                    "Content-Type": ctype, "Cache-Control": "no-cache", "X-Backend": str(b.idx)})
+                await resp.prepare(request)
+                try:
+                    async for chunk in r.content.iter_any():
+                        await resp.write(chunk)
+                    await resp.write_eof()
+                except (ConnectionResetError, asyncio.CancelledError):
+                    # client went away: drop the upstream connection so the engine aborts the request
+                    r.close()
+                    raise
+                return resp
+            data = await r.read()
+            headers = {"X-Backend": str(b.idx)}
+            if "Retry-After" in r.headers:
+                headers["Retry-After"] = r.headers["Retry-After"]
+            return web.Response(body=data, status=r.status, content_type=ctype.split(";")[0],
+                                headers=headers)
+
+    async def health(self, request: web.Request) -> web.Response:
+        ok = all(b.healthy for b in self.backends)
+        return web.json_response({"status": "ok" if ok else "starting",
+                                  "backends": [b.healthy for b in self.backends]},
+                                 status=200 if ok else 503)
+
+    async def models(self, request: web.Request) -> web.Response:
+        assert self.session is not None
+        for b in self.backends:
+            if not b.healthy:
+                continue
+            try:
+                async with self.session.get(b.url + "/v1/models", timeout=ClientTimeout(total=5)) as r:
+                    if r.status == 200:
+                        return web.Response(body=await r.read(), content_type="application/json")
+            except Exception:  # noqa: BLE001 - fall through to the static answer
+                pass
+        return web.json_response({"object": "list", "data": [
+            {"id": SERVED_MODEL, "object": "model", "created": int(time.time()), "owned_by": "router"}]})
+
+    async def stats(self, request: web.Request) -> web.Response:
+        return web.json_response({
+            "backends": [{"url": b.url, "healthy": b.healthy, "inflight": b.inflight,
+                          "total": b.total, "errors": b.errors} for b in self.backends],
+            "sticky_size": len(self.sticky), "sticky_hits": self.sticky_hits,
+            "sticky_moves": self.sticky_moves, "rejected_429": self.rejected})
+
+    # ---------- lifecycle ----------
+    async def health_loop(self, interval: float = 2.0, fail_limit: int = 3) -> None:
+        assert self.session is not None
+        while True:
+            for b in self.backends:
+                try:
+                    async with self.session.get(b.url + "/health", timeout=ClientTimeout(total=5)) as r:
+                        good = r.status == 200
+                except ClientConnectorError:
+                    good, b.fails = False, fail_limit  # refused: down right now
+                except Exception:  # noqa: BLE001 - busy engine may answer slowly
+                    good = False
+                if good:
+                    if not b.healthy:
+                        log.info("backend %s healthy", b.url)
+                    b.healthy, b.fails = True, 0
+                else:
+                    b.fails += 1
+                    if b.fails >= fail_limit and b.healthy:
+                        log.warning("backend %s unhealthy", b.url)
+                        b.healthy = False
+            await asyncio.sleep(interval)
+
+    async def on_startup(self, app: web.Application) -> None:
+        self.session = ClientSession(connector=TCPConnector(limit=0, ttl_dns_cache=None),
+                                     timeout=ClientTimeout(total=None, sock_connect=5),
+                                     auto_decompress=False)
+        app[HEALTH_TASK] = asyncio.create_task(self.health_loop())
+
+    async def on_cleanup(self, app: web.Application) -> None:
+        app[HEALTH_TASK].cancel()
+        if self.session:
+            await self.session.close()
+
+
+def build_app(router: Router) -> web.Application:
+    app = web.Application(client_max_size=64 * 1024 * 1024)
+    app.router.add_post("/v1/chat/completions", router.proxy_post)
+    app.router.add_post("/v1/completions", router.proxy_post)
+    app.router.add_get("/v1/models", router.models)
+    app.router.add_get("/health", router.health)
+    app.router.add_get("/router/stats", router.stats)
+    app.on_startup.append(router.on_startup)
+    app.on_cleanup.append(router.on_cleanup)
+    return app
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
+    ap.add_argument("--backends", default=os.environ.get(
+        "BACKENDS", "http://127.0.0.1:8001,http://127.0.0.1:8002"))
+    ap.add_argument("--slack", type=int, default=int(os.environ.get("ROUTER_SLACK", 4)),
+                    help="how far a sticky replica may be ahead of the least loaded one")
+    ap.add_argument("--max-inflight", type=int, default=int(os.environ.get("ROUTER_MAX_INFLIGHT", 0)),
+                    help="per-replica in-flight limit, 0 = unlimited (no 429)")
+    ap.add_argument("--retry-after", type=int, default=1)
+    args = ap.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+    try:
+        import uvloop  # type: ignore[import-not-found]
+        uvloop.install()
+    except ImportError:
+        pass
+    router = Router([u for u in args.backends.split(",") if u], args.slack, args.max_inflight,
+                    args.retry_after)
+    web.run_app(build_app(router), host=args.host, port=args.port, access_log=None)
+
+
+if __name__ == "__main__":
+    main()
