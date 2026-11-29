@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO_URL = "https://github.com/OWNER/soup-devops-inference.git"  # set after the repo is created
+REPO_URL = "https://github.com/san777bit/soup-DevOps.git"
 
 FIND_WHEELS = 'WHEELS=$(dirname "$(find /kaggle/input -name "vllm-0.34.0*.whl" 2>/dev/null | head -1)" 2>/dev/null || true)'
 FIND_KIT = 'KIT=$(dirname "$(find /kaggle/input -name quality.py 2>/dev/null | head -1)")'
