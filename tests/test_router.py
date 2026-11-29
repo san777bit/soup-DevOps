@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "server"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 from mock_backend import MockBackend  # noqa: E402
-from router import Router, affinity_key, build_app  # noqa: E402
+from router import Router, affinity_key, build_app, new_input_chars  # noqa: E402
 
 SYS = {"role": "system", "content": "You are a plumber assistant."}
 
@@ -37,7 +37,7 @@ class Env:
 async def make_env():
     envs: list[Env] = []
 
-    async def _make(n=2, tpot=0.01, slack=4, max_inflight=0, dead=()):
+    async def _make(n=2, tpot=0.01, slack=4, max_inflight=0, dead=(), long_chars=0, long_conc=1):
         mocks, runners, urls = [], [], []
         for i in range(n):
             port = unused_port()
@@ -46,7 +46,8 @@ async def make_env():
             mocks.append(m)
             if i not in dead:
                 runners.append(await _serve(m.app(), port))
-        router = Router(urls, slack=slack, max_inflight=max_inflight, retry_after=1)
+        router = Router(urls, slack=slack, max_inflight=max_inflight, retry_after=1,
+                        long_chars=long_chars, long_concurrency=long_conc)
         rport = unused_port()
         runners.append(await _serve(build_app(router), rport))
         env = Env(mocks, router, f"http://127.0.0.1:{rport}", runners)
@@ -210,6 +211,36 @@ async def test_failover_to_live_replica(make_env):
             b, text, usage, *_ = await stream_chat(s, env.url, [{"role": "user", "content": f"q{i}"}], n=3)
             assert b == 1 and usage["completion_tokens"] == 3
     assert env.router.backends[0].healthy is False
+
+
+def test_new_input_chars_is_last_user_message():
+    hist = [SYS, {"role": "user", "content": "x" * 3000}, {"role": "assistant", "content": "y" * 5000},
+            {"role": "user", "content": "short"}]
+    assert new_input_chars({"messages": hist}) == 5
+    assert new_input_chars({"messages": [{"role": "user", "content": "d" * 9000}]}) == 9000
+    assert new_input_chars({"prompt": "abc"}) == 3
+    assert new_input_chars({}) == 0
+
+
+async def test_long_gate_serialises_long_requests_fifo(make_env):
+    env = await make_env(n=1, tpot=0.02, long_chars=1000, long_conc=1)
+    done: list[tuple[str, float]] = []
+    async with aiohttp.ClientSession() as s:
+        async def one(tag, content, n):
+            t0 = time.perf_counter()
+            await stream_chat(s, env.url, [{"role": "user", "content": content}], n=n)
+            done.append((tag, time.perf_counter() - t0))
+        longs = []
+        for i in range(4):  # arrive in a known order
+            longs.append(asyncio.create_task(one(f"L{i}", f"{i}" + "d" * 2000, 30)))
+            await asyncio.sleep(0.05)
+        short = asyncio.create_task(one("S", "hi", 3))
+        await asyncio.gather(*longs, short)
+    order = [t for t, _ in done]
+    assert order[0] == "S"                        # short request bypasses the queue
+    assert order[1:] == ["L0", "L1", "L2", "L3"]  # long ones complete one by one, FIFO
+    assert env.mocks[0].max_inflight_seen == 2    # one long + the short at most
+    assert env.router.long_total == 4 and env.router.long_waiting == 0
 
 
 async def test_client_disconnect_aborts_upstream(make_env):

@@ -66,9 +66,23 @@ def affinity_key(body: dict) -> str | None:
     return hashlib.blake2b("\x00".join(parts).encode(), digest_size=16).hexdigest()
 
 
+def new_input_chars(body: dict) -> int:
+    """Length of the part of the prompt that is not already in the prefix cache: the last user message
+    (earlier turns of a dialog were prefilled before) or the whole completions prompt."""
+    msgs = body.get("messages")
+    if isinstance(msgs, list):
+        for m in reversed(msgs):
+            if isinstance(m, dict) and m.get("role") == "user":
+                c = m.get("content")
+                return len(c) if isinstance(c, str) else len(json.dumps(c))
+        return 0
+    prompt = body.get("prompt")
+    return len(prompt) if isinstance(prompt, str) else 0
+
+
 class Router:
     def __init__(self, urls: list[str], slack: int, max_inflight: int, retry_after: int,
-                 sticky_cap: int = 100_000):
+                 sticky_cap: int = 100_000, long_chars: int = 0, long_concurrency: int = 1):
         self.backends = [Backend(i, u) for i, u in enumerate(urls)]
         self.slack = slack
         self.max_inflight = max_inflight  # 0 = unlimited
@@ -78,6 +92,13 @@ class Router:
         self.rejected = 0
         self.sticky_hits = 0
         self.sticky_moves = 0
+        # Long-prefill gate: at most `long_concurrency` requests with a long new input run at once, FIFO,
+        # each held until its answer is complete. A burst of long prompts then finishes one after another
+        # instead of all at the end (their decode steps no longer share every step with others' prefill).
+        self.long_chars = long_chars  # 0 = gate off
+        self.long_sem = asyncio.Semaphore(max(1, long_concurrency))
+        self.long_waiting = 0
+        self.long_total = 0
         self.session: ClientSession | None = None
 
     # ---------- scheduling ----------
@@ -125,7 +146,23 @@ class Router:
             body = json.loads(raw)
         except ValueError:
             body = {}
-        key = affinity_key(body) if isinstance(body, dict) else None
+        if not isinstance(body, dict):
+            body = {}
+        if self.long_chars and new_input_chars(body) >= self.long_chars:
+            self.long_total += 1
+            self.long_waiting += 1
+            try:
+                await self.long_sem.acquire()
+            finally:
+                self.long_waiting -= 1
+            try:
+                return await self._route(request, body, raw)
+            finally:
+                self.long_sem.release()
+        return await self._route(request, body, raw)
+
+    async def _route(self, request: web.Request, body: dict, raw: bytes) -> web.StreamResponse:
+        key = affinity_key(body)
         path = request.path_qs
         tried: set[int] = set()
         while True:
@@ -195,7 +232,8 @@ class Router:
             "backends": [{"url": b.url, "healthy": b.healthy, "inflight": b.inflight,
                           "total": b.total, "errors": b.errors} for b in self.backends],
             "sticky_size": len(self.sticky), "sticky_hits": self.sticky_hits,
-            "sticky_moves": self.sticky_moves, "rejected_429": self.rejected})
+            "sticky_moves": self.sticky_moves, "rejected_429": self.rejected,
+            "long_gate": {"chars": self.long_chars, "total": self.long_total, "waiting": self.long_waiting}})
 
     # ---------- lifecycle ----------
     async def health_loop(self, interval: float = 2.0, fail_limit: int = 3) -> None:
@@ -255,6 +293,11 @@ def main() -> None:
     ap.add_argument("--max-inflight", type=int, default=int(os.environ.get("ROUTER_MAX_INFLIGHT", 0)),
                     help="per-replica in-flight limit, 0 = unlimited (no 429)")
     ap.add_argument("--retry-after", type=int, default=1)
+    ap.add_argument("--long-chars", type=int, default=int(os.environ.get("ROUTER_LONG_CHARS", 0)),
+                    help="new-input length (chars) from which a request goes through the long-prefill gate; 0 = off")
+    ap.add_argument("--long-concurrency", type=int,
+                    default=int(os.environ.get("ROUTER_LONG_CONCURRENCY", 1)),
+                    help="how many long-input requests may run at once")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -264,7 +307,7 @@ def main() -> None:
     except ImportError:
         pass
     router = Router([u for u in args.backends.split(",") if u], args.slack, args.max_inflight,
-                    args.retry_after)
+                    args.retry_after, long_chars=args.long_chars, long_concurrency=args.long_concurrency)
     web.run_app(build_app(router), host=args.host, port=args.port, access_log=None)
 
 
