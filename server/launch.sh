@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One command in a clean Kaggle notebook with GPU T4 x2:  bash server/launch.sh  -> http://localhost:8000
-# Two engine replicas (one per GPU) behind the prefix-affinity router.
+# Engine replicas behind the router: GPUS_PER_REPLICA=1 -> one replica per GPU (data parallel),
+# GPUS_PER_REPLICA=2 -> one tensor-parallel replica over both GPUs.
 # Everything is configurable through env vars, so experiments do not need code edits.
 set -euo pipefail
 
@@ -8,6 +9,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORT="${PORT:-8000}"
 BASE_PORT="${BASE_PORT:-8001}"
 NUM_GPUS="${NUM_GPUS:-2}"
+GPUS_PER_REPLICA="${GPUS_PER_REPLICA:-1}"
+# speculative decoding: optional draft/head weights and the vLLM --speculative-config JSON;
+# "{DRAFT_DIR}" inside SPEC_CONFIG is replaced by the downloaded draft path
+DRAFT_REPO="${DRAFT_REPO:-}"
+DRAFT_REV="${DRAFT_REV:-main}"
+DRAFT_DIR="${DRAFT_DIR:-/tmp/models/draft}"
+SPEC_CONFIG="${SPEC_CONFIG:-}"
 SERVED_MODEL="${SERVED_MODEL:-qwen3-8b}"
 MODEL_DIR="${MODEL_DIR:-/tmp/models/Qwen3-8B}"
 MODEL_REPO="${MODEL_REPO:-Qwen/Qwen3-8B}"
@@ -41,28 +49,39 @@ fi
 python -c "import aiohttp" 2>/dev/null || pip install -q aiohttp
 
 # ---- 2. weights ----
-if [[ ! -f "$MODEL_DIR/config.json" ]]; then
-  log "downloading $MODEL_REPO@$MODEL_REV -> $MODEL_DIR"
-  MODEL_DIR="$MODEL_DIR" MODEL_REPO="$MODEL_REPO" MODEL_REV="$MODEL_REV" python - <<'EOF'
+fetch() {  # repo rev dir
+  [[ -f "$3/config.json" ]] && return 0
+  log "downloading $1@$2 -> $3"
+  REPO="$1" REV="$2" DST="$3" python - <<'EOF'
 import os
 from huggingface_hub import snapshot_download
-snapshot_download(os.environ["MODEL_REPO"], revision=os.environ["MODEL_REV"], local_dir=os.environ["MODEL_DIR"],
+snapshot_download(os.environ["REPO"], revision=os.environ["REV"], local_dir=os.environ["DST"],
                   allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "*.model", "*.jinja"])
 EOF
-fi
+}
+fetch "$MODEL_REPO" "$MODEL_REV" "$MODEL_DIR"
+[[ -n "$DRAFT_REPO" ]] && fetch "$DRAFT_REPO" "$DRAFT_REV" "$DRAFT_DIR"
+SPEC_ARGS=()
+[[ -n "$SPEC_CONFIG" ]] && SPEC_ARGS=(--speculative-config "${SPEC_CONFIG//\{DRAFT_DIR\}/$DRAFT_DIR}")
 
 # ---- 3. replicas ----
 BACKENDS=""
-for ((i = 0; i < NUM_GPUS; i++)); do
+PIDS=()
+NUM_REPLICAS=$((NUM_GPUS / GPUS_PER_REPLICA))
+TP_ARGS=()
+(( GPUS_PER_REPLICA > 1 )) && TP_ARGS=(--tensor-parallel-size "$GPUS_PER_REPLICA")
+for ((i = 0; i < NUM_REPLICAS; i++)); do
   p=$((BASE_PORT + i))
-  log "starting replica $i on GPU $i, port $p"
-  # shellcheck disable=SC2086
+  devs=$(seq -s, $((i * GPUS_PER_REPLICA)) $(((i + 1) * GPUS_PER_REPLICA - 1)))
+  log "starting replica $i on GPU $devs, port $p"
   # setsid: the servers outlive the notebook cell / shell that started them
-  CUDA_VISIBLE_DEVICES=$i setsid nohup vllm serve "$MODEL_DIR" \
+  # shellcheck disable=SC2086
+  CUDA_VISIBLE_DEVICES=$devs setsid nohup vllm serve "$MODEL_DIR" \
     --served-model-name "$SERVED_MODEL" --host 127.0.0.1 --port "$p" \
     --dtype half --gpu-memory-utilization "$GPU_MEM_UTIL" --max-model-len "$MAX_MODEL_LEN" \
-    $VLLM_EXTRA_ARGS \
+    "${TP_ARGS[@]}" "${SPEC_ARGS[@]}" $VLLM_EXTRA_ARGS \
     > "$LOG_DIR/replica$i.log" 2>&1 &
+  PIDS+=($!)
   BACKENDS+="${BACKENDS:+,}http://127.0.0.1:$p"
 done
 
@@ -72,6 +91,11 @@ SERVED_MODEL="$SERVED_MODEL" setsid nohup python "$HERE/router.py" --port "$PORT
   > "$LOG_DIR/router.log" 2>&1 &
 
 until curl -sf "http://127.0.0.1:$PORT/health" > /dev/null; do
+  for pid in "${PIDS[@]}"; do
+    if ! kill -0 "$pid" 2>/dev/null; then
+      log "a replica exited during startup, last logs:"; tail -n 30 "$LOG_DIR"/replica*.log; exit 1
+    fi
+  done
   if (( $(date +%s) - t0 > READY_TIMEOUT_S )); then
     log "not ready after ${READY_TIMEOUT_S}s, last replica logs:"; tail -n 30 "$LOG_DIR"/replica*.log; exit 1
   fi
