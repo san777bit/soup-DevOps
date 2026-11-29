@@ -23,6 +23,7 @@ import asyncio
 import base64
 import json
 import os
+import re
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -37,8 +38,19 @@ KERNEL_FILE = HOME / "jupyter_kernel.json"
 
 
 # ---------------------------------------------------------------- config
+def pick_url(text: str) -> str:
+    """Kaggle shows 'Colab Compatible URL: ...' and 'VSCode Compatible URL: .../proxy' (token in the path).
+    The VSCode one is a plain Jupyter server root, so prefer it; otherwise take the first URL in the text."""
+    urls = re.findall(r"https?://\S+", text)
+    for line in text.splitlines():
+        if line.lower().startswith("vscode") and re.search(r"https?://\S+", line):
+            return re.search(r"https?://\S+", line).group(0)
+    return urls[0] if urls else text.strip()
+
+
 def server() -> tuple[str, str | None]:
-    raw = os.environ.get("KAGGLE_JUPYTER_URL") or (URL_FILE.read_text().strip() if URL_FILE.exists() else "")
+    raw = os.environ.get("KAGGLE_JUPYTER_URL") or (URL_FILE.read_text() if URL_FILE.exists() else "")
+    raw = pick_url(raw)
     if not raw:
         sys.exit(f"no server: set KAGGLE_JUPYTER_URL or put the URL into {URL_FILE}")
     u = urlsplit(raw)
@@ -195,6 +207,8 @@ async def ping() -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # remote output is UTF-8 (progress bars etc.), Windows consoles are not
+        stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ping")
