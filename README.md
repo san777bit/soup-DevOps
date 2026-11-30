@@ -1,4 +1,4 @@
-# Qwen3-8B inference on 2× T4: data-parallel replicas behind a prefix-affinity router
+# Qwen3-8B inference on 2× T4: tensor-parallel vLLM + EAGLE3 behind a scheduling router
 
 Solution for the Soup DevOps contest "Inference on two GPUs" (Kaggle GPU T4 x2).
 Status: **work in progress**. The hypothesis table below is filled in as measurements arrive.
@@ -6,15 +6,17 @@ Status: **work in progress**. The hypothesis table below is filled in as measure
 ## Approach
 
 ```
-loadgen -> :8000 router (aiohttp)  -- prefix affinity (system prompt + first user turn) -> replica
-                                    -- least-loaded for new dialogs, optional 429 + Retry-After
-           :8001 vLLM replica, GPU 0 (Qwen3-8B, quantised to fit one T4)
-           :8002 vLLM replica, GPU 1
+loadgen -> :8000 router (aiohttp) -- long-prefill gate: <= K requests with a long new input at once, FIFO
+                                  -- (data-parallel mode: prefix affinity + least-loaded over replicas)
+           :8001 vLLM, tensor parallel over GPU 0 + GPU 1, EAGLE3 speculative decoding
 ```
 
-Why: the T4s have no NVLink, so tensor parallelism pays a PCIe all-reduce on every layer.
-Two independent replicas double prefill/decode throughput and keep both cards busy; a 4- or 8-bit
-model fits one card with room for KV cache and also reads less memory per token (single-user latency).
+The first plan was two independent replicas (one quantised model per T4), assuming the PCIe all-reduce of
+tensor parallelism would dominate. Measurements refuted it (H1): on T4 one TP2 replica has the same throughput
+and half the per-token latency. EAGLE3 (lossless verification by Qwen3-8B) cuts single-user TPOT to ~9 ms and
+also speeds up batched decode. The router gate fixes the 64-long-prompt burst, where every decode step otherwise
+shares the GPUs with someone's prefill and all answers finish near the end. The DP mode stays in the router and
+`server/launch.sh` (`GPUS_PER_REPLICA=1`).
 
 ## Repository
 
