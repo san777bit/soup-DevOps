@@ -1,0 +1,1 @@
+{"backends": [{"url": "http://127.0.0.1:8001", "healthy": true, "inflight": 0, "total": 411, "errors": 0}], "sticky_size": 185, "sticky_hits": 226, "sticky_moves": 0, "rejected_429": 0, "long_gate": {"chars": 8000, "total": 64, "waiting": 0}}

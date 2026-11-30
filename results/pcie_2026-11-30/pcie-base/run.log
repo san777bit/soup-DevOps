@@ -1,0 +1,13 @@
+[12:53:36] pcie-base: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2)
+[12:55:44] pcie-base: +128s] ready
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        387    355     88.75       0     0.83/1.90            80/107             20.4
+    S2         64     39      3.90       0   165.42/308.05         105/172            167.5
+    S1: 88.75 good/min vs 54.50 for the baseline -> x1.63
+    S2: 3.90 good/min vs 3.30 for the baseline -> x1.18
+    errors E = 0.0%; quality: not checked
+    ! missing scenarios S3,S4: the score is computed without them and is not comparable
+    SCORE: +23.7 (pass threshold +20)
+    S1: GPU0 100%, GPU1 100%  ok
+    S2: GPU0 98%, GPU1 98%  ok
+[13:06:10] RUN DONE pcie-base

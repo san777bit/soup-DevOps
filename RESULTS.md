@@ -99,3 +99,22 @@ Raw: `results/tune_2026-11-30/`. Variants of fp16 + EAGLE3 + gate K=2, only the 
 
 More draft tokens are accepted (3.3 vs 2.4) but the extra verification work costs more than it saves:
 single-user TPOT does not move, batched decode in S1 slows down. 3 spec tokens and K=2 stay.
+
+## 2026-11-30 12:53 — PCIe / Turing tuning block (`scripts/pcie_block.sh`), same session
+
+Raw: `results/pcie_2026-11-30/`. Interconnect: `nvidia-smi topo -m` shows **PHB** (through the PCIe host bridge / CPU),
+CUDA P2P available both ways, GPU0→GPU1 copy **9.9 GB/s**. vLLM picks the `CUSTOM` all-reduce, then `PYNCCL`
+(NCCL 2.30.7); `SymmMem` is not available on SM 7.5.
+
+| variant (fp16 + EAGLE3 + gate K=2 unless noted) | S1 good/min | S2 good/min | S3 good/min | vs base |
+|---|---|---|---|---|
+| **base** (TP2, custom all-reduce, TRITON_ATTN) | **88.75** (TPOT p50 80 ms) | **3.9** | (6.4–6.6 earlier) | — |
+| NCCL only (`--disable-custom-all-reduce`) | 75.0 (TPOT p95 123 ms) | 3.9 | — | S1 −15 % |
+| `--attention-backend FLEX_ATTENTION` | 40.75 (TPOT p50 128 ms) | 2.3 | — | S1 −54 %, S2 −41 % |
+| PP2, no speculation | 35.75 (TPOT p50 182 ms) | 2.5 | 1.6 (TPOT 62 ms) | everything far worse |
+| PP2 + EAGLE3 | — | — | — | does not start: 0.24 GiB left for KV cache |
+
+All three engine defaults that matter here are already the best choice on this hardware: vLLM's custom all-reduce
+over P2P beats NCCL, Triton attention beats Flex attention, tensor parallel beats pipeline parallel even for the
+batched scenarios (with 2 stages the pipeline is half idle unless the batch is split into micro-batches,
+and every token still crosses PCIe once per step).

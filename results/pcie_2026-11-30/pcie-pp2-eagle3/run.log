@@ -1,0 +1,28 @@
+[14:00:17] pcie-pp2-eagle3: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 PARALLEL=pp)
+[14:03:50] pcie-pp2-eagle3: launch FAILED
+      File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 729, in __init__
+        with launch_core_engines(
+             ~~~~~~~~~~~~~~~~~~~^
+            vllm_config, executor_class, log_stats, addresses
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ) as engine_launch:
+        ^
+      File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
+        next(self.gen)
+        ~~~~^^^^^^^^^^
+      File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
+        wait_for_engine_startup(
+        ~~~~~~~~~~~~~~~~~~~~~~~^
+            handshake_socket,
+            ^^^^^^^^^^^^^^^^^
+        ...<4 lines>...
+            launch,
+            ^^^^^^^
+        )
+        ^
+      File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/utils.py", line 1477, in wait_for_engine_startup
+        raise RuntimeError(
+        ...<8 lines>...
+        )
+    RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[14:03:50] RUN DONE pcie-pp2-eagle3

@@ -1,0 +1,25 @@
+[12:53:08] setup
+[12:53:16] interconnect:
+    == nvidia-smi topo -m
+    	[4mGPU0	GPU1	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+    GPU0	 X 	PHB	0-3	0		N/A
+    GPU1	PHB	 X 	0-3	0		N/A
+    
+    Legend:
+    
+      X    = Self
+      SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+      NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+      PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+      PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+      PIX  = Connection traversing at most a single PCIe bridge
+      NV#  = Connection traversing a bonded set of # NVLinks
+    CUDA P2P 0->1: True  1->0: True
+    GPU0->GPU1 copy: 9.9 GB/s
+[12:53:35] attention backend via CLI flag
+[14:03:50] pcie-base: S1: 88.75 good/min x1.63 S2: 3.90 good/min x1.18 S1: GPU0 100%, GPU1 100%  ok S2: GPU0 98%, GPU1 98%  ok  | Using TRITON_ATTN attention backend 
+[14:03:50] pcie-nccl: S1: 75.00 good/min x1.38 S2: 3.90 good/min x1.18 S1: GPU0 100%, GPU1 100%  ok S2: GPU0 98%, GPU1 98%  ok  | Using TRITON_ATTN attention backend 
+[14:03:50] pcie-flex: S1: 40.75 good/min x0.75 S2: 2.30 good/min x0.70 S1: GPU0 97%, GPU1 97%  ok S2: GPU0 98%, GPU1 98%  ok  | 
+[14:03:50] pcie-pp2: S1: 35.75 good/min x0.66 S2: 2.50 good/min x0.76 S3: 1.60 good/min x0.73 S3: GPU0 100%, GPU1 99%   S1: GPU0 100%, GPU1 100%  ok S2: GPU0 98%, GPU1 98%  ok  | Using TRITON_ATTN attention backend 
+[14:03:50] pcie-pp2-eagle3:  | Using TRITON_ATTN attention backend 
+[14:03:50] PCIE DONE

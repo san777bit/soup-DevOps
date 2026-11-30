@@ -49,6 +49,9 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | pending | |
 | H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.33–76.0 % |
 | H14 | More EAGLE3 draft tokens (4–5 instead of 3) | lower TPOT | **refuted** | acceptance length 2.4 → 3.3 (4) / 3.1 (5), but S3 TPOT unchanged (18 ms) and S1 90.5 → 69 good/min |
+| H15 | NCCL instead of vLLM custom all-reduce over PCIe (PHB, P2P on, 9.9 GB/s) | less PCIe overhead | **refuted** | S1 88.75 → 75.0 good/min, S2 unchanged |
+| H16 | FLEX_ATTENTION instead of TRITON_ATTN on Turing | faster attention | **refuted** | S1 88.75 → 40.75, S2 3.9 → 2.3 |
+| H17 | Pipeline parallel (PP2) for batched throughput | higher S1/S2 | **refuted** | no spec: S1 35.75, S2 2.5, S3 1.6 good/min (TPOT 62 ms); PP2 + EAGLE3 does not fit (0.24 GiB KV) |
 
 **Best valid config: TP2 fp16 + EAGLE3 (3 tokens) + gate K=2 — SCORE +69.8 and +67.5 in two sessions**
 (S1 ×1.62–1.66, S2 ×1.18–1.21, S3 ×2.91–3.00, S4 ×1.53–1.57, errors 0, quality 75.33 / 76.0 %, both GPUs 97–100 % busy). TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
