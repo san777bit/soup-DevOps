@@ -1,0 +1,7 @@
+1796038269.809802511 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+1796038291.142835452 data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+1796038291.185258780 == S3: window 300 s
+1796038598.767119623    S3: 34 requests, {'ok': 34}, took 308 s
+1796038603.770015164 == S1: window 240 s
+1796038859.971777200    S1: 308 requests, {'ok': 308}, took 256 s
+1796038864.993184574 saved run.json; now: python score.py --run run.json

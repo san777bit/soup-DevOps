@@ -1,0 +1,1227 @@
+2026-11-30 11:30:57,629 router INFO backend http://127.0.0.1:8001 healthy
+2026-11-30 11:32:07,357 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:35:45,916 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:36:55,910 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:08,118 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:10,240 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:10,472 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:19,298 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:21,488 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:24,201 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:25,773 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:32,051 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:32,799 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:39,299 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:49,611 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:37:53,191 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:00,949 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:01,840 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:05,018 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:05,523 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:06,221 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:07,116 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:07,361 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:09,961 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:16,528 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:18,189 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:31,356 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:33,639 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:37,689 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:40,303 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:42,044 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:47,615 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:38:53,645 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:02,988 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:04,390 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:19,136 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:27,497 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:29,241 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:29,746 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:36,521 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:43,047 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:44,506 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:46,015 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:39:52,446 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:00,226 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:07,142 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:07,387 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:30,260 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:37,581 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:41,688 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:47,759 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-11-30 11:40:51,816 aiohttp.server ERROR Error handling request from 127.0.0.1
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_protocol.py", line 577, in _handle_request
+    resp = await request_handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_app.py", line 563, in _handle
+    return await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 162, in proxy_post
+    return await self._route(request, body, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 176, in _route
+    return await self._forward(request, b, path, raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/soup/server/router.py", line 197, in _forward
+    await resp.write_eof()
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/web_response.py", line 587, in write_eof
+    await self._payload_writer.write_eof(data)
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 323, in write_eof
+    self._write(b"0\r\n\r\n")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+======== Running on http://0.0.0.0:8000 ========
+(Press CTRL+C to quit)

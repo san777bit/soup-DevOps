@@ -1,0 +1,4 @@
+[11:20:20] setup
+vllm 0.34.0
+[12:17:13] choice: spec tokens 3; S2 base (3.9 good/min; k1 3.60, mnbt1k 3.80)
+[12:38:26] TUNE DONE

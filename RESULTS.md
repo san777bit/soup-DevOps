@@ -84,3 +84,18 @@ EAGLE3 mean acceptance length 2.54–2.57. Speed not measured yet: next candidat
 Errors 0, quality 75.33 % (= baseline). EAGLE3 mean acceptance length 2.40.
 Against AWQ + EAGLE3 + gate: S3 TPOT 18 vs 9 ms (fp16 decode reads 2× the weights), S2 ×1.18 vs ×1.33,
 S1/S4 about the same; but this one passes quality with the full 3 pp margin.
+
+## 2026-11-30 11:20 — tuning block (`scripts/tune_block.sh`), fresh session
+
+Raw: `results/tune_2026-11-30/`. Variants of fp16 + EAGLE3 + gate K=2, only the scenarios they affect.
+
+| variant | scenarios | result | vs base (S1 90.5, S2 3.9, S3 6.6) |
+|---|---|---|---|
+| EAGLE3 4 spec tokens | S3, S1 | S3 6.4 (TPOT 18 ms), S1 69.0 (TPOT p50 99 ms), acceptance length 3.30 | S3 same, **S1 −24 %** |
+| EAGLE3 5 spec tokens | S3, S1 | S3 6.2, S1 68.8, acceptance 3.06 | worse |
+| gate K=1 | S2 | 3.6 | within noise, not better |
+| `--max-num-batched-tokens 1024` | S2 | 3.8 | within noise, not better |
+| **repeat of the base config** (full, quality) | all | **+67.5**: S1 88.5, S2 4.0, S3 6.4, S4 84.0; quality 76.0 % | run-to-run spread ≈ 3 points |
+
+More draft tokens are accepted (3.3 vs 2.4) but the extra verification work costs more than it saves:
+single-user TPOT does not move, batched decode in S1 slows down. 3 spec tokens and K=2 stay.

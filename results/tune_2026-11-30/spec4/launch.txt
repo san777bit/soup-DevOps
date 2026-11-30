@@ -1,0 +1,9 @@
+[launch +3s] downloading Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 -> /tmp/models/Qwen3-8B
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:01,  8.89it/s]Fetching 12 files:  33%|███▎      | 4/12 [00:00<00:00, 16.33it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 15.05it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:19<00:00, 15.05it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:28<00:21,  5.42s/it]Fetching 12 files:  75%|███████▌  | 9/12 [01:07<00:37, 12.59s/it]Fetching 12 files:  83%|████████▎ | 10/12 [01:07<00:19,  9.73s/it]Fetching 12 files: 100%|██████████| 12/12 [01:07<00:00,  5.64s/it]
+[launch +84s] downloading RedHatAI/Qwen3-8B-speculator.eagle3@08610ffa01dd9f16731fe8f627b85905b6aa51c4 -> /tmp/models/eagle3
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 3 files:  67%|██████▋   | 2/3 [00:00<00:00,  9.97it/s]Fetching 3 files: 100%|██████████| 3/3 [00:07<00:00,  3.11s/it]Fetching 3 files: 100%|██████████| 3/3 [00:07<00:00,  2.51s/it]
+[launch +92s] starting replica 0 on GPU 0,1, port 8001
+[launch +92s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +425s] ready: http://localhost:8000 (logs in /kaggle/working/runs/spec4/serve_logs)

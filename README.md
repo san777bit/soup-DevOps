@@ -41,16 +41,17 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H4 | Speculative decoding: EAGLE3 head, 0.6B/1.7B draft, n-gram | S3 TPOT −30..50% | **confirmed (EAGLE3)** | AWQ 1 GPU: 26 → 16.5 ms and S1-like 131 → 171 tok/s; full run TP2: S3 TPOT 9 ms, S3 ×5.6; 0.6B draft and n-gram lose under load; 1.7B draft does not fit |
 | H5 | Speculation only at low load | S3 gains, S1/S4 do not lose | not needed | EAGLE3 also speeds up S1 (16 dialogs per GPU) |
 | H6 | FP8 KV cache | more KV slots, bigger batches | **not possible** | Triton backend: fp8 KV needs SM89+ |
-| H7 | Chunked-prefill budget tuning | TPOT within thresholds under prefill load | negative | `--max-num-batched-tokens 8192`: S2 ×0.85 → ×0.67 |
+| H7 | Chunked-prefill budget tuning | TPOT within thresholds under prefill load | negative | `--max-num-batched-tokens 8192`: S2 ×0.85 → ×0.67 (no gate); 1024 with gate: S2 3.8 vs 3.9 good/min (noise) |
 | H8 | Queue limit + 429 | protects TPOT of admitted requests at the S4 peak | pending | S4 already ×1.65 with 0 errors |
-| H9 | Router long-prefill gate (≤ K long prompts at once, FIFO) | S2 answers finish one by one, not all at the end | **confirmed** | S2 ×0.85 → ×1.27 (K=1) / ×1.33 (K=2); S1/S3/S4 unchanged |
+| H9 | Router long-prefill gate (≤ K long prompts at once, FIFO) | S2 answers finish one by one, not all at the end | **confirmed** | AWQ: S2 ×0.85 → ×1.27 (K=1) / ×1.33 (K=2); fp16: K=2 3.9–4.0, K=1 3.6 good/min; S1/S3/S4 unchanged |
 | H10 | CUDA graphs on/off | lower TPOT at small batch | confirmed | eager mode: S3 TPOT 26 → 56 ms |
 | H11 | TP2 INT4 for the single-user case | lower TPOT than one card | confirmed | 26.1 → 14.2 ms |
 | H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | pending | |
-| H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.67 % |
+| H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.33–76.0 % |
+| H14 | More EAGLE3 draft tokens (4–5 instead of 3) | lower TPOT | **refuted** | acceptance length 2.4 → 3.3 (4) / 3.1 (5), but S3 TPOT unchanged (18 ms) and S1 90.5 → 69 good/min |
 
-**Best valid run so far: TP2 fp16 + EAGLE3 + gate K=2 — SCORE +69.8** (S1 ×1.66, S2 ×1.18, S3 ×3.00, S4 ×1.57,
-errors 0, quality 75.33 % = baseline, both GPUs 97–100 % busy). TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
+**Best valid config: TP2 fp16 + EAGLE3 (3 tokens) + gate K=2 — SCORE +69.8 and +67.5 in two sessions**
+(S1 ×1.62–1.66, S2 ×1.18–1.21, S3 ×2.91–3.00, S4 ×1.53–1.57, errors 0, quality 75.33 / 76.0 %, both GPUs 97–100 % busy). TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
 but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.

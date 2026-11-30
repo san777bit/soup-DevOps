@@ -1,0 +1,5 @@
+11:41 spec4 SCORE: +34.5 (pass threshold +20) | quality: not checked
+11:55 spec5 SCORE: +33.4 (pass threshold +20) | quality: not checked
+12:06 s2-k1 SCORE: +2.2 (pass threshold +20) | quality: not checked
+12:17 s2-mnbt1k SCORE: +3.6 (pass threshold +20) | quality: not checked
+12:38 best-spec3-s2base SCORE: +67.5 (pass threshold +20) | quality: 76.0% vs 75.3% for the baseline -> passes

@@ -1,0 +1,13 @@
+[11:23:54] spec4: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":4})
+[11:30:59] spec4: +425s] ready
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        308    276     69.00       0     1.11/3.13            99/145             25.1
+    S3         34     32      6.40       0     0.25/0.33            18/21               9.4
+    S1: 69.00 good/min vs 54.50 for the baseline -> x1.27
+    S3: 6.40 good/min vs 2.20 for the baseline -> x2.91
+    errors E = 0.0%; quality: not checked
+    ! missing scenarios S2,S4: the score is computed without them and is not comparable
+    SCORE: +34.5 (pass threshold +20)
+    S3: GPU0 99%, GPU1 99%  
+    S1: GPU0 100%, GPU1 100%  ok
+[11:41:10] RUN DONE spec4
