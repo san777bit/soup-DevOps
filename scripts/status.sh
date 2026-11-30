@@ -11,3 +11,4 @@ fi
 echo "-- processes"; pgrep -af "run_full.sh|vllm serve|loadgen.py|quality.py" | grep -v pgrep | cut -c1-90
 echo "-- GPU (index, MiB used, util %)"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
 echo "-- all runs"; cat "$R/summary.log" 2>/dev/null
+exit 0
