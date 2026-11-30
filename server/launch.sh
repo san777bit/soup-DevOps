@@ -10,6 +10,7 @@ PORT="${PORT:-8000}"
 BASE_PORT="${BASE_PORT:-8001}"
 NUM_GPUS="${NUM_GPUS:-2}"
 GPUS_PER_REPLICA="${GPUS_PER_REPLICA:-1}"
+PARALLEL="${PARALLEL:-tp}"  # how a multi-GPU replica is split: tp (tensor) or pp (pipeline)
 # speculative decoding: optional draft/head weights and the vLLM --speculative-config JSON;
 # "{DRAFT_DIR}" inside SPEC_CONFIG is replaced by the downloaded draft path
 DRAFT_REPO="${DRAFT_REPO:-}"
@@ -69,7 +70,10 @@ BACKENDS=""
 PIDS=()
 NUM_REPLICAS=$((NUM_GPUS / GPUS_PER_REPLICA))
 TP_ARGS=()
-(( GPUS_PER_REPLICA > 1 )) && TP_ARGS=(--tensor-parallel-size "$GPUS_PER_REPLICA")
+if (( GPUS_PER_REPLICA > 1 )); then
+  if [[ "$PARALLEL" == pp ]]; then TP_ARGS=(--pipeline-parallel-size "$GPUS_PER_REPLICA")
+  else TP_ARGS=(--tensor-parallel-size "$GPUS_PER_REPLICA"); fi
+fi
 for ((i = 0; i < NUM_REPLICAS; i++)); do
   p=$((BASE_PORT + i))
   devs=$(seq -s, $((i * GPUS_PER_REPLICA)) $(((i + 1) * GPUS_PER_REPLICA - 1)))
