@@ -49,8 +49,9 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | pending | |
 | H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.67 % |
 
-Best measured run so far: TP2 AWQ + EAGLE3 + gate K=2 — S1 ×1.56, S2 ×1.33, S3 ×5.64, S4 ×1.65, errors 0
-(≈ +96 by speed), rejected on quality. Details and raw logs: `RESULTS.md`, `results/`.
+**Best valid run so far: TP2 fp16 + EAGLE3 + gate K=2 — SCORE +69.8** (S1 ×1.66, S2 ×1.18, S3 ×3.00, S4 ×1.57,
+errors 0, quality 75.33 % = baseline, both GPUs 97–100 % busy). TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
+but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.
 

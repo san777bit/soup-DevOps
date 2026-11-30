@@ -68,3 +68,19 @@ config gave 72.33 %. AWQ quality is both below the margin and not stable between
 
 TP2 **fp16 + EAGLE3: quality 75.67 %** (baseline 75.33 %), startup 368 s with weights from HF,
 EAGLE3 mean acceptance length 2.54–2.57. Speed not measured yet: next candidate.
+
+## 2026-11-30 05:24 — TP2 fp16 + EAGLE3 + router gate K=2, full run — **SCORE +69.8** (current best valid)
+
+`scripts/configs/fp16_eagle3_gate2.sh`, raw: `results/runs/fp16-eagle3-gate2/`. Fresh session; startup 431 s
+(fp16 weights downloaded from HF) after a 198 s offline vLLM install.
+
+| scenario | good/min | vs baseline | TTFT p50/p95 s | TPOT p50/p95 ms | GPU util |
+|---|---|---|---|---|---|
+| S1 | 90.5 | ×1.66 | 0.81 / 1.75 | 79 / 106 | 100 / 100 |
+| S2 | 3.9 | ×1.18 | 167 / 308 | 99 / 162 | 97 / 97 |
+| S3 | 6.6 | ×3.00 | 0.25 / 0.31 | 18 / 20 | 100 / 100 |
+| S4 | 86.5 | ×1.57 | 0.79 / 1.33 | 90 / 132 | 98 / 98 |
+
+Errors 0, quality 75.33 % (= baseline). EAGLE3 mean acceptance length 2.40.
+Against AWQ + EAGLE3 + gate: S3 TPOT 18 vs 9 ms (fp16 decode reads 2× the weights), S2 ×1.18 vs ×1.33,
+S1/S4 about the same; but this one passes quality with the full 3 pp margin.
