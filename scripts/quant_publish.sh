@@ -11,7 +11,7 @@ W=/kaggle/working/weights
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$R/publish.log"; }
 export HF_HOME=${HF_HOME:-/tmp/hf}
 
-pip install -q kaggle > /dev/null 2>&1
+pip install -q kaggle loguru > /dev/null 2>&1  # loguru: llm-compressor dep, absent without vLLM
 [ -d /tmp/qlib/llmcompressor ] || pip install -q --target /tmp/qlib --no-deps \
   llmcompressor==0.15.0 compressed-tensors==0.20.1 auto-round nvidia-ml-py > /dev/null 2>&1
 
@@ -25,13 +25,15 @@ EOF
   rm -rf "$3/.cache"
 }
 
-# 1. EAGLE3 head
+# 1. EAGLE3 head (SKIP_EAGLE=1 when it is already published)
+if [ "${SKIP_EAGLE:-0}" != 1 ]; then
 fetch RedHatAI/Qwen3-8B-speculator.eagle3 08610ffa01dd9f16731fe8f627b85905b6aa51c4 "$W/Qwen3-8B-eagle3"
 echo "https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3 revision 08610ffa01dd9f16731fe8f627b85905b6aa51c4 (Apache-2.0); trained with vllm-project/speculators on ShareGPT_Vicuna_unfiltered + ultrachat_200k train_sft" > "$W/Qwen3-8B-eagle3/SOURCE.txt"
 python scripts/publish_dataset.py --dir "$W/Qwen3-8B-eagle3" --slug soup-qwen3-8b-eagle3 \
   --title "Qwen3-8B EAGLE3 head (soup)" --subtitle "Copy of RedHatAI/Qwen3-8B-speculator.eagle3 @ 08610ff" \
   > "$R/publish_eagle3.txt" 2>&1
 log "eagle3: $(tail -n 1 "$R/publish_eagle3.txt")"
+fi
 
 # 2. quantise
 fetch Qwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218 /tmp/models/Qwen3-8B
