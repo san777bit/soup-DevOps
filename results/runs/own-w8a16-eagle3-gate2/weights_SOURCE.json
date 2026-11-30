@@ -1,0 +1,18 @@
+{
+ "base_model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+ "method": "GPTQ (llm-compressor 0.15.0 GPTQModifier), scheme W8A16: int8 weights, group 128, symmetric",
+ "ignore": [
+  "lm_head"
+ ],
+ "dampening_frac": 0.05,
+ "calibration": {
+  "dataset": "HuggingFaceH4/ultrachat_200k@8049631c405ae6576f93f445c6b8166f76f5505a",
+  "split": "train_sft",
+  "samples": 256,
+  "max_seq_len": 2048,
+  "shuffle_seed": 0,
+  "chat_template": "Qwen3, enable_thinking=False"
+ },
+ "script": "scripts/quantize_w8a16.py",
+ "minutes": 42.0
+}

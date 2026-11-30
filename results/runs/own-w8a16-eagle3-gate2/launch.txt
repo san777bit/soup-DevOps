@@ -1,0 +1,3 @@
+[launch +5s] starting replica 0 on GPU 0,1, port 8001
+[launch +5s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +281s] ready: http://localhost:8000 (logs in /kaggle/working/runs/own-w8a16-eagle3-gate2/serve_logs)

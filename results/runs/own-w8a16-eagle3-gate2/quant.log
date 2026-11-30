@@ -1,0 +1,5 @@
+[14:42:33] quantise -> /kaggle/working/weights/Qwen3-8B-W8A16
+[15:24:51] quantised: 8.9G, saved original config with patched fields to /kaggle/working/weights/Qwen3-8B-W8A16/config.json
+saved /kaggle/working/weights/Qwen3-8B-W8A16 in 42.0 min
+[15:48:27] 15:48 own-w8a16-eagle3-gate2 SCORE: +81.1 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
+[15:48:27] QUANT DONE

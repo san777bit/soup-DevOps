@@ -134,3 +134,21 @@ Qwen3-8B), raw: `results/runs/gptq8-eagle3-gate2/`. Startup 330 s (weights from 
 
 Errors 0, **quality 75.33 % = baseline**. Half the weight bytes per token: single-user TPOT 18 → 11 ms (S3 ×3 → ×4.6),
 S2 a little better, S1/S4 within run-to-run noise of fp16.
+
+## 2026-11-30 14:42 — own W8A16 GPTQ quantisation + full run — **SCORE +81.1**
+
+`scripts/quantize_w8a16.py` (llm-compressor 0.15.0 GPTQModifier, scheme W8A16 = int8 weights, group 128, symmetric,
+lm_head fp16, dampening 0.05), base Qwen/Qwen3-8B @ b968826, calibration 256 dialogs from ultrachat_200k
+**train_sft** @ 8049631 rendered with the Qwen3 chat template (thinking off), max 2048 tokens. 42 min on the T4 session,
+8.9 GB. vLLM serves it with `MarlinLinearKernel` (CompressedTensorsWNA16), KV cache 76,800 tokens, same as GPTQ-Int8.
+Raw: `results/runs/own-w8a16-eagle3-gate2/` (incl. `weights_SOURCE.json`, quantisation log).
+
+| scenario | good/min | vs baseline | TPOT p50/p95 ms | JunHowie GPTQ-Int8 run |
+|---|---|---|---|---|
+| S1 | 86.0 | ×1.58 | 80 / 110 | 85.25 |
+| S2 | 4.0 | ×1.21 | 105 / 167 | 4.2 |
+| S3 | 10.0 | ×4.55 | 11 / 13 | 10.0 |
+| S4 | 83.5 | ×1.52 | 97 / 143 | 83.0 |
+
+Errors 0, quality **74.67 %** (JunHowie 75.33 %, baseline 75.33 %, threshold 72.33 %): 2 of 300 public tasks
+difference, within noise; 2.3 pp margin left. Speed identical to the community weights (same kernel and format class).
