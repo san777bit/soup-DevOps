@@ -1,0 +1,4 @@
+[17:45:59] setup
+[18:38:30] q30b-gate2: S1: 71.75 good/min x0.97 S2: 4.20 good/min x1.56 S3: 10.80 good/min x0.98 S4: 81.00 good/min x0.98 errors E = 0.0%; quality: baseline quality not measured yet SCORE: +9.8 (pass threshold +20) S3: GPU0 100%, GPU1 100%   S1: GPU0 100%, GPU1 100%  ok S2: GPU0 97%, GPU1 97%  ok S4: GPU0 99%, GPU1 99%  ok 
+[18:38:30] q30b-eagle3-gate2: S1: 78.00 good/min x1.06 S2: 4.00 good/min x1.48 S3: 14.00 good/min x1.27 S4: 86.00 good/min x1.04 errors E = 0.0%; quality: baseline quality not measured yet SCORE: +19.1 (pass threshold +20) S3: GPU0 100%, GPU1 100%   S1: GPU0 100%, GPU1 100%  ok S2: GPU0 97%, GPU1 97%  ok S4: GPU0 99%, GPU1 99%  ok 
+[18:38:30] Q30B DONE

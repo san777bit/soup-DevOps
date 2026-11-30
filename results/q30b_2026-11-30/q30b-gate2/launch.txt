@@ -1,0 +1,6 @@
+[launch +10s] downloading Qwen/Qwen3-30B-A3B-GPTQ-Int4@9b534e4318b7ebc3c961a839f13eb18b1833f441 -> /tmp/models/Qwen3-30B-A3B-GPTQ-Int4
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  6.68it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  8.22it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 15.81it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:19<00:00, 15.81it/s]Fetching 8 files: 100%|██████████| 8/8 [01:14<00:00, 13.94s/it]Fetching 8 files: 100%|██████████| 8/8 [01:14<00:00,  9.32s/it]
+[launch +89s] starting replica 0 on GPU 0,1, port 8001
+[launch +89s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +375s] ready: http://localhost:8000 (logs in /kaggle/working/runs/q30b-gate2/serve_logs)

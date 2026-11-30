@@ -53,6 +53,7 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H16 | FLEX_ATTENTION instead of TRITON_ATTN on Turing | faster attention | **refuted** | S1 88.75 → 40.75, S2 3.9 → 2.3 |
 | H17 | Pipeline parallel (PP2) for batched throughput | higher S1/S2 | **refuted** | no spec: S1 35.75, S2 2.5, S3 1.6 good/min (TPOT 62 ms); PP2 + EAGLE3 does not fit (0.24 GiB KV) |
 | H18 | 8-bit weight-only (GPTQ-Int8) keeps fp16 quality and halves bytes per token | quality = fp16, S3 faster | **confirmed** | quality 75.33 %; S3 TPOT 18 → 11 ms (×4.55), KV cache 32.8k → 76.8k tokens; **SCORE +82.6** |
+| H20 | Bonus 30B-A3B: router gate + EAGLE3 reach +20 against the 30B baseline | ≥ +20 | **not yet** | gate only +9.8 (S2 ×1.56); gate + EAGLE3 **+19.1** (S1 ×1.06, S2 ×1.48, S3 ×1.27, S4 ×1.04); MoE makes draft verification costly |
 | H19 | Own reproducible W8A16 GPTQ (llm-compressor, ultrachat train_sft calibration) matches the community int8 | same speed and quality | **confirmed** | 42 min on T4; Marlin kernel; S1 86.0, S2 4.0, S3 10.0, S4 83.5 good/min; quality 74.67 %; **SCORE +81.1** |
 
 **Best valid config: TP2 GPTQ-Int8 + EAGLE3 (3 tokens) + gate K=2 — SCORE +82.6**

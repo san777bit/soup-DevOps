@@ -1,0 +1,19 @@
+[17:49:24] q30b-gate2: launch (SERVED_MODEL=qwen3-30b-a3b GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-30B-A3B-GPTQ-Int4 MODEL_REV=9b534e4318b7ebc3c961a839f13eb18b1833f441 MODEL_DIR=/tmp/models/Qwen3-30B-A3B-GPTQ-Int4 ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2)
+[17:55:39] q30b-gate2: +375s] ready
+[17:56:58] q30b-gate2: quality 0.8033333333333333
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        319    287     71.75       0     0.50/2.66            99/110             25.7
+    S2         64     42      4.20       0   159.69/294.27         100/164            164.5
+    S3         55     54     10.80       0     0.19/0.25            10/11               5.5
+    S4        168    162     81.00       0     0.38/0.76           108/125             27.1
+    S1: 71.75 good/min vs 73.75 for the baseline -> x0.97
+    S2: 4.20 good/min vs 2.70 for the baseline -> x1.56
+    S3: 10.80 good/min vs 11.00 for the baseline -> x0.98
+    S4: 81.00 good/min vs 82.50 for the baseline -> x0.98
+    errors E = 0.0%; quality: baseline quality not measured yet
+    SCORE: +9.8 (pass threshold +20)
+    S3: GPU0 100%, GPU1 100%  
+    S1: GPU0 100%, GPU1 100%  ok
+    S2: GPU0 97%, GPU1 97%  ok
+    S4: GPU0 99%, GPU1 99%  ok
+[18:14:35] RUN DONE q30b-gate2

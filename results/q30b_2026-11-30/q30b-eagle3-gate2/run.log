@@ -1,0 +1,19 @@
+[18:14:36] q30b-eagle3-gate2: launch (SERVED_MODEL=qwen3-30b-a3b GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-30B-A3B-GPTQ-Int4 MODEL_REV=9b534e4318b7ebc3c961a839f13eb18b1833f441 MODEL_DIR=/tmp/models/Qwen3-30B-A3B-GPTQ-Int4 ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 DRAFT_REPO=RedHatAI/Qwen3-30B-A3B-speculator.eagle3 DRAFT_REV=6afc5aa2477b923467fb9a8d906782b984a9a6ba DRAFT_DIR=/tmp/models/eagle3-30b SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3})
+[18:19:54] q30b-eagle3-gate2: +318s] ready
+[18:20:56] q30b-eagle3-gate2: quality 0.7866666666666666
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        344    312     78.00       0     0.82/1.52            91/114             23.1
+    S2         64     40      4.00       0   166.34/302.71          94/167            171.3
+    S3         71     70     14.00       0     0.20/0.27             8/9                4.3
+    S4        174    172     86.00       0     0.74/1.14            94/136             25.4
+    S1: 78.00 good/min vs 73.75 for the baseline -> x1.06
+    S2: 4.00 good/min vs 2.70 for the baseline -> x1.48
+    S3: 14.00 good/min vs 11.00 for the baseline -> x1.27
+    S4: 86.00 good/min vs 82.50 for the baseline -> x1.04
+    errors E = 0.0%; quality: baseline quality not measured yet
+    SCORE: +19.1 (pass threshold +20)
+    S3: GPU0 100%, GPU1 100%  
+    S1: GPU0 100%, GPU1 100%  ok
+    S2: GPU0 97%, GPU1 97%  ok
+    S4: GPU0 99%, GPU1 99%  ok
+[18:38:30] RUN DONE q30b-eagle3-gate2

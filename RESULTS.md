@@ -152,3 +152,23 @@ Raw: `results/runs/own-w8a16-eagle3-gate2/` (incl. `weights_SOURCE.json`, quanti
 
 Errors 0, quality **74.67 %** (JunHowie 75.33 %, baseline 75.33 %, threshold 72.33 %): 2 of 300 public tasks
 difference, within noise; 2.3 pp margin left. Speed identical to the community weights (same kernel and format class).
+
+Published 2026-11-30 (re-quantised with the same script and seed on a fresh session, 40 min) as public Kaggle Datasets
+`bidauletsanzhar/soup-qwen3-8b-w8a16` (9.5 GB, incl. `SOURCE.json`, `recipe.yaml`, the script) and
+`bidauletsanzhar/soup-qwen3-8b-eagle3`; both download anonymously (HTTP 302).
+
+## 2026-11-30 17:45 — bonus model Qwen3-30B-A3B-GPTQ-Int4 (`scripts/q30b_block.sh`)
+
+Same official weights as the kit's 30B baseline, TP2, compared with `baseline_30b.json`
+(S1 73.75, S2 2.7, S3 11, S4 82.5 good/min; its quality is not measured on the current public set yet).
+Raw: `results/q30b_2026-11-30/`.
+
+| variant | S1 | S2 | S3 | S4 | quality | SCORE |
+|---|---|---|---|---|---|---|
+| gate K=2 | 71.75 (×0.97) | 4.2 (**×1.56**) | 10.8 (×0.98) | 81.0 (×0.98) | 80.33 % | +9.8 |
+| gate K=2 + EAGLE3 (RedHatAI/Qwen3-30B-A3B-speculator.eagle3 @ 6afc5aa, 3 tokens) | 78.0 (×1.06) | 4.0 (×1.48) | 14.0 (×1.27) | 86.0 (×1.04) | 78.67 % | **+19.1** |
+
+Errors 0, GPU util 97–100 %. KV cache 73.7k tokens (49.2k with the head). EAGLE3 mean acceptance length 2.29
+(per position 0.68 / 0.42 / 0.29) — like on 8B, but verifying draft tokens is costlier on the MoE (more experts
+activated per step), so S3 TPOT only 10 → 8 ms. The gate transfers fully (S2 ×1.5). +19.1 is below the +20 bonus bar
+and within run-to-run noise of it: not enough yet.
