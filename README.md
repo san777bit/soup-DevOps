@@ -33,18 +33,22 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 
 | # | Hypothesis | Expectation | Result | Numbers |
 |---|---|---|---|---|
-| H1 | DP2 + INT4 (AWQ) instead of TP2 fp16 | S2 ×1.8+, S1/S4 ×1.5+ | pending | |
-| H2 | INT8 weights instead of INT4 | quality closer to fp16, faster prefill | pending | |
-| H3 | Prefix-affinity routing per dialog | higher prefix-cache hit rate, lower TTFT in S1/S4 | pending | |
-| H4 | Speculative decoding: EAGLE3 head, 0.6B/1.7B draft, n-gram | S3 TPOT −30..50% | pending | |
-| H5 | Speculation only at low load | S3 gains, S1/S4 do not lose | pending | |
-| H6 | FP8 KV cache | more KV slots, bigger batches | pending | |
-| H7 | Chunked-prefill budget tuning | TPOT within thresholds under prefill load | pending | |
-| H8 | Queue limit + 429 | protects TPOT of admitted requests at the S4 peak | pending | |
-| H9 | Even S2 split, FIFO per replica | all 64 within the S2 threshold | pending | |
-| H10 | CUDA graphs on/off | lower TPOT at small batch | pending | |
-| H11 | TP2 INT4 for the single-user case | lower TPOT than one card | pending | |
+| H1 | DP2 + INT4 (AWQ) instead of TP2 fp16 | S2 ×1.8+, S1/S4 ×1.5+ | **refuted** | AWQ DP2 ≈ TP2 in throughput (S1-like 262 vs 259 tok/s, prefill ~930 vs 858 tok/s) but TP2 halves S3 TPOT (26 → 14 ms); PCIe all-reduce is not the bottleneck on T4 |
+| H2 | INT8 weights instead of INT4 | quality closer to fp16, faster prefill | partly | W8A8 quality 74.3 % vs AWQ 71.3–72.3 %; prefill +12 % on one GPU, but decode 47 ms vs 26 ms; T4 int8 matmul 10–11 TOPS < fp16 20–27 TFLOPS |
+| H3 | Prefix-affinity routing per dialog | higher prefix-cache hit rate, lower TTFT in S1/S4 | moot | needed only for DP; with one TP2 replica the prefix cache is shared |
+| H4 | Speculative decoding: EAGLE3 head, 0.6B/1.7B draft, n-gram | S3 TPOT −30..50% | **confirmed (EAGLE3)** | AWQ 1 GPU: 26 → 16.5 ms and S1-like 131 → 171 tok/s; full run TP2: S3 TPOT 9 ms, S3 ×5.6; 0.6B draft and n-gram lose under load; 1.7B draft does not fit |
+| H5 | Speculation only at low load | S3 gains, S1/S4 do not lose | not needed | EAGLE3 also speeds up S1 (16 dialogs per GPU) |
+| H6 | FP8 KV cache | more KV slots, bigger batches | **not possible** | Triton backend: fp8 KV needs SM89+ |
+| H7 | Chunked-prefill budget tuning | TPOT within thresholds under prefill load | negative | `--max-num-batched-tokens 8192`: S2 ×0.85 → ×0.67 |
+| H8 | Queue limit + 429 | protects TPOT of admitted requests at the S4 peak | pending | S4 already ×1.65 with 0 errors |
+| H9 | Router long-prefill gate (≤ K long prompts at once, FIFO) | S2 answers finish one by one, not all at the end | **confirmed** | S2 ×0.85 → ×1.27 (K=1) / ×1.33 (K=2); S1/S3/S4 unchanged |
+| H10 | CUDA graphs on/off | lower TPOT at small batch | confirmed | eager mode: S3 TPOT 26 → 56 ms |
+| H11 | TP2 INT4 for the single-user case | lower TPOT than one card | confirmed | 26.1 → 14.2 ms |
 | H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | pending | |
+| H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.67 % |
+
+Best measured run so far: TP2 AWQ + EAGLE3 + gate K=2 — S1 ×1.56, S2 ×1.33, S3 ×5.64, S4 ×1.65, errors 0
+(≈ +96 by speed), rejected on quality. Details and raw logs: `RESULTS.md`, `results/`.
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.
 

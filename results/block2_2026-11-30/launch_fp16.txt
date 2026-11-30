@@ -1,0 +1,6 @@
+[launch +3s] downloading Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218 -> /tmp/models/Qwen3-8B
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:  17%|█▋        | 2/12 [00:00<00:00, 11.27it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:00<00:00, 22.25it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:23<00:00, 22.25it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:23<00:17,  4.28s/it]Fetching 12 files:  75%|███████▌  | 9/12 [00:58<00:32, 10.70s/it]Fetching 12 files:  83%|████████▎ | 10/12 [01:07<00:20, 10.10s/it]Fetching 12 files: 100%|██████████| 12/12 [01:08<00:00,  6.32s/it]Fetching 12 files: 100%|██████████| 12/12 [01:08<00:00,  5.67s/it]
+[launch +82s] starting replica 0 on GPU 0,1, port 8001
+[launch +82s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +368s] ready: http://localhost:8000 (logs in /kaggle/working/out2/serve_fp16)

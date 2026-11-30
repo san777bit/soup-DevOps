@@ -1,0 +1,6 @@
+[launch +3s] downloading nm-testing/Qwen3-8B-W8A8-INT8@a3789cefd35d6d17869a4adc117975045b232f88 -> /tmp/models/Qwen3-8B-W8A8
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  9.07it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00, 19.94it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:19<00:00, 19.94it/s]Fetching 6 files: 100%|██████████| 6/6 [00:30<00:00,  6.55s/it]Fetching 6 files: 100%|██████████| 6/6 [00:30<00:00,  5.03s/it]
+[launch +34s] starting replica 0 on GPU 0,1, port 8001
+[launch +34s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +226s] ready: http://localhost:8000 (logs in /kaggle/working/out/tp2-w8a8-s2/serve_logs)

@@ -1,0 +1,10 @@
+1795993004.407551498 data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+1795993004.447571054 == S3: window 300 s
+1795993307.056881743    S3: 63 requests, {'ok': 63}, took 303 s
+1795993312.062798570 == S1: window 240 s
+1795993562.381255163    S1: 373 requests, {'ok': 373}, took 250 s
+1795993567.404757791 == S2: window 600 s
+1795993867.916548722    S2: 64 requests, {'ok': 64}, took 301 s
+1795993872.942335574 == S4: window 120 s
+1795993996.009441470    S4: 184 requests, {'ok': 184}, took 123 s
+1795994001.046103232 saved run.json; now: python score.py --run run.json

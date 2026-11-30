@@ -1,0 +1,18 @@
+env: {'nvidia_smi': 'Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB', 'vllm': '0.34.0', 'torch': '2.14.0+cu130 13.0'}
+
+=== [1/2] gptq8: community GPTQ int8
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:03,  4.10it/s]Fetching 14 files:  43%|████▎     | 6/14 [00:00<00:00, 18.34it/s]Fetching 14 files:  71%|███████▏  | 10/14 [00:00<00:00, 17.20it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:11<00:02,  1.47s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:31<00:04,  4.47s/it]Fetching 14 files: 100%|██████████| 14/14 [00:31<00:00,  2.28s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.04885713899966504 s, tpot 34.910574256360164 ms
+  S1-like: 110.4412947490203 ms p50, 119 tok/s
+  S2-like: all 32 done in 226.2 s
+
+=== [2/2] w8a8: int8 activations: INT8 tensor cores on SM75?
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  5.11it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00, 15.50it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:12<00:00, 15.50it/s]Fetching 6 files: 100%|██████████| 6/6 [00:38<00:00,  8.42s/it]Fetching 6 files: 100%|██████████| 6/6 [00:38<00:00,  6.46s/it]
+  api: {'chat_nonstream_64': True, 'no_think_tag': True, 'chat_stream_usage_64': True, 'completions_stream_32': True, 'models_lists_name': True}
+  S3: ttft 0.05751945700012584 s, tpot 47.051148688845146 ms
+  S1-like: 117.2804533450985 ms p50, 119 tok/s
+  S2-like: all 32 done in 182.2 s
+
+report: /kaggle/working/soup/results/T4_MATRIX.md

@@ -1,0 +1,70 @@
+# Results log
+
+All runs on Kaggle GPU T4 x2 (2× Tesla T4 15 GB, driver 580, Python 3.13, vLLM 0.34.0, torch 2.14 + CUDA 13.0),
+attention backend TRITON_ATTN (FlashAttention 2 needs SM 8.0+). Contest kit loadgen/quality/score unless noted.
+Baseline (kit baseline.json): S1 54.5, S2 3.3, S3 2.2, S4 55 good/min, quality 75.33%.
+
+## 2026-11-29 / 30: day-1 matrix (own probes, `scripts/t4_matrix.py`)
+
+Raw: `results/T4_MATRIX.md`, `results/t4_matrix.jsonl`, logs in `results/logs/`.
+Probes: S3 = 3 sequential × 512 tokens; S1-like = 16 dialogs per GPU × 256 tokens; S2-like = 32 docs per GPU × ~3.5k tokens, 50 out.
+
+| config | S3 TPOT ms | S1-like TPOT p50 ms / out tok/s | S2-like prefill tok/s | note |
+|---|---|---|---|---|
+| fp16 TP2 (baseline settings) | 33.1 | 129 / 211 (2 GPU) | 856 (2 GPU) | |
+| AWQ, 1 GPU | 26.1 | 100 / 131 | 464 | |
+| AWQ TP2 | 14.2 | 99 / 259 (2 GPU) | 858 (2 GPU) | TP beats DP on latency, equal throughput |
+| AWQ, no CUDA graphs | 56.1 | 101 / 130 | 465 | CUDA graphs are essential |
+| AWQ + EAGLE3 (3 spec tokens) | 16.5 | 61 / 171 | 472 | mean acceptance length ~2.5 |
+| AWQ + Qwen3-0.6B draft | 21.6 | 145 / 85 | 340 | loses under load |
+| AWQ + n-gram | 25.5 | 125 / 96 | 427 | nothing to copy in chat answers |
+| AWQ + Qwen3-1.7B draft | — | — | — | KV cache 0.86 GiB < needed at max_len 8192 |
+| AWQ + fp8 KV cache | — | — | — | not supported: Triton backend needs SM89+ |
+| W4A16 (compressed-tensors) | 26.0 | 100 / 131 | 464 | same as AWQ |
+| GPTQ int8 (community) | 34.9 | 110 / 119 | 420 | |
+| W8A8 int8 (compressed-tensors) | 47.1 | 117 / 119 | 521 | CutlassInt8ScaledMM runs on SM75; slow decode, +12% prefill |
+
+## 2026-11-30 night block (`scripts/night_block.sh`)
+
+Matmul ceiling per T4 (4096×12288, M = 2048 / 8192): fp16 24–27 / 20–22 TFLOPS, int8 `torch._int_mm` 10–11 TOPS.
+INT8 tensor cores do not beat fp16 here.
+
+### TP2 AWQ + EAGLE3, full contest run — **SCORE +75.2**
+
+| scenario | good/min | vs baseline | TTFT p50/p95 s | TPOT p50/p95 ms | GPU util |
+|---|---|---|---|---|---|
+| S1 | 85.0 | ×1.56 | 0.83 / 3.17 | 84 / 107 | 100 / 100 |
+| S2 | 2.8 | ×0.85 | 149 / 263 | 1320 / 1596 | 97 / 97 |
+| S3 | 12.4 | ×5.64 | 0.23 / 0.30 | 9 / 11 | 100 / 100 |
+| S4 | 91.0 | ×1.65 | 0.76 / 1.32 | 85 / 135 | 99 / 99 |
+
+Errors 0. Quality 72.33% vs 75.33%: passes exactly at the −3 pp margin, no headroom for the hidden 1000-task set.
+S2 is below baseline: with 64 long prompts at once every decode step shares the GPU with prefill chunks
+(TPOT 1.3 s), so all answers finish near the end (E2E p50 220 s vs threshold 207 s).
+
+### S2-only variants
+
+| variant | S2 good/min | vs baseline | E2E p50 s | quality |
+|---|---|---|---|---|
+| TP2 AWQ + EAGLE3, `--max-num-batched-tokens 8192` | 2.2 | ×0.67 | 242.5 | — |
+| TP2 W8A8-INT8 (no spec) | 2.7 | ×0.82 | 221.1 | 74.33% |
+
+Bigger prefill chunks make S2 worse (longer steps for the decoding requests).
+
+## 2026-11-30 block 2 (`scripts/block2.sh`): router long-prefill gate
+
+Gate: at most K requests whose last user message is ≥ 8000 chars run at once, FIFO, held to completion
+(`ROUTER_LONG_CHARS=8000`). Generation is unchanged.
+
+| TP2 AWQ + EAGLE3 | S2 good/min | vs baseline | E2E p50 s | S2 TPOT p50 ms |
+|---|---|---|---|---|
+| no gate (night) | 2.8 | ×0.85 | 219.8 | 1320 |
+| gate K=1 | 4.2 | ×1.27 | 157.8 | 16 |
+| gate K=2 | 4.4 | ×1.33 | 152.6 | 90 |
+
+Full run with gate K=2: S1 ×1.56, S2 ×1.33, S3 ×5.64, S4 ×1.65, errors 0, GPU util 97–100 %.
+Speed alone would give **≈ +96**, but **quality 71.33 % fails** (threshold 72.33 %); the night run of the same
+config gave 72.33 %. AWQ quality is both below the margin and not stable between runs → AWQ is rejected.
+
+TP2 **fp16 + EAGLE3: quality 75.67 %** (baseline 75.33 %), startup 368 s with weights from HF,
+EAGLE3 mean acceptance length 2.54–2.57. Speed not measured yet: next candidate.

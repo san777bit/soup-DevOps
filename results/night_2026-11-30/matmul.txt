@@ -1,0 +1,7 @@
+GPU0 fp16 2048x4096x12288: 24.0 TFLOPS
+GPU0 fp16 8192x4096x12288: 19.6 TFLOPS
+GPU0 int8 8192x4096x12288: 9.7 TOPS
+GPU1 fp16 2048x4096x12288: 26.7 TFLOPS
+GPU1 fp16 8192x4096x12288: 22.1 TFLOPS
+GPU1 int8 8192x4096x12288: 11.1 TOPS
+clocks: _CudaDeviceProperties(name='Tesla T4', major=7, minor=5, total_memory=14911MB, multi_processor_count=40, uuid=ceda6e2b-5896-de9e-71aa-81f5e0b4f80a, pci_bus_id=0, pci_device_id=4, pci_domain_id=0, L2_cache_size=4MB)
