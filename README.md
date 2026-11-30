@@ -56,11 +56,15 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H20 | Bonus 30B-A3B: router gate + EAGLE3 reach +20 against the 30B baseline | ≥ +20 | **not yet** | gate only +9.8 (S2 ×1.56); gate + EAGLE3 **+19.1** (S1 ×1.06, S2 ×1.48, S3 ×1.27, S4 ×1.04); MoE makes draft verification costly |
 | H21 | Dynamic speculation by batch size (3 tokens at batch ≤ 4, 2 at 5–16, 1 above) | S3 kept, S1/S4 up | **confirmed on 30B, not on 8B** | 30B: S1 78 → 91.5, S4 86 → 97, S3 same, **+28.7**; quality 77.0 / 79.67 / 79.33 % vs 80.33 / 78.33 / 79.67 % without speculation — the 30B engine is itself non-deterministic (130 of 300 answers differ between two plain runs). 8B: +79.8 vs +81.1 with fixed 3 tokens |
 | H19 | Own reproducible W8A16 GPTQ (llm-compressor, ultrachat train_sft calibration) matches the community int8 | same speed and quality | **confirmed** | 42 min on T4; Marlin kernel; S1 86.0, S2 4.0, S3 10.0, S4 83.5 good/min; quality 74.67 %; **SCORE +81.1** |
+| H22 | Router long gate admits the shortest waiting long prompt first (`ROUTER_LONG_ORDER=sjf`) instead of FIFO | more S2 answers inside the 207 s deadline | **confirmed** | 8B paired S2 3.9 → 4.2 (full 4.3, ×1.30), 30B S2 4.0 → 4.3–4.4 (×1.63); S1/S3/S4 unchanged; full runs: 8B **+84.1** (quality 76.3 %), 30B **+31.3** (quality 78.33 %) |
+| H23 | 30B dynamic schedule dropping draft tokens earlier (`[[1,2,3],[3,8,2],[9,4096,1]]`, `[[1,1,3],[2,4,2],[5,4096,1]]`) | higher S1/S4 | **negative** | S1 91.5 / S3 13.6 / S4 98 for both vs 91.5 / 13.6 / 97 with `[[1,4,3],[5,16,2],[17,4096,1]]`: S1/S4 batches are above 16 anyway |
 
 **Best valid config: TP2 GPTQ-Int8 + EAGLE3 (3 tokens) + gate K=2 — SCORE +82.6**
 (S1 ×1.56, S2 ×1.27, S3 ×4.55, S4 ×1.51, errors 0, quality 75.33 % = baseline, both GPUs 97–100 % busy).
 Previous: TP2 fp16 + EAGLE3 + gate K=2, +69.8 / +67.5 in two sessions. TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
 but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
+With the shortest-first long gate (H22, `ROUTER_LONG_ORDER=sjf`): own W8A16 + EAGLE3 + gate K=2 **+84.1**
+(S2 ×1.30, quality 76.3 %); bonus 30B **+31.3** (S2 ×1.63).
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.
 

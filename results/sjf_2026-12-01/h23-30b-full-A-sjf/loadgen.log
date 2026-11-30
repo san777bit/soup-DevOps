@@ -1,0 +1,10 @@
+1796078752.875910719 data: 22298 dialogs, 1038 S3 prompts, 6404 S4 prompts, 375 documents
+1796078752.922152317 == S3: window 300 s
+1796079055.296701375    S3: 71 requests, {'ok': 71}, took 302 s
+1796079060.304585617 == S1: window 240 s
+1796079310.153123690    S1: 390 requests, {'ok': 390}, took 250 s
+1796079315.181109808 == S2: window 600 s
+1796079633.606593212    S2: 64 requests, {'ok': 64}, took 318 s
+1796079638.639290329 == S4: window 120 s
+1796079761.657260328    S4: 200 requests, {'ok': 200}, took 123 s
+1796079766.700779441 saved run.json; now: python score.py --run run.json

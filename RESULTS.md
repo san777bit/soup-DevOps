@@ -223,3 +223,47 @@ response, and the router only retried on connection-refused. Fixed: such request
 the client yet; generation is deterministic), idle upstream connections are dropped after 2 s, and a client closing
 after `[DONE]` is no longer logged as an error (~1,480 such harmless tracebacks across the runs above).
 Covered by two new router tests (15 in total).
+
+## 2026-12-01 21:14 — H22 shortest-first long gate, H23 30B schedule (`scripts/sjf_block.sh`)
+
+Raw: `results/sjf_2026-12-01/`. ~1.8 GPU hours, one session.
+
+**H22.** The router long-prefill gate (K=2, ≥ 8000 chars) admitted waiting long prompts FIFO. In S2 all 64 arrive
+at once with one E2E deadline (207 s), so the order only decides *which* answers make it in time. New option
+`--long-order sjf` / `ROUTER_LONG_ORDER=sjf`: among waiting long prompts the one with the shortest new input
+(last user message, chars) goes first, ties by arrival. Only admission order changes; the request body and the
+generation are untouched (scheduler change, allowed by the rules). Default stays `fifo`. Tests: 17 pass
+(shortest waiter first, a cancelled waiter does not leak a slot).
+
+| run | S2 good / 64 | S2 good/min | TTFT p50 s | E2E p50 s |
+|---|---|---|---|---|
+| 8B own W8A16 + EAGLE3 3 tok, FIFO (paired) | 39 | 3.9 | 163.6 | 169.0 |
+| 8B same, **SJF** (paired) | 42 | **4.2** | 153.6 | 160.0 |
+| 8B same, SJF, full run | 43 | **4.3** | 151.9 | 153.5 |
+| 30B dyn A, FIFO (reference, 2026-11-30) | 40 | 4.0 | 167.9 | 173.4 |
+| 30B dyn B, SJF | 43 | 4.3 | 146.6 | 148.2 |
+| 30B dyn C, SJF | 44 | 4.4 | 146.3 | 148.1 |
+| 30B dyn A, SJF, full run | 44 | **4.4** | 146.7 | 148.4 |
+
+SJF adds 3–4 good S2 answers out of 64 on both models (8B ×1.21 → ×1.30, 30B ×1.48 → ×1.63); S1/S3/S4 do not pass
+the gate and are unchanged.
+
+**H23.** 30B dynamic schedules that drop draft tokens earlier, all with SJF, S3,S1,S2,S4 without quality:
+
+| schedule `num_speculative_tokens_per_batch_size` | S1 | S3 | S4 |
+|---|---|---|---|
+| A `[[1,4,3],[5,16,2],[17,4096,1]]` (reference) | 91.5 | 13.6 | 97.0 |
+| B `[[1,2,3],[3,8,2],[9,4096,1]]` | 91.5 | 13.6 | 98.0 |
+| C `[[1,1,3],[2,4,2],[5,4096,1]]` | 91.5 | 13.6 | 98.0 |
+
+Identical within noise: S1/S4 run at batch well above 16, where all three schedules already use 1 token, and S3 is
+batch 1 (3 tokens). Schedule A kept. **Negative.**
+
+Full runs with quality:
+
+| config | S1 | S2 | S3 | S4 | quality | SCORE | previous |
+|---|---|---|---|---|---|---|---|
+| 8B own W8A16 + EAGLE3 3 tok + gate K=2 **SJF** | 85.5 (×1.57) | 4.3 (×1.30) | 10.0 (×4.55) | 83.5 (×1.52) | 76.3 % (base 75.3 %) | **+84.1** | +81.1 (FIFO) |
+| 30B GPTQ-Int4 + EAGLE3 dyn A + gate K=2 **SJF** | 89.5 (×1.21) | 4.4 (×1.63) | 14.0 (×1.27) | 98.0 (×1.19) | 78.33 % | **+31.3** | +28.7 (FIFO) |
+
+Errors 0 in all runs. 30B quality 78.33 % is inside its own no-speculation spread (78.33–80.33 %).

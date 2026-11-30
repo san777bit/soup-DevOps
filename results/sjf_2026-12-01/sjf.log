@@ -1,0 +1,11 @@
+[21:14:51] setup
+[21:14:56] own weights: 8.9G
+[21:33:19] 8B S2: fifo 3.90, sjf 4.20 good/min
+[22:19:20] h23-30b-B-sjf: S1 91.50, S2 4.30, S3 13.60, S4 98.00 (value 20.485679776959973 vs best 20.443700572040846)
+[22:19:20] h23-30b-C-sjf: S1 91.50, S2 4.40, S3 13.60, S4 98.00 (value 20.485679776959973 vs best 20.443700572040846)
+[22:19:20] 30B best schedule: A; SJF S2 mean 4.35 vs FIFO reference 4.0
+[22:19:21] 8B full: order sjf
+[22:40:42] 22:40 h22-8b-full-sjf SCORE: +84.1 (pass threshold +20) | quality: 76.3% vs 75.3% for the baseline -> passes
+[22:40:42] 30B full: schedule A, order sjf
+[23:02:53] 23:02 h23-30b-full-A-sjf SCORE: +31.3 (pass threshold +20) | quality: baseline quality not measured yet
+[23:02:53] SJF BLOCK DONE

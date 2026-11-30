@@ -1,0 +1,19 @@
+[22:40:42] h23-30b-full-A-sjf: launch (SERVED_MODEL=qwen3-30b-a3b GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-30B-A3B-GPTQ-Int4 MODEL_REV=9b534e4318b7ebc3c961a839f13eb18b1833f441 MODEL_DIR=/tmp/models/Qwen3-30B-A3B-GPTQ-Int4 ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 ROUTER_LONG_ORDER=sjf DRAFT_REPO=RedHatAI/Qwen3-30B-A3B-speculator.eagle3 DRAFT_REV=6afc5aa2477b923467fb9a8d906782b984a9a6ba DRAFT_DIR=/tmp/models/eagle3-30b SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,16,2],[17,4096,1]]})
+[22:44:16] h23-30b-full-A-sjf: +214s] ready
+[22:45:18] h23-30b-full-A-sjf: quality 0.7833333333333333
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        390    358     89.50       0     0.60/1.52            80/92              20.5
+    S2         64     44      4.40       0   146.66/298.27          99/158            148.4
+    S3         71     70     14.00       0     0.20/0.27             8/9                4.4
+    S4        200    196     98.00       0     0.48/0.92            83/106             22.1
+    S1: 89.50 good/min vs 73.75 for the baseline -> x1.21
+    S2: 4.40 good/min vs 2.70 for the baseline -> x1.63
+    S3: 14.00 good/min vs 11.00 for the baseline -> x1.27
+    S4: 98.00 good/min vs 82.50 for the baseline -> x1.19
+    errors E = 0.0%; quality: baseline quality not measured yet
+    SCORE: +31.3 (pass threshold +20)
+    S3: GPU0 100%, GPU1 100%  
+    S1: GPU0 100%, GPU1 100%  ok
+    S2: GPU0 97%, GPU1 97%  ok
+    S4: GPU0 99%, GPU1 98%  ok
+[23:02:53] RUN DONE h23-30b-full-A-sjf

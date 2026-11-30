@@ -1,0 +1,10 @@
+[21:25:25] h22-8b-sjf: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 MODEL_REPO=local MODEL_REV=local MODEL_DIR=/tmp/models/own-w8a16 ROUTER_LONG_ORDER=sjf)
+[21:27:18] h22-8b-sjf: +113s] ready
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S2         64     42      4.20       0   153.59/303.39         103/162            160.0
+    S2: 4.20 good/min vs 3.30 for the baseline -> x1.27
+    errors E = 0.0%; quality: not checked
+    ! missing scenarios S1,S3,S4: the score is computed without them and is not comparable
+    SCORE: +6.2 (pass threshold +20)
+    S2: GPU0 98%, GPU1 98%  ok
+[21:33:19] RUN DONE h22-8b-sjf

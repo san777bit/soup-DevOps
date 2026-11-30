@@ -1,0 +1,13 @@
+18:14 q30b-gate2 SCORE: +9.8 (pass threshold +20) | quality: baseline quality not measured yet
+18:38 q30b-eagle3-gate2 SCORE: +19.1 (pass threshold +20) | quality: baseline quality not measured yet
+19:00 t30-spec2 SCORE: +8.0 (pass threshold +20) | quality: not checked
+19:17 t30-dyn SCORE: +16.2 (pass threshold +20) | quality: not checked
+19:35 t30-ep SCORE: +7.3 (pass threshold +20) | quality: not checked
+19:57 t30-best-dyn SCORE: +28.7 (pass threshold +20) | quality: baseline quality not measured yet
+20:49 diag-8b-own-dyn SCORE: +79.8 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
+21:25 h22-8b-fifo SCORE: +4.3 (pass threshold +20) | quality: not checked
+21:33 h22-8b-sjf SCORE: +6.2 (pass threshold +20) | quality: not checked
+21:56 h23-30b-B-sjf SCORE: +30.8 (pass threshold +20) | quality: not checked
+22:19 h23-30b-C-sjf SCORE: +31.6 (pass threshold +20) | quality: not checked
+22:40 h22-8b-full-sjf SCORE: +84.1 (pass threshold +20) | quality: 76.3% vs 75.3% for the baseline -> passes
+23:02 h23-30b-full-A-sjf SCORE: +31.3 (pass threshold +20) | quality: baseline quality not measured yet
