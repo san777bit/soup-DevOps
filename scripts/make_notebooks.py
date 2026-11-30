@@ -65,8 +65,8 @@ formats chosen after the day-1 matrix. GPU is not needed.
 import os, time
 from huggingface_hub import snapshot_download
 
-MODELS = {  # name: (repo, revision); edit after the day-1 matrix
-    "Qwen3-8B-AWQ": ("Qwen/Qwen3-8B-AWQ", "4da05a8edb55c6046cce958586c33b61da07bb79"),
+MODELS = {  # name: (repo, revision); chosen after the 2026-11-30 runs (GPTQ-Int8 + EAGLE3: +82.6)
+    "Qwen3-8B-GPTQ-Int8": ("JunHowie/Qwen3-8B-GPTQ-Int8", "e131f54dea2ba1f99bbee218f75548ed00646cb9"),
     "Qwen3-8B-eagle3": ("RedHatAI/Qwen3-8B-speculator.eagle3", "08610ffa01dd9f16731fe8f627b85905b6aa51c4"),
 }
 for name, (repo, rev) in MODELS.items():
