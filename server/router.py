@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import heapq
+import itertools
 import json
 import logging
 import os
@@ -85,9 +87,51 @@ def new_input_chars(body: dict) -> int:
     return len(prompt) if isinstance(prompt, str) else 0
 
 
+class LongGate:
+    """At most `limit` holders at once. Waiters are admitted in arrival order (fifo) or shortest new input
+    first (sjf, ties by arrival). Only the admission order changes, never the request itself."""
+
+    def __init__(self, limit: int, order: str = "fifo"):
+        if order not in ("fifo", "sjf"):
+            raise ValueError(f"unknown long order {order!r}")
+        self.free = max(1, limit)
+        self.order = order
+        self.heap: list[tuple[int, int, asyncio.Future]] = []
+        self.seq = itertools.count()
+
+    @property
+    def waiting(self) -> int:
+        return len(self.heap)
+
+    async def acquire(self, size: int) -> None:
+        if self.free > 0 and not self.heap:
+            self.free -= 1
+            return
+        fut = asyncio.get_running_loop().create_future()
+        heapq.heappush(self.heap, (size if self.order == "sjf" else 0, next(self.seq), fut))
+        try:
+            await fut
+        except asyncio.CancelledError:
+            if fut.done() and not fut.cancelled():  # slot was handed over just before the cancel: pass it on
+                self.release()
+            else:
+                self.heap = [e for e in self.heap if e[2] is not fut]
+                heapq.heapify(self.heap)
+            raise
+
+    def release(self) -> None:
+        while self.heap:
+            _, _, fut = heapq.heappop(self.heap)
+            if not fut.done():
+                fut.set_result(None)  # the slot goes straight to the waiter
+                return
+        self.free += 1
+
+
 class Router:
     def __init__(self, urls: list[str], slack: int, max_inflight: int, retry_after: int,
-                 sticky_cap: int = 100_000, long_chars: int = 0, long_concurrency: int = 1):
+                 sticky_cap: int = 100_000, long_chars: int = 0, long_concurrency: int = 1,
+                 long_order: str = "fifo"):
         self.backends = [Backend(i, u) for i, u in enumerate(urls)]
         self.slack = slack
         self.max_inflight = max_inflight  # 0 = unlimited
@@ -97,12 +141,11 @@ class Router:
         self.rejected = 0
         self.sticky_hits = 0
         self.sticky_moves = 0
-        # Long-prefill gate: at most `long_concurrency` requests with a long new input run at once, FIFO,
-        # each held until its answer is complete. A burst of long prompts then finishes one after another
-        # instead of all at the end (their decode steps no longer share every step with others' prefill).
+        # Long-prefill gate: at most `long_concurrency` requests with a long new input run at once (FIFO, or
+        # shortest new input first with long_order="sjf"), each held until its answer is complete.
+        # A burst of long prompts then finishes one after another instead of all at the end (their decode steps no longer share every step with others' prefill).
         self.long_chars = long_chars  # 0 = gate off
-        self.long_sem = asyncio.Semaphore(max(1, long_concurrency))
-        self.long_waiting = 0
+        self.long_gate = LongGate(long_concurrency, long_order)
         self.long_total = 0
         self.resends = 0  # requests sent again after a stale keep-alive connection
         self.session: ClientSession | None = None
@@ -154,17 +197,14 @@ class Router:
             body = {}
         if not isinstance(body, dict):
             body = {}
-        if self.long_chars and new_input_chars(body) >= self.long_chars:
+        size = new_input_chars(body) if self.long_chars else 0
+        if self.long_chars and size >= self.long_chars:
             self.long_total += 1
-            self.long_waiting += 1
-            try:
-                await self.long_sem.acquire()
-            finally:
-                self.long_waiting -= 1
+            await self.long_gate.acquire(size)
             try:
                 return await self._route(request, body, raw)
             finally:
-                self.long_sem.release()
+                self.long_gate.release()
         return await self._route(request, body, raw)
 
     async def _route(self, request: web.Request, body: dict, raw: bytes) -> web.StreamResponse:
@@ -252,7 +292,8 @@ class Router:
                           "total": b.total, "errors": b.errors} for b in self.backends],
             "sticky_size": len(self.sticky), "sticky_hits": self.sticky_hits,
             "sticky_moves": self.sticky_moves, "rejected_429": self.rejected,
-            "long_gate": {"chars": self.long_chars, "total": self.long_total, "waiting": self.long_waiting},
+            "long_gate": {"chars": self.long_chars, "order": self.long_gate.order, "total": self.long_total,
+                          "waiting": self.long_gate.waiting},
             "resends_after_disconnect": self.resends})
 
     # ---------- lifecycle ----------
@@ -320,6 +361,8 @@ def main() -> None:
     ap.add_argument("--long-concurrency", type=int,
                     default=int(os.environ.get("ROUTER_LONG_CONCURRENCY", 1)),
                     help="how many long-input requests may run at once")
+    ap.add_argument("--long-order", choices=("fifo", "sjf"), default=os.environ.get("ROUTER_LONG_ORDER", "fifo"),
+                    help="admission order of waiting long-input requests: arrival or shortest new input first")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -329,7 +372,8 @@ def main() -> None:
     except ImportError:
         pass
     router = Router([u for u in args.backends.split(",") if u], args.slack, args.max_inflight,
-                    args.retry_after, long_chars=args.long_chars, long_concurrency=args.long_concurrency)
+                    args.retry_after, long_chars=args.long_chars, long_concurrency=args.long_concurrency,
+                    long_order=args.long_order)
     web.run_app(build_app(router), host=args.host, port=args.port, access_log=None)
 
 

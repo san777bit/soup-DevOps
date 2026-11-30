@@ -37,7 +37,8 @@ class Env:
 async def make_env():
     envs: list[Env] = []
 
-    async def _make(n=2, tpot=0.01, slack=4, max_inflight=0, dead=(), long_chars=0, long_conc=1):
+    async def _make(n=2, tpot=0.01, slack=4, max_inflight=0, dead=(), long_chars=0, long_conc=1,
+                    long_order="fifo"):
         mocks, runners, urls = [], [], []
         for i in range(n):
             port = unused_port()
@@ -47,7 +48,7 @@ async def make_env():
             if i not in dead:
                 runners.append(await _serve(m.app(), port))
         router = Router(urls, slack=slack, max_inflight=max_inflight, retry_after=1,
-                        long_chars=long_chars, long_concurrency=long_conc)
+                        long_chars=long_chars, long_concurrency=long_conc, long_order=long_order)
         rport = unused_port()
         runners.append(await _serve(build_app(router), rport))
         env = Env(mocks, router, f"http://127.0.0.1:{rport}", runners)
@@ -240,7 +241,38 @@ async def test_long_gate_serialises_long_requests_fifo(make_env):
     assert order[0] == "S"                        # short request bypasses the queue
     assert order[1:] == ["L0", "L1", "L2", "L3"]  # long ones complete one by one, FIFO
     assert env.mocks[0].max_inflight_seen == 2    # one long + the short at most
-    assert env.router.long_total == 4 and env.router.long_waiting == 0
+    assert env.router.long_total == 4 and env.router.long_gate.waiting == 0
+
+
+async def test_long_gate_sjf_admits_shortest_waiting_first(make_env):
+    env = await make_env(n=1, tpot=0.02, long_chars=1000, long_conc=1, long_order="sjf")
+    done: list[str] = []
+    async with aiohttp.ClientSession() as s:
+        async def one(tag, content, n):
+            await stream_chat(s, env.url, [{"role": "user", "content": content}], n=n)
+            done.append(tag)
+        first = asyncio.create_task(one("A", "a" * 1500, 30))  # takes the only slot
+        await asyncio.sleep(0.1)
+        big = asyncio.create_task(one("B", "b" * 3000, 5))      # waits, arrived first
+        await asyncio.sleep(0.05)
+        small = asyncio.create_task(one("C", "c" * 2000, 5))    # waits, arrived later but shorter
+        await asyncio.gather(first, big, small)
+    assert done == ["A", "C", "B"]
+    assert env.router.long_gate.waiting == 0 and env.router.long_gate.free == 1
+
+
+async def test_long_gate_cancelled_waiter_does_not_leak_slot():
+    from router import LongGate
+    g = LongGate(1, "sjf")
+    await g.acquire(10)
+    w = asyncio.create_task(g.acquire(20))
+    await asyncio.sleep(0)
+    w.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await w
+    g.release()
+    assert g.free == 1 and g.waiting == 0
+    await asyncio.wait_for(g.acquire(5), 1)
 
 
 async def test_resend_after_stale_keepalive_disconnect(make_env):
