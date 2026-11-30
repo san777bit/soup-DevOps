@@ -1,0 +1,1 @@
+{"quality_acc": 0.7466666666666667, "n": 300, "by_source": {"gsm8k": 0.93, "cruxeval": 0.76, "triviaqa": 0.55}}

@@ -19,7 +19,12 @@ import os
 import time
 from collections import OrderedDict
 
-from aiohttp import ClientConnectorError, ClientSession, ClientTimeout, TCPConnector, web
+from aiohttp import ClientConnectorError, ClientSession, ClientTimeout, ServerDisconnectedError, TCPConnector, web
+
+
+class UpstreamGone(Exception):
+    """The engine closed a pooled keep-alive connection before answering: nothing reached the client yet,
+    so the request can be sent again (generation is deterministic at temperature 0)."""
 
 log = logging.getLogger("router")
 
@@ -99,6 +104,7 @@ class Router:
         self.long_sem = asyncio.Semaphore(max(1, long_concurrency))
         self.long_waiting = 0
         self.long_total = 0
+        self.resends = 0  # requests sent again after a stale keep-alive connection
         self.session: ClientSession | None = None
 
     # ---------- scheduling ----------
@@ -165,6 +171,7 @@ class Router:
         key = affinity_key(body)
         path = request.path_qs
         tried: set[int] = set()
+        resends = 0
         while True:
             b = self.pick(key, tried)
             if b is None:
@@ -179,13 +186,22 @@ class Router:
                 b.healthy = False
                 b.errors += 1
                 tried.add(b.idx)
+            except UpstreamGone:  # stale keep-alive connection: send again, same replica is fine
+                self.resends += 1
+                resends += 1
+                if resends > 3:
+                    return web.json_response(
+                        {"error": {"message": "backend keeps disconnecting", "code": 502}}, status=502)
             finally:
                 b.inflight -= 1
 
     async def _forward(self, request: web.Request, b: Backend, path: str, raw: bytes) -> web.StreamResponse:
         assert self.session is not None
-        async with self.session.post(b.url + path, data=raw,
-                                     headers={"Content-Type": "application/json"}) as r:
+        try:
+            ctx = await self.session.post(b.url + path, data=raw, headers={"Content-Type": "application/json"})
+        except ServerDisconnectedError as e:  # before any response: safe to resend
+            raise UpstreamGone() from e
+        async with ctx as r:
             ctype = r.headers.get("Content-Type", "application/json")
             if ctype.startswith("text/event-stream"):
                 resp = web.StreamResponse(status=r.status, headers={
@@ -194,11 +210,14 @@ class Router:
                 try:
                     async for chunk in r.content.iter_any():
                         await resp.write(chunk)
-                    await resp.write_eof()
                 except (ConnectionResetError, asyncio.CancelledError):
                     # client went away: drop the upstream connection so the engine aborts the request
                     r.close()
                     raise
+                try:
+                    await resp.write_eof()
+                except ConnectionResetError:
+                    pass  # the client already got [DONE] and closed: the answer is complete
                 return resp
             data = await r.read()
             headers = {"X-Backend": str(b.idx)}
@@ -233,7 +252,8 @@ class Router:
                           "total": b.total, "errors": b.errors} for b in self.backends],
             "sticky_size": len(self.sticky), "sticky_hits": self.sticky_hits,
             "sticky_moves": self.sticky_moves, "rejected_429": self.rejected,
-            "long_gate": {"chars": self.long_chars, "total": self.long_total, "waiting": self.long_waiting}})
+            "long_gate": {"chars": self.long_chars, "total": self.long_total, "waiting": self.long_waiting},
+            "resends_after_disconnect": self.resends})
 
     # ---------- lifecycle ----------
     async def health_loop(self, interval: float = 2.0, fail_limit: int = 3) -> None:
@@ -259,7 +279,9 @@ class Router:
             await asyncio.sleep(interval)
 
     async def on_startup(self, app: web.Application) -> None:
-        self.session = ClientSession(connector=TCPConnector(limit=0, ttl_dns_cache=None),
+        # keep idle upstream connections shorter than the engine does (uvicorn closes them after 5 s),
+        # so a request is rarely sent into a connection the engine is closing
+        self.session = ClientSession(connector=TCPConnector(limit=0, ttl_dns_cache=None, keepalive_timeout=2.0),
                                      timeout=ClientTimeout(total=None, sock_connect=5),
                                      auto_decompress=False)
         app[HEALTH_TASK] = asyncio.create_task(self.health_loop())

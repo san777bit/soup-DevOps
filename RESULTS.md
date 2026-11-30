@@ -189,3 +189,37 @@ CRUXEval 83 → 75 %, GSM8K 91 → 91 %, TriviaQA 67 → 65 %. Fixed 3 tokens: 7
 (fp16 75.33–76.0 % vs baseline 75.33 %). The asymmetry does not look like fp16 noise, so on the 30B MoE the
 speculative path is not behaving like plain greedy decoding here. With the kit's rule (−3 pp of the baseline
 measured in the same session, ≈ 80.3 % for these weights) 77.0 % would fail and 78.67 % would pass. Unresolved.
+
+## 2026-11-30 20:04 — quality diagnosis (`scripts/diag_block.sh`)
+
+Raw: `results/diag_2026-12-01/`. 30B quality twice per config, compared task by task with all earlier 30B runs:
+
+| config | quality runs | mean |
+|---|---|---|
+| no speculation | 80.33, 78.33, 79.67 % | 79.44 % |
+| EAGLE3, 3 tokens | 78.67, 78.00, 78.67 % | 78.44 % |
+| EAGLE3, dynamic schedule | 77.00, 79.67, 79.33 % | 78.67 % |
+
+| pair | flipped tasks (worse / better) | answer texts that differ |
+|---|---|---|
+| no spec run 1 → no spec run 2 | 12 (4 / 8) | 130 of 300 |
+| no spec (first) → no spec run 1 | 12 (9 / 3) | 129 |
+| dynamic run 1 → dynamic run 2 | 9 (5 / 4) | 124 |
+| no spec run 1 → dynamic run 1 | 8 (2 / 6) | 119 |
+
+**The 30B baseline engine itself is not deterministic** at temperature 0 (batch-dependent fp16 numerics in the MoE /
+TP2 path): two runs without speculation differ in 130 of 300 answer texts and swing 2 pp in accuracy, and the
+9:3 skew between two no-speculation runs shows that the 11:1 skew seen before was noise. Speculation changes the
+mean by −0.8 to −1.0 pp, inside that spread. Quality risk for the bonus: the same-session baseline quality is itself
+noisy by ±1 pp on 300 tasks (less on the hidden 1000).
+
+8B, own W8A16 + EAGLE3 **dynamic** schedule + gate, full run (weights downloaded from the public dataset):
+**+79.8**, S1 82.75, S2 4.1, S3 10.0, S4 84.0, quality 74.67 % — no gain over the fixed 3 tokens (+81.1: S1 86.0,
+S4 83.5); on the dense 8B verification is cheap enough that fewer draft tokens under load do not pay off.
+
+**Router bug found here**: one S4 request got HTTP 500 (errors E = 0.2 %). Cause: aiohttp reused a pooled
+keep-alive connection that vLLM (uvicorn, 5 s idle timeout) was closing → `ServerDisconnectedError` before any
+response, and the router only retried on connection-refused. Fixed: such requests are sent again (nothing reached
+the client yet; generation is deterministic), idle upstream connections are dropped after 2 s, and a client closing
+after `[DONE]` is no longer logged as an error (~1,480 such harmless tracebacks across the runs above).
+Covered by two new router tests (15 in total).

@@ -1,0 +1,6 @@
+[launch +7s] downloading RedHatAI/Qwen3-8B-speculator.eagle3@08610ffa01dd9f16731fe8f627b85905b6aa51c4 -> /tmp/models/eagle3
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  6.96it/s]Fetching 3 files: 100%|██████████| 3/3 [00:05<00:00,  2.15s/it]Fetching 3 files: 100%|██████████| 3/3 [00:05<00:00,  1.95s/it]
+[launch +13s] starting replica 0 on GPU 0,1, port 8001
+[launch +13s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +326s] ready: http://localhost:8000 (logs in /kaggle/working/runs/diag-8b-own-dyn/serve_logs)

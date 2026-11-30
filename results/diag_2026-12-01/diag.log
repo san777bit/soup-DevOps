@@ -1,0 +1,10 @@
+[20:04:30] setup
+[20:09:22] diag-30b-nospec run 1: 0.7833333333333333 {'gsm8k': 0.92, 'cruxeval': 0.79, 'triviaqa': 0.64}
+[20:10:34] diag-30b-nospec run 2: 0.7966666666666666 {'gsm8k': 0.9, 'cruxeval': 0.83, 'triviaqa': 0.66}
+[20:15:04] diag-30b-fixed3 run 1: 0.78 {'gsm8k': 0.89, 'cruxeval': 0.8, 'triviaqa': 0.65}
+[20:16:04] diag-30b-fixed3 run 2: 0.7866666666666666 {'gsm8k': 0.91, 'cruxeval': 0.8, 'triviaqa': 0.65}
+[20:20:51] diag-30b-dyn run 1: 0.7966666666666666 {'gsm8k': 0.92, 'cruxeval': 0.79, 'triviaqa': 0.68}
+[20:21:51] diag-30b-dyn run 2: 0.7933333333333333 {'gsm8k': 0.92, 'cruxeval': 0.81, 'triviaqa': 0.65}
+[20:24:58] own weights: 8.9G chat_template.jinja config.json generation_config.json model.safetensors quantize_w8a16.py recipe.yaml SOURCE.json tokenizer_config.json tokenizer.json 
+[20:49:12] 20:49 diag-8b-own-dyn SCORE: +79.8 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
+[20:49:12] DIAG DONE

@@ -243,6 +243,43 @@ async def test_long_gate_serialises_long_requests_fifo(make_env):
     assert env.router.long_total == 4 and env.router.long_waiting == 0
 
 
+async def test_resend_after_stale_keepalive_disconnect(make_env):
+    """The engine closing a pooled connection just as it is reused must not become an HTTP 500."""
+    from aiohttp import ServerDisconnectedError
+    env = await make_env(n=1)
+    real_post = env.router.session.post
+    calls = {"n": 0}
+
+    def flaky_post(*a, **kw):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            async def boom():
+                raise ServerDisconnectedError()
+            return boom()
+        return real_post(*a, **kw)
+
+    env.router.session.post = flaky_post
+    async with aiohttp.ClientSession() as s:
+        b, text, usage, *_ = await stream_chat(s, env.url, [{"role": "user", "content": "x"}], n=5)
+    assert usage["completion_tokens"] == 5
+    assert env.router.resends == 1
+    assert all(x.inflight == 0 for x in env.router.backends)
+
+
+async def test_client_closing_after_done_is_not_an_error(make_env, caplog):
+    env = await make_env(n=1)
+    async with aiohttp.ClientSession() as s:
+        for i in range(5):  # read until [DONE], then drop the connection like loadgen does
+            r = await s.post(env.url + "/v1/chat/completions", json=chat_body([{"role": "user", "content": f"q{i}"}], n=3))
+            while True:
+                line = await r.content.readline()
+                if not line or line.strip() == b"data: [DONE]":
+                    break
+            r.close()
+    await asyncio.sleep(0.2)
+    assert not [rec for rec in caplog.records if "Error handling request" in rec.getMessage()]
+
+
 async def test_client_disconnect_aborts_upstream(make_env):
     env = await make_env(tpot=0.05)
     async with aiohttp.ClientSession() as s:

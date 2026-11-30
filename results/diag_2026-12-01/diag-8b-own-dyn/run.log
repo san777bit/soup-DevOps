@@ -1,0 +1,19 @@
+[20:24:59] diag-8b-own-dyn: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 MODEL_REPO=local MODEL_REV=local MODEL_DIR=/tmp/models/own-w8a16 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,16,2],[17,4096,1]]})
+[20:30:25] diag-8b-own-dyn: +326s] ready
+[20:31:38] diag-8b-own-dyn: quality 0.7466666666666667
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        363    331     82.75       0     0.67/1.97            86/101             22.3
+    S2         64     41      4.10       0   161.29/303.41         103/162            167.5
+    S3         51     50     10.00       0     0.26/0.34            11/14               6.0
+    S4        173    168     84.00       1     0.60/1.17           104/132             26.6
+    S1: 82.75 good/min vs 54.50 for the baseline -> x1.52
+    S2: 4.10 good/min vs 3.30 for the baseline -> x1.24
+    S3: 10.00 good/min vs 2.20 for the baseline -> x4.55
+    S4: 84.00 good/min vs 55.00 for the baseline -> x1.53
+    errors E = 0.2%; quality: 74.7% vs 75.3% for the baseline -> passes
+    SCORE: +79.8 (pass threshold +20)
+    S3: GPU0 100%, GPU1 100%  
+    S1: GPU0 100%, GPU1 100%  ok
+    S2: GPU0 97%, GPU1 97%  ok
+    S4: GPU0 99%, GPU1 99%  ok
+[20:49:12] RUN DONE diag-8b-own-dyn
