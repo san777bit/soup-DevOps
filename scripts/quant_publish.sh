@@ -48,7 +48,7 @@ log "quantised: $(du -sh "$W/Qwen3-8B-W8A16" | cut -f1)"
 
 # 3. publish the weights
 python scripts/publish_dataset.py --dir "$W/Qwen3-8B-W8A16" --slug soup-qwen3-8b-w8a16 \
-  --title "Qwen3-8B W8A16 GPTQ (soup)" --subtitle "int8 weights g128, GPTQ via llm-compressor, calibrated on ultrachat_200k train_sft" \
+  --title "Qwen3-8B W8A16 GPTQ (soup)" --subtitle "Qwen3-8B int8 weights g128, GPTQ via llm-compressor" \
   > "$R/publish_w8a16.txt" 2>&1
 log "w8a16: $(tail -n 1 "$R/publish_w8a16.txt")"
 log "PUBLISH DONE"

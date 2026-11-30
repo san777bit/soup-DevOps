@@ -64,19 +64,27 @@ Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms
 
 ## Weights
 
-| Role | Source | Revision | License |
+**Served weights** (public Kaggle Datasets, used by the launch command without signing in):
+
+| Role | Kaggle Dataset | Made from | License |
 |---|---|---|---|
-| Main model candidates | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B), [Qwen/Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) | b968826, 4da05a8 | Apache-2.0 |
-| EAGLE3 head (speculative decoding) | [RedHatAI/Qwen3-8B-speculator.eagle3](https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3) | 08610ff | Apache-2.0 |
-| Draft models | [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | c1899de, 70d244c | Apache-2.0 |
+| Main model, W8A16 GPTQ (int8 weights, group 128, symmetric, lm_head fp16) | [bidauletsanzhar/soup-qwen3-8b-w8a16](https://www.kaggle.com/datasets/bidauletsanzhar/soup-qwen3-8b-w8a16) | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) @ b968826 by `scripts/quantize_w8a16.py` (copied into the dataset with `SOURCE.json`) | Apache-2.0 |
+| EAGLE3 head (speculative decoding) | [bidauletsanzhar/soup-qwen3-8b-eagle3](https://www.kaggle.com/datasets/bidauletsanzhar/soup-qwen3-8b-eagle3) | copy of [RedHatAI/Qwen3-8B-speculator.eagle3](https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3) @ 08610ff | Apache-2.0 |
+
+Quantisation: llm-compressor 0.15.0 `GPTQModifier(scheme="W8A16", ignore=["lm_head"], dampening_frac=0.05)`,
+calibration on 256 dialogs of [ultrachat_200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k)
+**train_sft** @ 8049631 (shuffle seed 0, Qwen3 chat template with thinking off, ≤ 2048 tokens), 40–42 min on a
+Kaggle T4. Reproduce: `scripts/quant_publish.sh` (quantise + publish) or the commands in the script docstring.
+
+Also measured (not served): [Qwen/Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) @ 4da05a8 (fails quality),
+[JunHowie/Qwen3-8B-GPTQ-Int8](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8) @ e131f54 (+82.6, same speed as ours),
+drafts [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) @ c1899de and [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) @ 70d244c.
 
 EAGLE3 head provenance: trained by Red Hat with [speculators](https://github.com/vllm-project/speculators)
 on ShareGPT_Vicuna_unfiltered and ultrachat_200k (model card). The speculators data config uses the
 `train_sft` split of ultrachat_200k and `train` of ShareGPT, not the contest's evaluation data.
-Verification is standard lossless rejection sampling; `scripts/t4_matrix.py` checks that greedy output
-with speculation matches greedy output without it.
-
-The final weight set will be published as a public Kaggle Dataset; the preparation notebook is in `notebooks/`.
+Verification is standard lossless rejection sampling (Qwen3-8B checks every token); quality with EAGLE3 equals
+the baseline (75.33–76.0 % with fp16 weights).
 
 ## Third-party code
 
