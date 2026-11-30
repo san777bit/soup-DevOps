@@ -1,0 +1,7 @@
+[18:42:10] setup
+[19:35:51] t30-spec2: S1 77.00, S3 14.20, S4 87.00 (value 18.994736496759042 vs best 18.982718535578073)
+[19:35:51] t30-dyn: S1 91.50, S3 13.60, S4 97.00 (value 20.443700572040846 vs best 18.982718535578073)
+[19:35:51] t30-ep: S1 78.75, S3 13.40, S4 86.00 (value 18.880276350880745 vs best 20.443700572040846)
+[19:35:51] best: t30-dyn
+[19:57:40] 19:57 t30-best-dyn SCORE: +28.7 (pass threshold +20) | quality: baseline quality not measured yet
+[19:57:40] Q30B TUNE DONE

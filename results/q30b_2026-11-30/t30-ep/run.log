@@ -1,0 +1,16 @@
+[19:17:55] t30-ep: launch (SERVED_MODEL=qwen3-30b-a3b GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-30B-A3B-GPTQ-Int4 MODEL_REV=9b534e4318b7ebc3c961a839f13eb18b1833f441 MODEL_DIR=/tmp/models/Qwen3-30B-A3B-GPTQ-Int4 ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 DRAFT_REPO=RedHatAI/Qwen3-30B-A3B-speculator.eagle3 DRAFT_REV=6afc5aa2477b923467fb9a8d906782b984a9a6ba DRAFT_DIR=/tmp/models/eagle3-30b SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} VLLM_EXTRA_ARGS=--enable-expert-parallel)
+[19:23:34] t30-ep: +339s] ready
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        347    315     78.75       0     0.80/1.67            91/113             23.4
+    S3         69     67     13.40       0     0.20/0.27             8/9                4.5
+    S4        175    172     86.00       0     0.73/1.07            95/134             25.6
+    S1: 78.75 good/min vs 73.75 for the baseline -> x1.07
+    S3: 13.40 good/min vs 11.00 for the baseline -> x1.22
+    S4: 86.00 good/min vs 82.50 for the baseline -> x1.04
+    errors E = 0.0%; quality: not checked
+    ! missing scenarios S2: the score is computed without them and is not comparable
+    SCORE: +7.3 (pass threshold +20)
+    S3: GPU0 99%, GPU1 99%  
+    S1: GPU0 100%, GPU1 100%  ok
+    S4: GPU0 99%, GPU1 99%  ok
+[19:35:50] RUN DONE t30-ep

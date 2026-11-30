@@ -172,3 +172,20 @@ Errors 0, GPU util 97–100 %. KV cache 73.7k tokens (49.2k with the head). EAGL
 (per position 0.68 / 0.42 / 0.29) — like on 8B, but verifying draft tokens is costlier on the MoE (more experts
 activated per step), so S3 TPOT only 10 → 8 ms. The gate transfers fully (S2 ×1.5). +19.1 is below the +20 bonus bar
 and within run-to-run noise of it: not enough yet.
+
+## 2026-11-30 18:42 — 30B tuning (`scripts/q30b_tune.sh`), same session
+
+| variant (gate K=2 + EAGLE3) | S1 | S3 | S4 | full run |
+|---|---|---|---|---|
+| 3 tokens (reference) | 78.0 | 14.0 | 86.0 | +19.1, quality 78.67 % |
+| 2 tokens | 77.0 | 14.2 | 87.0 | — |
+| 3 tokens + `--enable-expert-parallel` | 78.75 | 13.4 | 86.0 | — |
+| **dynamic: `num_speculative_tokens_per_batch_size` [[1,4,3],[5,16,2],[17,4096,1]]** | **91.5** | 13.6 | **97.0** | **+28.7**: S1 ×1.23, S2 ×1.48, S3 ×1.27, S4 ×1.18; quality **77.0 %** |
+
+Dynamic speculation keeps 3 draft tokens for a single user and drops to 1 under load (mean acceptance 2.02):
+S1/S4 +17–13 % with S3 unchanged. **But quality falls**: per-task comparison with the no-speculation run on the same
+weights (80.33 %): 12 answers flip, **11 right → wrong, 1 wrong → right**; 125 of 300 answer texts differ;
+CRUXEval 83 → 75 %, GSM8K 91 → 91 %, TriviaQA 67 → 65 %. Fixed 3 tokens: 78.67 %. On 8B, EAGLE3 did not lower quality
+(fp16 75.33–76.0 % vs baseline 75.33 %). The asymmetry does not look like fp16 noise, so on the 30B MoE the
+speculative path is not behaving like plain greedy decoding here. With the kit's rule (−3 pp of the baseline
+measured in the same session, ≈ 80.3 % for these weights) 77.0 % would fail and 78.67 % would pass. Unresolved.
