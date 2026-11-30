@@ -52,9 +52,11 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H15 | NCCL instead of vLLM custom all-reduce over PCIe (PHB, P2P on, 9.9 GB/s) | less PCIe overhead | **refuted** | S1 88.75 → 75.0 good/min, S2 unchanged |
 | H16 | FLEX_ATTENTION instead of TRITON_ATTN on Turing | faster attention | **refuted** | S1 88.75 → 40.75, S2 3.9 → 2.3 |
 | H17 | Pipeline parallel (PP2) for batched throughput | higher S1/S2 | **refuted** | no spec: S1 35.75, S2 2.5, S3 1.6 good/min (TPOT 62 ms); PP2 + EAGLE3 does not fit (0.24 GiB KV) |
+| H18 | 8-bit weight-only (GPTQ-Int8) keeps fp16 quality and halves bytes per token | quality = fp16, S3 faster | **confirmed** | quality 75.33 %; S3 TPOT 18 → 11 ms (×4.55), KV cache 32.8k → 76.8k tokens; **SCORE +82.6** |
 
-**Best valid config: TP2 fp16 + EAGLE3 (3 tokens) + gate K=2 — SCORE +69.8 and +67.5 in two sessions**
-(S1 ×1.62–1.66, S2 ×1.18–1.21, S3 ×2.91–3.00, S4 ×1.53–1.57, errors 0, quality 75.33 / 76.0 %, both GPUs 97–100 % busy). TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
+**Best valid config: TP2 GPTQ-Int8 + EAGLE3 (3 tokens) + gate K=2 — SCORE +82.6**
+(S1 ×1.56, S2 ×1.27, S3 ×4.55, S4 ×1.51, errors 0, quality 75.33 % = baseline, both GPUs 97–100 % busy).
+Previous: TP2 fp16 + EAGLE3 + gate K=2, +69.8 / +67.5 in two sessions. TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
 but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.

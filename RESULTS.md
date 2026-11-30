@@ -118,3 +118,19 @@ All three engine defaults that matter here are already the best choice on this h
 over P2P beats NCCL, Triton attention beats Flex attention, tensor parallel beats pipeline parallel even for the
 batched scenarios (with 2 stages the pipeline is half idle unless the batch is split into micro-batches,
 and every token still crosses PCIe once per step).
+
+## 2026-11-30 14:09 — TP2 GPTQ-Int8 + EAGLE3 + gate K=2, full run — **SCORE +82.6** (new best valid)
+
+`scripts/configs/gptq8_eagle3_gate2.sh`, weights `JunHowie/Qwen3-8B-GPTQ-Int8` @ e131f54 (8-bit weight-only GPTQ of
+Qwen3-8B), raw: `results/runs/gptq8-eagle3-gate2/`. Startup 330 s (weights from HF), KV cache 76,800 tokens
+(fp16: 32,768), EAGLE3 mean acceptance length 2.30.
+
+| scenario | good/min | vs baseline | TTFT p50/p95 s | TPOT p50/p95 ms | GPU util | fp16 run |
+|---|---|---|---|---|---|---|
+| S1 | 85.25 | ×1.56 | 0.88 / 1.97 | 82 / 113 | 100 / 100 | 88.5–90.5 |
+| S2 | 4.2 | ×1.27 | 161 / 307 | 104 / 167 | 97 / 97 | 3.9–4.0 |
+| S3 | 10.0 | ×4.55 | 0.25 / 0.35 | 11 / 13 | 100 / 100 | 6.4–6.6 |
+| S4 | 83.0 | ×1.51 | 0.85 / 1.50 | 96 / 143 | 99 / 99 | 84–86.5 |
+
+Errors 0, **quality 75.33 % = baseline**. Half the weight bytes per token: single-user TPOT 18 → 11 ms (S3 ×3 → ×4.6),
+S2 a little better, S1/S4 within run-to-run noise of fp16.

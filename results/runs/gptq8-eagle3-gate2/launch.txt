@@ -1,0 +1,6 @@
+[launch +3s] downloading JunHowie/Qwen3-8B-GPTQ-Int8@e131f54dea2ba1f99bbee218f75548ed00646cb9 -> /tmp/models/Qwen3-8B-GPTQ-Int8
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:02,  5.47it/s]Fetching 14 files:  36%|███▌      | 5/14 [00:00<00:00, 17.74it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:00<00:00, 23.04it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:17<00:04,  2.16s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:48<00:06,  6.49s/it]Fetching 14 files: 100%|██████████| 14/14 [00:50<00:00,  5.64s/it]Fetching 14 files: 100%|██████████| 14/14 [00:50<00:00,  3.60s/it]
+[launch +54s] starting replica 0 on GPU 0,1, port 8001
+[launch +54s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +330s] ready: http://localhost:8000 (logs in /kaggle/working/runs/gptq8-eagle3-gate2/serve_logs)
