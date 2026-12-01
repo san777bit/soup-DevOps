@@ -254,9 +254,31 @@ pkill -f "vllm serve"; pkill -f server/router.py; pkill -f "nvidia-smi --query-g
 ]
 
 
+M30 = "qwen3-30b-a3b"
+_R30 = [  # the same notebook for the bonus model: preset, served name, 30B baseline
+    ("# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 behind a scheduling router",
+     "# Bonus: Qwen3-30B-A3B on 2× T4: TP2 vLLM GPTQ-Int4 + EAGLE3 behind a scheduling router"),
+    ("**The server starts with one command:** `bash soup/server/launch.sh`",
+     "**This notebook runs the bonus model.** Main model: `bash soup/server/launch.sh`"),
+    ("time bash /kaggle/working/soup/server/launch.sh", f"time PRESET={M30} bash /kaggle/working/soup/server/launch.sh"),
+    ('quality.py" --out quality.json', f'quality.py" --model {M30} --out quality.json'),
+    ('loadgen.py" --out run.json', f'loadgen.py" --model {M30} --out run.json'),
+    ("score.py\" --run run.json", "score.py\" --run run.json --baseline \"$KIT/baseline_30b.json\""),
+]
+
+
+def solution_30b():
+    out = []
+    for kind, src in SOLUTION:
+        for a, b in _R30:
+            src = src.replace(a, b)
+        out.append((kind, src))
+    return out
+
+
 def main():
     for name, cells in [("prepare_wheels", PREPARE_WHEELS), ("prepare_weights", PREPARE_WEIGHTS),
-                        ("day1_t4_matrix", DAY1), ("full_run", FULL_RUN), ("solution", SOLUTION)]:
+                        ("day1_t4_matrix", DAY1), ("full_run", FULL_RUN), ("solution", SOLUTION), ("solution_30b", solution_30b())]:
         p = ROOT / "notebooks" / f"{name}.ipynb"
         p.write_text(json.dumps(nb(cells), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print("wrote", p.relative_to(ROOT))

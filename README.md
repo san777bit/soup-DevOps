@@ -8,7 +8,7 @@ bash server/launch.sh                          # Qwen3-8B, served as qwen3-8b on
 PRESET=qwen3-30b-a3b bash server/launch.sh     # bonus model, served as qwen3-30b-a3b
 ```
 
-Public notebook: [bidauletsanzhar/soup-qwen3-8b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-8b-inference-2xt4) (`notebooks/solution.ipynb`) (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
+Public notebook: [bidauletsanzhar/soup-qwen3-8b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-8b-inference-2xt4) (`notebooks/solution.ipynb`); bonus model: [bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4) (`notebooks/solution_30b.ipynb`, weights from HF). Both clone the tag `v1-final` (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
 weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 - **Weights:** own W8A16 GPTQ of Qwen3-8B (int8 weights, fp16 activations, Marlin kernel), from the attached public
