@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/san777bit/soup-DevOps.git"
+SOLUTION_TAG = "v1-final"  # git tag that the public solution notebook runs
 
 FIND_WHEELS = 'WHEELS=$(dirname "$(find /kaggle/input -name "vllm-0.34.0*.whl" 2>/dev/null | head -1)" 2>/dev/null || true)'
 FIND_KIT = 'KIT=$(dirname "$(find /kaggle/input -name quality.py 2>/dev/null | head -1)")'
@@ -216,7 +217,7 @@ The cells after the start run the kit's quality check, load generator (S3, S1, S
     ("code", f"""
 %%bash
 cd /kaggle/working
-[ -d soup ] && git -C soup pull -q || git clone -q --depth 1 {REPO_URL} soup
+rm -rf soup; git clone -q --depth 1 --branch {SOLUTION_TAG} {REPO_URL} soup  # pinned submitted version
 git -C soup log --oneline -1
 """),
     ("code", """
