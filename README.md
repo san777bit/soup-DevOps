@@ -1,12 +1,37 @@
 # Qwen3-8B inference on 2× T4: tensor-parallel vLLM + EAGLE3 behind a scheduling router
 
 Solution for the Soup DevOps contest "Inference on two GPUs" (Kaggle GPU T4 x2).
-Status: **work in progress**. The hypothesis table below is filled in as measurements arrive.
+## Solution
+
+```bash
+bash server/launch.sh                          # Qwen3-8B, served as qwen3-8b on :8000
+PRESET=qwen3-30b-a3b bash server/launch.sh     # bonus model, served as qwen3-30b-a3b
+```
+
+Notebook: `notebooks/full_run.ipynb` (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
+weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
+
+- **Weights:** own W8A16 GPTQ of Qwen3-8B (int8 weights, fp16 activations, Marlin kernel), from the attached public
+  dataset `bidauletsanzhar/soup-qwen3-8b-w8a16`; if it is not attached, the community GPTQ-Int8 from HF (H18, +82.6).
+- **Engine:** vLLM 0.34.0, one tensor-parallel replica over both T4 (TP2), CUDA graphs, prefix caching.
+- **Speculative decoding:** EAGLE3 head, 3 draft tokens, lossless verification by Qwen3-8B.
+- **Router** (`server/router.py`): long-prefill gate — at most 2 requests with a new input ≥ 8000 chars run at once,
+  waiting ones admitted shortest first (H9, H22). Only the order of admission changes, never the request or
+  the generation parameters.
+
+| run (full, kit loadgen + quality, one Kaggle session) | S1 | S2 | S3 | S4 | quality | errors | SCORE |
+|---|---|---|---|---|---|---|---|
+| Qwen3-8B, `PRESET=qwen3-8b` | 85.5 (×1.57) | 4.3 (×1.30) | 10.0 (×4.55) | 83.5 (×1.52) | 76.3 % (baseline 75.3 %) | 0 | **+84.1** |
+| Qwen3-30B-A3B vs `baseline_30b.json`, `PRESET=qwen3-30b-a3b` | 89.5 (×1.21) | 4.4 (×1.63) | 14.0 (×1.27) | 98.0 (×1.19) | 78.33 % | 0 | **+31.3** |
+
+Both GPUs 97–100 % busy in S1, S2, S4. Run-to-run spread between sessions is about ±3 points (S3 up to ±25 %).
+30B quality is inside its own no-speculation spread (78.33–80.33 %, the 30B engine is not deterministic, see H21).
+Raw logs: `results/sjf_2026-12-01/`.
 
 ## Approach
 
 ```
-loadgen -> :8000 router (aiohttp) -- long-prefill gate: <= K requests with a long new input at once, FIFO
+loadgen -> :8000 router (aiohttp) -- long-prefill gate: <= K requests with a long new input at once, shortest first
                                   -- (data-parallel mode: prefix affinity + least-loaded over replicas)
            :8001 vLLM, tensor parallel over GPU 0 + GPU 1, EAGLE3 speculative decoding
 ```
@@ -23,7 +48,8 @@ shares the GPUs with someone's prefill and all answers finish near the end. The 
 | Path | What |
 |---|---|
 | `server/router.py` | OpenAI-compatible router: affinity, load balancing, admission (429), streaming passthrough |
-| `server/launch.sh` | Single-command start: install, weights, two replicas, router |
+| `server/launch.sh` | Single-command start: install, weights, engine (TP2 by default), router; `PRESET` = qwen3-8b / qwen3-30b-a3b / none |
+| `scripts/configs/`, `scripts/*_block.sh` | Experiment configs and measurement blocks run on Kaggle (`scripts/run_full.sh`) |
 | `scripts/t4_matrix.py` | Day-1 matrix: which engine configs run on Turing, speed probes, greedy-equivalence check |
 | `notebooks/` | Kaggle notebooks: wheel/weight preparation, matrix run |
 | `tests/` | Router tests against a mock engine, router overhead bench |
@@ -46,7 +72,7 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H9 | Router long-prefill gate (≤ K long prompts at once, FIFO) | S2 answers finish one by one, not all at the end | **confirmed** | AWQ: S2 ×0.85 → ×1.27 (K=1) / ×1.33 (K=2); fp16: K=2 3.9–4.0, K=1 3.6 good/min; S1/S3/S4 unchanged |
 | H10 | CUDA graphs on/off | lower TPOT at small batch | confirmed | eager mode: S3 TPOT 26 → 56 ms |
 | H11 | TP2 INT4 for the single-user case | lower TPOT than one card | confirmed | 26.1 → 14.2 ms |
-| H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | pending | |
+| H12 | Bonus: Qwen3-30B-A3B GPTQ-Int4 | +15 | **confirmed** | see H20, H21, H22: +31.3 against `baseline_30b.json` |
 | H13 | AWQ keeps quality within −3 pp | pass the quality gate | **refuted** | 72.33 % then 71.33 % (threshold 72.33 %), not stable between runs; fp16 + EAGLE3 75.33–76.0 % |
 | H14 | More EAGLE3 draft tokens (4–5 instead of 3) | lower TPOT | **refuted** | acceptance length 2.4 → 3.3 (4) / 3.1 (5), but S3 TPOT unchanged (18 ms) and S1 90.5 → 69 good/min |
 | H15 | NCCL instead of vLLM custom all-reduce over PCIe (PHB, P2P on, 9.9 GB/s) | less PCIe overhead | **refuted** | S1 88.75 → 75.0 good/min, S2 unchanged |
@@ -59,12 +85,9 @@ Run tests locally: `pip install aiohttp pytest pytest-asyncio && pytest`.
 | H22 | Router long gate admits the shortest waiting long prompt first (`ROUTER_LONG_ORDER=sjf`) instead of FIFO | more S2 answers inside the 207 s deadline | **confirmed** | 8B paired S2 3.9 → 4.2 (full 4.3, ×1.30), 30B S2 4.0 → 4.3–4.4 (×1.63); S1/S3/S4 unchanged; full runs: 8B **+84.1** (quality 76.3 %), 30B **+31.3** (quality 78.33 %) |
 | H23 | 30B dynamic schedule dropping draft tokens earlier (`[[1,2,3],[3,8,2],[9,4096,1]]`, `[[1,1,3],[2,4,2],[5,4096,1]]`) | higher S1/S4 | **negative** | S1 91.5 / S3 13.6 / S4 98 for both vs 91.5 / 13.6 / 97 with `[[1,4,3],[5,16,2],[17,4096,1]]`: S1/S4 batches are above 16 anyway |
 
-**Best valid config: TP2 GPTQ-Int8 + EAGLE3 (3 tokens) + gate K=2 — SCORE +82.6**
-(S1 ×1.56, S2 ×1.27, S3 ×4.55, S4 ×1.51, errors 0, quality 75.33 % = baseline, both GPUs 97–100 % busy).
-Previous: TP2 fp16 + EAGLE3 + gate K=2, +69.8 / +67.5 in two sessions. TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed)
-but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
-With the shortest-first long gate (H22, `ROUTER_LONG_ORDER=sjf`): own W8A16 + EAGLE3 + gate K=2 **+84.1**
-(S2 ×1.30, quality 76.3 %); bonus 30B **+31.3** (S2 ×1.63).
+**Submitted config: own W8A16 + TP2 + EAGLE3 (3 tokens) + gate K=2 shortest first — SCORE +84.1** (see Solution).
+Path there: TP2 fp16 + EAGLE3 + gate +69.8 / +67.5 → community GPTQ-Int8 +82.6 → own W8A16 +81.1 → + shortest-first gate +84.1.
+TP2 AWQ + EAGLE3 + gate was faster (≈ +96 by speed) but failed the quality gate. Details and raw logs: `RESULTS.md`, `results/`.
 
 Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms TTFT, no TPOT change.
 
@@ -76,6 +99,8 @@ Router overhead (mock engine, 64 streams × 300 tokens, Windows laptop): +~30 ms
 |---|---|---|---|
 | Main model, W8A16 GPTQ (int8 weights, group 128, symmetric, lm_head fp16) | [bidauletsanzhar/soup-qwen3-8b-w8a16](https://www.kaggle.com/datasets/bidauletsanzhar/soup-qwen3-8b-w8a16) | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) @ b968826 by `scripts/quantize_w8a16.py` (copied into the dataset with `SOURCE.json`) | Apache-2.0 |
 | EAGLE3 head (speculative decoding) | [bidauletsanzhar/soup-qwen3-8b-eagle3](https://www.kaggle.com/datasets/bidauletsanzhar/soup-qwen3-8b-eagle3) | copy of [RedHatAI/Qwen3-8B-speculator.eagle3](https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3) @ 08610ff | Apache-2.0 |
+| Bonus model (`PRESET=qwen3-30b-a3b`), downloaded from HF without sign-in | — | official [Qwen/Qwen3-30B-A3B-GPTQ-Int4](https://huggingface.co/Qwen/Qwen3-30B-A3B-GPTQ-Int4) @ 9b534e4 (same weights as the kit's 30B baseline) | Apache-2.0 |
+| Bonus EAGLE3 head | — | [RedHatAI/Qwen3-30B-A3B-speculator.eagle3](https://huggingface.co/RedHatAI/Qwen3-30B-A3B-speculator.eagle3) @ 6afc5aa | Apache-2.0 |
 
 Quantisation: llm-compressor 0.15.0 `GPTQModifier(scheme="W8A16", ignore=["lm_head"], dampening_frac=0.05)`,
 calibration on 256 dialogs of [ultrachat_200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k)
@@ -83,7 +108,7 @@ calibration on 256 dialogs of [ultrachat_200k](https://huggingface.co/datasets/H
 Kaggle T4. Reproduce: `scripts/quant_publish.sh` (quantise + publish) or the commands in the script docstring.
 
 Also measured (not served): [Qwen/Qwen3-8B-AWQ](https://huggingface.co/Qwen/Qwen3-8B-AWQ) @ 4da05a8 (fails quality),
-[JunHowie/Qwen3-8B-GPTQ-Int8](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8) @ e131f54 (+82.6, same speed as ours),
+[JunHowie/Qwen3-8B-GPTQ-Int8](https://huggingface.co/JunHowie/Qwen3-8B-GPTQ-Int8) @ e131f54 (+82.6, same speed as ours; the launch fallback when the W8A16 dataset is not attached),
 drafts [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) @ c1899de and [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) @ 70d244c.
 
 EAGLE3 head provenance: trained by Red Hat with [speculators](https://github.com/vllm-project/speculators)

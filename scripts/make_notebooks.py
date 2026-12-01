@@ -126,7 +126,8 @@ FULL_RUN = [
     ("markdown", """
 # Full contest run of one configuration
 
-Settings: **GPU T4 x2**, Internet On. Inputs: contest kit, wheels dataset (optional), weights dataset (optional).
+Settings: **GPU T4 x2**, Internet On. Inputs: contest kit, vLLM wheels dataset, `bidauletsanzhar/soup-qwen3-8b-w8a16`,
+`bidauletsanzhar/soup-qwen3-8b-eagle3` (all public). The server itself is one command: `bash soup/server/launch.sh`.
 One run ≈ 10 min start + 5 min quality + 25 min loadgen. Results go to `/kaggle/working/out/<TAG>` and
 `/kaggle/working/<TAG>.tgz`; copy them into `results/` of the repository.
 Edit the configuration cell, then Run All. To try another variant in the same session: run the last
@@ -143,17 +144,11 @@ pip install -q pyarrow transformers huggingface_hub aiohttp
     ("code", """
 # ---- configuration of this run: everything is passed to server/launch.sh and router.py as env vars ----
 CFG = {
-    "TAG": "h1-awq-dp2",
-    "MODEL_REPO": "Qwen/Qwen3-8B-AWQ",
-    "MODEL_REV": "4da05a8edb55c6046cce958586c33b61da07bb79",
-    "MODEL_DIR": "/tmp/models/Qwen3-8B-AWQ",   # or a folder inside an attached weights dataset
-    "NUM_GPUS": "2",
-    "GPU_MEM_UTIL": "0.92",
-    "MAX_MODEL_LEN": "8192",
-    # JSON values must not contain spaces: VLLM_EXTRA_ARGS is word-split by the shell
-    "VLLM_EXTRA_ARGS": "",
-    "ROUTER_SLACK": "4",
-    "ROUTER_MAX_INFLIGHT": "0",
+    "TAG": "solution-8b",
+    # the submitted solution is the default of server/launch.sh (PRESET=qwen3-8b): own W8A16 GPTQ
+    # (attached dataset bidauletsanzhar/soup-qwen3-8b-w8a16) + TP2 + EAGLE3 + router long gate K=2, shortest first.
+    # Bonus model: "PRESET": "qwen3-30b-a3b". Any launch.sh / router env var added here overrides the preset.
+    "PRESET": "qwen3-8b",
 }
 with open("/kaggle/working/run.env", "w") as f:
     for k, v in CFG.items():

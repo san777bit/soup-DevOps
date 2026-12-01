@@ -1,11 +1,56 @@
 #!/usr/bin/env bash
 # One command in a clean Kaggle notebook with GPU T4 x2:  bash server/launch.sh  -> http://localhost:8000
+# (the submitted solution, see PRESET below; PRESET=qwen3-30b-a3b for the bonus model)
 # Engine replicas behind the router: GPUS_PER_REPLICA=1 -> one replica per GPU (data parallel),
 # GPUS_PER_REPLICA=2 -> one tensor-parallel replica over both GPUs.
 # Everything is configurable through env vars, so experiments do not need code edits.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# ---- 0. preset: the submitted solution unless PRESET=none; any variable set by the caller wins ----
+#   qwen3-8b (default)  own W8A16 GPTQ + TP2 + EAGLE3 (3 tokens) + router long gate K=2, shortest first
+#   qwen3-30b-a3b       bonus: official GPTQ-Int4 + TP2 + EAGLE3 (dynamic schedule) + the same gate
+#   none                plain defaults below (experiments)
+PRESET="${PRESET:-qwen3-8b}"
+find_ds() {  # folder with config.json inside an attached Kaggle Dataset whose path contains $1
+  [[ -d /kaggle/input ]] || return 1
+  local c; c="$(find /kaggle/input -path "*$1*" -name config.json 2>/dev/null | head -1)"
+  [[ -n "$c" ]] && dirname "$c"
+}
+if [[ "$PRESET" != none ]]; then
+  : "${GPUS_PER_REPLICA:=2}"
+  export ROUTER_LONG_CHARS="${ROUTER_LONG_CHARS:-8000}" ROUTER_LONG_CONCURRENCY="${ROUTER_LONG_CONCURRENCY:-2}" \
+         ROUTER_LONG_ORDER="${ROUTER_LONG_ORDER:-sjf}"
+fi
+case "$PRESET" in
+  qwen3-8b)
+    if [[ -z "${MODEL_DIR:-}" ]]; then
+      if d="$(find_ds soup-qwen3-8b-w8a16)"; then MODEL_DIR="$d"   # public dataset, attached to the notebook
+      else  # not attached: community GPTQ-Int8 from HF (H18: same speed, quality 75.33 %)
+        MODEL_REPO="${MODEL_REPO:-JunHowie/Qwen3-8B-GPTQ-Int8}"
+        MODEL_REV="${MODEL_REV:-e131f54dea2ba1f99bbee218f75548ed00646cb9}"
+        MODEL_DIR=/tmp/models/Qwen3-8B-GPTQ-Int8
+      fi
+    fi
+    if [[ -z "${DRAFT_DIR:-}" && -z "${DRAFT_REPO:-}" ]]; then
+      if d="$(find_ds soup-qwen3-8b-eagle3)"; then DRAFT_DIR="$d"
+      else DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3; DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4
+           DRAFT_DIR=/tmp/models/eagle3; fi
+    fi
+    [[ -n "${SPEC_CONFIG:-}" ]] || SPEC_CONFIG='{"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3}'
+    ;;
+  qwen3-30b-a3b)
+    : "${SERVED_MODEL:=qwen3-30b-a3b}"
+    : "${MODEL_REPO:=Qwen/Qwen3-30B-A3B-GPTQ-Int4}" "${MODEL_REV:=9b534e4318b7ebc3c961a839f13eb18b1833f441}"
+    : "${MODEL_DIR:=/tmp/models/Qwen3-30B-A3B-GPTQ-Int4}"
+    : "${DRAFT_REPO:=RedHatAI/Qwen3-30B-A3B-speculator.eagle3}" "${DRAFT_REV:=6afc5aa2477b923467fb9a8d906782b984a9a6ba}"
+    : "${DRAFT_DIR:=/tmp/models/eagle3-30b}"
+    [[ -n "${SPEC_CONFIG:-}" ]] || SPEC_CONFIG='{"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3,"num_speculative_tokens_per_batch_size":[[1,4,3],[5,16,2],[17,4096,1]]}'
+    ;;
+  none) ;;
+  *) echo "unknown PRESET=$PRESET (qwen3-8b | qwen3-30b-a3b | none)" >&2; exit 2 ;;
+esac
 PORT="${PORT:-8000}"
 BASE_PORT="${BASE_PORT:-8001}"
 NUM_GPUS="${NUM_GPUS:-2}"
