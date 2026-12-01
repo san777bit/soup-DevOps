@@ -21,6 +21,8 @@ weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 | run (full, kit loadgen + quality, one Kaggle session) | S1 | S2 | S3 | S4 | quality | errors | SCORE |
 |---|---|---|---|---|---|---|---|
+| Qwen3-8B, public notebook on tag `v1-final`, clean batch session (ready at 671 s) | 83.75 (×1.54) | 4.2 (×1.27) | 9.8 (×4.45) | 82.0 (×1.49) | 75.67 % | 0 | **+80.3** |
+| Qwen3-30B-A3B, public bonus notebook on `v1-final`, clean batch session (ready at 704 s) | 90.5 (×1.23) | 4.3 (×1.59) | 14.0 (×1.27) | 97.5 (×1.18) | 78.33 % | 0 | **+30.9** |
 | Qwen3-8B, public notebook, clean batch session (ready at 632 s) | 91.75 (×1.68) | 4.5 (×1.36) | 10.0 (×4.55) | 89.5 (×1.63) | 75.0 % (baseline 75.33 %) | 0 | **+93.5** |
 | Qwen3-8B, `PRESET=qwen3-8b` | 85.5 (×1.57) | 4.3 (×1.30) | 10.0 (×4.55) | 83.5 (×1.52) | 76.3 % (baseline 75.3 %) | 0 | **+84.1** |
 | Qwen3-30B-A3B vs `baseline_30b.json`, `PRESET=qwen3-30b-a3b` | 89.5 (×1.21) | 4.4 (×1.63) | 14.0 (×1.27) | 98.0 (×1.19) | 78.33 % | 0 | **+31.3** |

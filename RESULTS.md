@@ -286,3 +286,14 @@ engine start (compile, CUDA graphs) 321 s.
 
 GPU util 97–100 % on both cards in S1, S2, S4. Same config as the +84.1 run in the interactive session; the
 difference (S1 85.5 → 91.75, S4 83.5 → 89.5) is session-to-session spread.
+
+## 2026-12-01 — submission notebooks on the pinned tag `v1-final`, clean batch sessions
+
+| notebook | ready (notebook time) | S1 | S2 | S3 | S4 | quality | errors | SCORE |
+|---|---|---|---|---|---|---|---|---|
+| 8B `soup-qwen3-8b-inference-2xt4` v3 | 671 s (pip 313 s, weight copy hidden, engine 342 s) | 83.75 (×1.54) | 4.2 (×1.27) | 9.8 (×4.45) | 82.0 (×1.49) | 75.67 % (baseline 75.33 %) | 0 | **+80.3** |
+| 30B `soup-qwen3-30b-a3b-inference-2xt4` v1, vs `baseline_30b.json` | 704 s (pip 193 s, HF download 95 s, engine 407 s) | 90.5 (×1.23) | 4.3 (×1.59) | 14.0 (×1.27) | 97.5 (×1.18) | 78.33 % | 0 | **+30.9** |
+
+Both under the 900 s start limit, GPU util 97–100 % in S1, S2, S4, gate order `sjf` confirmed in router stats.
+8B over three clean/interactive runs of the same config: +84.1, +93.5, +80.3 (spread mostly S1/S4).
+30B: +31.3 interactive, +30.9 clean: stable, bonus bar +20 passed in both.
