@@ -78,6 +78,20 @@ mkdir -p "$LOG_DIR"
 t0=$(date +%s)
 log() { echo "[launch +$(( $(date +%s) - t0 ))s] $*"; }
 
+# ---- 0b. weights inside attached datasets (slow GCS FUSE mount): copy to local disk while packages install ----
+STAGE_PIDS=()
+stage_dir() {  # VAR: if the folder in $VAR is on /kaggle/input, copy it to /tmp/models in the background
+  local src="${!1}" dst
+  [[ -n "$src" && "$src" == /kaggle/input/* && -f "$src/config.json" ]] || return 0
+  dst="/tmp/models/staged-$(basename "$src")"
+  python "$HERE/stage_weights.py" "$src" "$dst" > "$LOG_DIR/stage_$1.log" 2>&1 &
+  STAGE_PIDS+=($!)
+  printf -v "$1" '%s' "$dst"
+  log "copying $src -> $dst in the background"
+}
+stage_dir MODEL_DIR
+stage_dir DRAFT_DIR
+
 # ---- 1. packages ----
 if [[ -z "$WHEELS_DIR" && -d /kaggle/input ]]; then  # attached wheels dataset, wherever Kaggle mounts it
   whl="$(find /kaggle/input -name "vllm-${VLLM_VERSION}*.whl" 2>/dev/null | head -1)"
@@ -93,6 +107,11 @@ if ! python -c "import vllm, sys; sys.exit(vllm.__version__ != '$VLLM_VERSION')"
   fi
 fi
 python -c "import aiohttp" 2>/dev/null || pip install -q aiohttp
+
+for pid in "${STAGE_PIDS[@]}"; do
+  wait "$pid" || { log "weight copy failed:"; cat "$LOG_DIR"/stage_*.log; exit 1; }
+done
+(( ${#STAGE_PIDS[@]} )) && log "$(cat "$LOG_DIR"/stage_*.log | tr '\n' ' ')"
 
 # ---- 2. weights ----
 fetch() {  # repo rev dir
