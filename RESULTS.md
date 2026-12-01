@@ -267,3 +267,22 @@ Full runs with quality:
 | 30B GPTQ-Int4 + EAGLE3 dyn A + gate K=2 **SJF** | 89.5 (×1.21) | 4.4 (×1.63) | 14.0 (×1.27) | 98.0 (×1.19) | 78.33 % | **+31.3** | +28.7 (FIFO) |
 
 Errors 0 in all runs. 30B quality 78.33 % is inside its own no-speculation spread (78.33–80.33 %).
+
+## 2026-12-01 — public submission notebook (`bidauletsanzhar/soup-qwen3-8b-inference-2xt4`), batch run v2
+
+Clean Kaggle batch session, GPU T4 x2, inputs attached as in the submission; `bash soup/server/launch.sh` with defaults.
+
+Version 1 **failed the start limit**: vLLM read the 8.9 GB checkpoint straight from the dataset mount (GCS FUSE,
+no prefetch because the file is larger than the 5.6 GB of free RAM) and was still at 0 % of the shard after 900 s.
+Fix (`server/stage_weights.py`, c5cc291): copy the weight folders to local disk in 8 threads with 64 MiB reads,
+in the background while vLLM installs: 8.9 GiB in 64 s (143 MiB/s), EAGLE3 1.9 GiB in 15 s, fully hidden.
+
+Version 2: ready at **632 s of the notebook** (limit 900 s): clone 12 s, pip from the wheels dataset 299 s,
+engine start (compile, CUDA graphs) 321 s.
+
+| S1 | S2 | S3 | S4 | quality | errors | SCORE |
+|---|---|---|---|---|---|---|
+| 91.75 (×1.68) | 4.5 (×1.36) | 10.0 (×4.55) | 89.5 (×1.63) | 75.0 % (baseline 75.33 %) | 0 | **+93.5** |
+
+GPU util 97–100 % on both cards in S1, S2, S4. Same config as the +84.1 run in the interactive session; the
+difference (S1 85.5 → 91.75, S4 83.5 → 89.5) is session-to-session spread.

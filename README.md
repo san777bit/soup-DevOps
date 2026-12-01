@@ -8,7 +8,7 @@ bash server/launch.sh                          # Qwen3-8B, served as qwen3-8b on
 PRESET=qwen3-30b-a3b bash server/launch.sh     # bonus model, served as qwen3-30b-a3b
 ```
 
-Notebook: `notebooks/full_run.ipynb` (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
+Public notebook: [bidauletsanzhar/soup-qwen3-8b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-8b-inference-2xt4) (`notebooks/solution.ipynb`) (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
 weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 - **Weights:** own W8A16 GPTQ of Qwen3-8B (int8 weights, fp16 activations, Marlin kernel), from the attached public
@@ -21,6 +21,7 @@ weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 | run (full, kit loadgen + quality, one Kaggle session) | S1 | S2 | S3 | S4 | quality | errors | SCORE |
 |---|---|---|---|---|---|---|---|
+| Qwen3-8B, public notebook, clean batch session (ready at 632 s) | 91.75 (×1.68) | 4.5 (×1.36) | 10.0 (×4.55) | 89.5 (×1.63) | 75.0 % (baseline 75.33 %) | 0 | **+93.5** |
 | Qwen3-8B, `PRESET=qwen3-8b` | 85.5 (×1.57) | 4.3 (×1.30) | 10.0 (×4.55) | 83.5 (×1.52) | 76.3 % (baseline 75.3 %) | 0 | **+84.1** |
 | Qwen3-30B-A3B vs `baseline_30b.json`, `PRESET=qwen3-30b-a3b` | 89.5 (×1.21) | 4.4 (×1.63) | 14.0 (×1.27) | 98.0 (×1.19) | 78.33 % | 0 | **+31.3** |
 
