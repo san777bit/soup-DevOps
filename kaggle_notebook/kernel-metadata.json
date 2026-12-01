@@ -1,0 +1,17 @@
+{
+  "id": "bidauletsanzhar/soup-qwen3-8b-inference-2xt4",
+  "title": "soup-qwen3-8b-inference-2xt4",
+  "code_file": "solution.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["gefghfhrgbnrtbrtbrt/devops-contest-inference-2xt4", "bidauletsanzhar/soup-vllm-wheels",
+                      "bidauletsanzhar/soup-qwen3-8b-w8a16", "bidauletsanzhar/soup-qwen3-8b-eagle3"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

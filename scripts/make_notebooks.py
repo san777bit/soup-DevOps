@@ -199,9 +199,63 @@ sleep 15; nvidia-smi --query-gpu=index,memory.used --format=csv
 ]
 
 
+SOLUTION = [
+    ("markdown", f"""
+# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 behind a scheduling router
+
+Soup DevOps contest "Inference on two GPUs". Code, hypotheses table and logs: {REPO_URL.removesuffix(".git")}
+
+Settings: **GPU T4 x2**, Internet On. Inputs (all public): the contest kit, `bidauletsanzhar/soup-vllm-wheels`,
+`bidauletsanzhar/soup-qwen3-8b-w8a16`, `bidauletsanzhar/soup-qwen3-8b-eagle3`.
+
+**The server starts with one command:** `bash soup/server/launch.sh` → OpenAI-compatible API on `http://localhost:8000`,
+model `qwen3-8b`. Bonus model: `PRESET=qwen3-30b-a3b bash soup/server/launch.sh` (model `qwen3-30b-a3b`).
+
+The cells after the start run the kit's quality check, load generator (S3, S1, S2, S4) and scoring.
+"""),
+    ("code", f"""
+%%bash
+cd /kaggle/working
+[ -d soup ] && git -C soup pull -q || git clone -q --depth 1 {REPO_URL} soup
+git -C soup log --oneline -1
+"""),
+    ("code", """
+%%bash
+# the single launch command: packages from the wheels dataset, weights, TP2 engine with EAGLE3, router
+time bash /kaggle/working/soup/server/launch.sh
+"""),
+    ("code", f"""
+%%bash
+mkdir -p /kaggle/working/out && cd /kaggle/working/out
+pip install -q pyarrow transformers > /dev/null 2>&1
+{FIND_KIT}
+setsid nohup nvidia-smi --query-gpu=timestamp,index,utilization.gpu,memory.used \\
+  --format=csv,noheader,nounits -l 1 > gpu.csv 2>/dev/null &
+time python "$KIT/quality.py" --out quality.json 2>&1 | tail -5
+"""),
+    ("code", f"""
+%%bash
+# ~25 min: S3, S1, S2, S4
+cd /kaggle/working/out
+{FIND_KIT}
+python -u "$KIT/loadgen.py" --out run.json 2>&1 | while IFS= read -r l; do printf '%s %s\\n' "$(date +%s.%N)" "$l"; done | tee loadgen.log
+"""),
+    ("code", f"""
+%%bash
+cd /kaggle/working/out
+{FIND_KIT}
+python "$KIT/score.py" --run run.json --quality quality.json | tee score.txt
+python /kaggle/working/soup/scripts/gpu_util.py --smi gpu.csv --log loadgen.log --json gpu_util.json | tee -a score.txt
+curl -s localhost:8000/router/stats > router_stats.json; cat router_stats.json; echo
+cp -r /tmp/serve_logs ./serve_logs 2>/dev/null || true
+pkill -f "vllm serve"; pkill -f server/router.py; pkill -f "nvidia-smi --query-gpu"; true
+"""),
+]
+
+
 def main():
     for name, cells in [("prepare_wheels", PREPARE_WHEELS), ("prepare_weights", PREPARE_WEIGHTS),
-                        ("day1_t4_matrix", DAY1), ("full_run", FULL_RUN)]:
+                        ("day1_t4_matrix", DAY1), ("full_run", FULL_RUN), ("solution", SOLUTION)]:
         p = ROOT / "notebooks" / f"{name}.ipynb"
         p.write_text(json.dumps(nb(cells), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print("wrote", p.relative_to(ROOT))
