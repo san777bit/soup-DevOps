@@ -1,0 +1,5 @@
+[launch +0s] installing vllm from /kaggle/input/datasets/bidauletsanzhar/soup-vllm-wheels/wheels
+patched (prefill/verify tile overrides + prefill SDPA): /usr/local/lib/python3.13/dist-packages/vllm/v1/attention/ops/triton_unified_attention.py
+[launch +20s] starting replica 0 on GPU 0,1, port 8001
+[launch +20s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +281s] ready: http://localhost:8000 (logs in /kaggle/working/runs/cold/serve_logs)

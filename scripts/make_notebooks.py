@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/san777bit/soup-DevOps.git"
-SOLUTION_TAG = "v1-final"  # git tag that the public solution notebook runs
+SOLUTION_TAG = "v2-sdpa"  # git tag that the public solution notebook runs
+SOLUTION_TAG_30B = "v1-final"  # the bonus notebook stays on its submitted tag
 
 FIND_WHEELS = 'WHEELS=$(dirname "$(find /kaggle/input -name "vllm-0.34.0*.whl" 2>/dev/null | head -1)" 2>/dev/null || true)'
 FIND_KIT = 'KIT=$(dirname "$(find /kaggle/input -name quality.py 2>/dev/null | head -1)")'
@@ -202,7 +203,7 @@ sleep 15; nvidia-smi --query-gpu=index,memory.used --format=csv
 
 SOLUTION = [
     ("markdown", f"""
-# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 behind a scheduling router
+# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 + SDPA prefill attention behind a scheduling router
 
 Soup DevOps contest "Inference on two GPUs". Code, hypotheses table and logs: {REPO_URL.removesuffix(".git")}
 
@@ -211,6 +212,9 @@ Settings: **GPU T4 x2**, Internet On. Inputs (all public): the contest kit, `bid
 
 **The server starts with one command:** `bash soup/server/launch.sh` → OpenAI-compatible API on `http://localhost:8000`,
 model `qwen3-8b`. Bonus model: `PRESET=qwen3-30b-a3b bash soup/server/launch.sh` (model `qwen3-30b-a3b`).
+
+Turing (T4) has no FlashAttention: prefill attention runs through torch SDPA (memory-efficient kernel, exact
+attention, ×6–8 faster than the Triton kernel on SM75), verify batches above 32 requests use a tuned Triton launch.
 
 The cells after the start run the kit's quality check, load generator (S3, S1, S2, S4) and scoring.
 """),
@@ -256,10 +260,13 @@ pkill -f "vllm serve"; pkill -f server/router.py; pkill -f "nvidia-smi --query-g
 
 M30 = "qwen3-30b-a3b"
 _R30 = [  # the same notebook for the bonus model: preset, served name, 30B baseline
-    ("# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 behind a scheduling router",
+    ("# Qwen3-8B on 2× T4: TP2 vLLM + own W8A16 + EAGLE3 + SDPA prefill attention behind a scheduling router",
      "# Bonus: Qwen3-30B-A3B on 2× T4: TP2 vLLM GPTQ-Int4 + EAGLE3 behind a scheduling router"),
     ("**The server starts with one command:** `bash soup/server/launch.sh`",
      "**This notebook runs the bonus model.** Main model: `bash soup/server/launch.sh`"),
+    (f"--branch {SOLUTION_TAG}", f"--branch {SOLUTION_TAG_30B}"),
+    ("Turing (T4) has no FlashAttention: prefill attention runs through torch SDPA (memory-efficient kernel, exact\n"
+     "attention, ×6–8 faster than the Triton kernel on SM75), verify batches above 32 requests use a tuned Triton launch.\n\n", ""),
     ("time bash /kaggle/working/soup/server/launch.sh", f"time PRESET={M30} bash /kaggle/working/soup/server/launch.sh"),
     ('quality.py" --out quality.json', f'quality.py" --model {M30} --out quality.json'),
     ('loadgen.py" --out run.json', f'loadgen.py" --model {M30} --out run.json'),

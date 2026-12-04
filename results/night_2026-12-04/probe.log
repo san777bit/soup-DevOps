@@ -1,0 +1,8 @@
+[23:54:57] p-ref: launch ()
+{"tag": "p-ref", "P-long x1 s": 4.487, "P-short x7 s": 2.309, "prefill tok/s long x1": 780, "prefill tok/s short x7": 1516, "P-long x4 s": 18.759, "P-short x28 s": 9.296, "prefill tok/s long x4": 746, "prefill tok/s short x28": 1506, "D-ctxS 32x128 s": 10.051, "D-ctxS tok/s": 408, "D-ctxL 32x128 s": 17.419, "D-ctxL tok/s": 235}
+[23:59:50] p-ref: {"tag": "p-ref", "P-long x1 s": 4.487, "P-short x7 s": 2.309, "prefill tok/s long x1": 780, "prefill tok/s short x7": 1516, "P-long x4 s": 18.759, "P-short x28 s": 9.296, "prefill tok/s long x4": 746, "prefill tok/s short x28": 1506, "D-ctxS 32x128 s": 10.051, "D-ctxS tok/s": 408, "D-ctxL 32x128 s": 17.419, "D-ctxL tok/s": 235}
+patched: /usr/local/lib/python3.13/dist-packages/vllm/v1/attention/ops/triton_unified_attention.py
+[23:59:54] p-tile-64-32-4-1: launch (SOUP_PREFILL_ATTN=64,32,4,1)
+{"tag": "p-tile-64-32-4-1", "P-long x1 s": 17.845, "P-short x7 s": 4.745, "prefill tok/s long x1": 196, "prefill tok/s short x7": 738, "P-long x4 s": 72.514, "P-short x28 s": 17.31, "prefill tok/s long x4": 193, "prefill tok/s short x28": 809, "D-ctxS 32x128 s": 10.013, "D-ctxS tok/s": 409, "D-ctxL 32x128 s": 17.694, "D-ctxL tok/s": 231}
+[00:06:26] p-tile-64-32-4-1: {"tag": "p-tile-64-32-4-1", "P-long x1 s": 17.845, "P-short x7 s": 4.745, "prefill tok/s long x1": 196, "prefill tok/s short x7": 738, "P-long x4 s": 72.514, "P-short x28 s": 17.31, "prefill tok/s long x4": 193, "prefill tok/s short x28": 809, "D-ctxS 32x128 s": 10.013, "D-ctxS tok/s": 409, "D-ctxL 32x128 s": 17.694, "D-ctxL tok/s": 231}
+[00:06:28] p-tile-64-64-4-1: launch (SOUP_PREFILL_ATTN=64,64,4,1)

@@ -297,3 +297,120 @@ difference (S1 85.5 → 91.75, S4 83.5 → 89.5) is session-to-session spread.
 Both under the 900 s start limit, GPU util 97–100 % in S1, S2, S4, gate order `sjf` confirmed in router stats.
 8B over three clean/interactive runs of the same config: +84.1, +93.5, +80.3 (spread mostly S1/S4).
 30B: +31.3 interactive, +30.9 clean: stable, bonus bar +20 passed in both.
+
+## 2026-12-02 — safe block H24–H27 (`scripts/safe_block.sh`, raw: `results/safe_2026-12-02/`)
+
+Scheduler/engine knobs only, outputs unchanged. Community GPTQ-Int8 weights (own W8A16 dataset not attached in
+this session; same speed, H18), TP2 + EAGLE3 3 tokens + gate K=2 shortest first. All rows from one session.
+
+| run | change | S1 | S2 | S3 | S4 |
+|---|---|---|---|---|---|
+| safe-ref | submitted config | 86.0 | 4.3 | — | 84.0 |
+| h24-mnbt4096 | `--max-num-batched-tokens 4096` | 86.75 | 4.3 | — | 84.5 |
+| h25-k3 | gate K=3 | — | 4.3 | — | — |
+| h25-k1 | gate K=1 | — | 4.1 | — | — |
+| h26-dyn | spec `[[1,16,3],[17,4096,2]]` | 81.0 | — | — | 87.0 |
+| h27-suffix | `{"method":"suffix","num_speculative_tokens":8,"suffix_decoding_max_cached_requests":0}` | — | — | 6.6 (TPOT 20 ms) | — |
+
+All four negative or noise; the submitted config stays. The planned final full run was stopped to save quota
+(no config changed).
+
+## 2026-12-02 — H28 DFlash drafter (`scripts/dflash_block.sh`, `dflash_block2.sh`, `dflash_diag.py`, raw: `results/dflash_2026-12-02/`)
+
+Measurement only. Organisers allow any lossless draft method; this head is not served because its training data
+(paper: Nemotron Post-Training V2 + CodeAlpaca) has no stated splits or decontamination against GSM8K/TriviaQA/CRUXEval.
+Target: community GPTQ-Int8, TP2, gate K=2 sjf.
+
+| run | spec | S3 good/min | TPOT p50/p95 ms | acceptance length | quality |
+|---|---|---|---|---|---|
+| h28-plain | none | 5.4 | — | — | 75.0 % |
+| h28-dflash15 | DFlash 15, unpatched | 3.0 (15 req in 320 s) | — | 1.00 | 75.0 % (= greedy, nothing accepted) |
+| diag tp2-eager, offline, unpatched | DFlash 15 | — | — | 1.00 (0 of 15300 drafted tokens) | — |
+| diag tp2-eager, offline, patched | DFlash 15 | — | — | 2.87 | — |
+| h28p-dflash15 | DFlash 15, patched | 9.0 | 13 / 18 | 3.85 | 75.33 % |
+| h28p-dflash7 | DFlash 7, patched | 9.2 | 12 / 16 | 2.98 | — |
+| reference (earlier sessions) | EAGLE3 3 | 9.8–10.0 | 11 / 14 | 2.5–3.0 | 75.0–76.3 % |
+
+Root cause of 1.00: `hidden_norm(fc(concat(5 target hidden states)))` in fp16; Qwen3's large activations push `fc`
+to inf (draft weights themselves are small, max |w| 6.6). Fix: divide each input row by max/64 before `fc`; RMSNorm
+removes the scale. Even fixed, acceptance stays at 3.85 (paper 6.5 in bf16), and verifying 16 tokens per step costs
+more than EAGLE3's 4, so S3 does not improve; S1/S4 (batch 32–64) were not run. Diff vs plain greedy over the 300
+quality tasks: same verdict 299/300, identical answer tails 270/300 (fp16 numerical noise of batched verification).
+
+
+## 2026-12-04 night — H29–H38: Turing attention (`scripts/night_a.sh` … `night_e.sh`, raw: `results/night_2026-12-04/`)
+
+One Kaggle session, community GPTQ-Int8 weights (own W8A16 dataset not attached; same speed, H18), TP2 + EAGLE3 3 tokens,
+gate K=2 shortest first unless stated. All rows below are from this session (it was slower than earlier ones:
+reference S1 81–83 instead of 85–92).
+
+### Diagnosis
+
+- `scripts/sampler.sh` (top + nvidia-smi every 10 s): in S1/S2/S4 both T4 sit at the 70 W cap (throttle reason
+  `SW power cap`, SM clock 1.2–1.36 of 1.59 GHz); CPU ~20 % idle, router ~1.5 % of a core. GPU-bound, not CPU-bound.
+- `scripts/prefill_probe.py` (random-token prompts straight to vLLM, no prefix-cache hits):
+
+| probe | tokens/s |
+|---|---|
+| prefill, 1 × 3500-token prompt | 780 |
+| prefill, 7 × 500-token prompts (same linear work) | 1516 |
+| decode 32 × 128 tokens at 300-token context | 408 |
+| decode 32 × 128 tokens at 1500-token context | 235 |
+
+  Same matmul work, half the speed with long prompts: attention is ~half of long-prompt prefill and ~40 % of
+  decode at S1 context lengths.
+- `scripts/attn_bench.py` (vLLM's Triton `unified_attention` alone, one T4, TP2 shapes 16 q / 4 kv heads): a 2048-token
+  prefill chunk at 3500 context takes 57–59 ms per layer (~0.7 TFLOPS; ×36 layers ≈ 2 s per chunk). Torch SDPA
+  (memory-efficient CUTLASS kernel, works on SM75) on the same chunk after gathering the paged KV: 6.9 ms (×8.3),
+  max abs diff 1.2e-4. Larger Triton query tiles (`BLOCK_M` 64/128) are 4× slower on Turing (probe `p-tile-64-32-4-1`:
+  prefill 196 tok/s).
+
+### Scored runs
+
+| run | change | S1 | S2 | S3 | S4 | quality | SCORE |
+|---|---|---|---|---|---|---|---|
+| a-ref | submitted config | 81.0 | 4.2 | — | 82.5 | — | — |
+| b-ref | submitted config, 90 min later | 83.0 | 4.2 | — | 81.5 | — | — |
+| h29-norouter | loadgen → vLLM directly (router on another port) | 83.5 | — | — | 82.5 | — | — |
+| h30-exllama | `VLLM_DISABLED_KERNELS=MarlinLinearKernel,ConchLinearKernel` → Exllama int8 GEMM | 68.0 | 4.3 | 8.2 | 66.0 | — | — |
+| h31-api2 | `--api-server-count 2` | 84.5 | — | — | 81.5 | — | — |
+| **h33-sdpa** | **prefill attention through torch SDPA (`SOUP_PREFILL_SDPA=1`)** | **90.5** | **6.4** | **10.0** | **82.5** | **74.7 %** | **+106.9** |
+| h34-vsdpa | + decode/verify attention as one batched SDPA (`SOUP_VERIFY_SDPA=1`), needs `cudagraph_mode` PIECEWISE | 78.5 | — | 6.2 | 73.0 | — | — |
+| h34-pw | H33 + PIECEWISE only (control) | 91.25 | — | 6.4 | 82.5 | — | — |
+| h35-api2 | H33 + `--api-server-count 2` | 89.5 | — | — | 83.0 | — | — |
+| h36-direct | H33, no router (so no long gate) | 91.0 | 6.4 | — | 82.0 | — | — |
+| h37-v2d | H33 + `SOUP_VERIFY_ATTN=32,2,1,-1` (Triton verify launch for > 32 requests) | 91.5 | — | — | 85.5 | — | — |
+| h38-spec4 | H33 + 4 draft tokens at batch 1 (`[[1,1,4],[2,4096,3]]`) | — | — | 10.0 | — | — | — |
+| final-sdpa | H33, full run | 90.25 | 6.4 | 10.0 | 81.5 | 74.7 % | +106.2 |
+| r2-h33 | H33 again (pair 2) | 90.5 | — | — | 82.0 | — | — |
+| r2-h37 | H37 again (pair 2) | 90.75 | — | — | 85.5 | — | — |
+| **final-sdpa-v2d** | **H33 + H37, full run** | **90.75** | **6.4** | **10.0** | **85.0** | **74.7 %** | **+108.3** |
+
+All runs 0 errors; GPU util in S1/S2/S4 92–95 % with SDPA (97–99 % before: same work done faster, more host time per
+step), both cards. Startup unchanged (patch is pure Python: 105–112 s warm, the compile cache does not depend on it).
+
+README numbering vs run tags: H29 = h29-norouter, H30 = h30-exllama, H31 = h31-api2 and h35-api2, H32 = p-tile-*,
+H33 = h33-sdpa / final-sdpa, H34 = h34-vsdpa / h34-pw, H35 = h36-direct, H36 = `attn_bench.py verify`, H37 = h37-v2d /
+r2-h37 / final-sdpa-v2d, H38 = h38-spec4.
+
+Not tested: own W8A16 weights with H33/H37 (dataset not attached; attention is independent of the weight format),
+30B bonus model with H33 (same Triton attention path, likely S2 gain too).
+
+### Block G (`scripts/night_g.sh`, raw: `results/night_2026-12-04/block_g/`): cold start and hidden-split quality
+
+Quality on `quality.py --split hidden --seed 0` (1000 tasks: 400 GSM8K, 300 CRUXEval, 300 TriviaQA), all in one session:
+
+| run | server | ready | acc | gsm8k | cruxeval | triviaqa |
+|---|---|---|---|---|---|---|
+| cold | ours (GPTQ-Int8 + EAGLE3 + SDPA + 2D verify), vLLM reinstalled, caches removed | 281 s | **75.8 %** | 95.0 | 65.3 | 60.7 |
+| q-nosdpa | same, stock Triton attention | 110 s (warm) | 75.8 % | 95.0 | 65.7 | 60.3 |
+| q-base | kit baseline (fp16, TP2, engine defaults) | | **76.0 %** | 95.0 | 66.3 | 60.3 |
+| q-fp16 | fp16 weights + EAGLE3 + SDPA + 2D verify | 267 s | 76.0 % | 95.0 | 66.3 | 60.3 |
+
+Paired per task: ours vs baseline −0.2 pp (6 vs 8 discordant tasks, SE 0.37 pp), so the margin to the −3 pp limit is
+≈ 2.8 pp. SDPA vs stock attention 0.0 pp (5 vs 5). fp16 + our engine = baseline (1 vs 1): the whole −0.2 pp is Int8
+weights, inside noise; fp16 would cost speed (2× weight reads) for no measurable margin, not pursued.
+
+Cold start: 281 s from `bash server/launch.sh` (wheel install 20 s here because the dependencies were already
+installed, patch < 1 s, engine with empty torch.compile / Triton caches 261 s). The clean notebook earlier measured
+clone 12 s + pip 299–313 s + engine 321–342 s = 632–671 s; the SDPA patch adds no compile work, so ≈ 11 min of 15.

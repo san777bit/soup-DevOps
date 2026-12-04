@@ -1,0 +1,5 @@
+[02:26:51] r2-h33: S1 90.50, S2 0, S3 0, S4 82.00; quality:  SCORE: +29.4 (pass threshold +20) 
+[02:35:34] r2-h37: S1 90.75, S2 0, S3 0, S4 85.50; quality:  SCORE: +30.6 (pass threshold +20) 
+[02:35:35] H37 wins both pairs: full run
+[02:53:51] final-sdpa-v2d: S1 90.75, S2 6.40, S3 10.00, S4 85.00; quality: 74.7 SCORE: +108.3 (pass threshold +20) 
+[02:53:51] NIGHT F DONE

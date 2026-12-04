@@ -39,6 +39,10 @@ case "$PRESET" in
            DRAFT_DIR=/tmp/models/eagle3; fi
     fi
     [[ -n "${SPEC_CONFIG:-}" ]] || SPEC_CONFIG='{"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3}'
+    # prefill attention through torch SDPA instead of the Triton kernel (H33: S2 x1.27 -> x1.94, S1 +10 %)
+    export SOUP_PREFILL_SDPA="${SOUP_PREFILL_SDPA:-1}"
+    # Triton decode/verify launch for batches > 32 requests: KV tile 32, 2 warps, 1 stage (H37: S4 +4 %)
+    export SOUP_VERIFY_ATTN="${SOUP_VERIFY_ATTN-32,2,1,-1}"
     ;;
   qwen3-30b-a3b)
     : "${SERVED_MODEL:=qwen3-30b-a3b}"
@@ -107,6 +111,10 @@ if ! python -c "import vllm, sys; sys.exit(vllm.__version__ != '$VLLM_VERSION')"
   fi
 fi
 python -c "import aiohttp" 2>/dev/null || pip install -q aiohttp
+# DFlash drafter on fp16 (T4): guard its input projection against fp16 overflow (H28, scripts/patch_dflash_fp16.py)
+[[ "$SPEC_CONFIG" == *'"dflash"'* ]] && python "$HERE/../scripts/patch_dflash_fp16.py"
+# Turing attention: prefill through torch SDPA / Triton launch overrides (H33, scripts/patch_triton_prefill_tile.py)
+[[ -n "${SOUP_PREFILL_SDPA:-}${SOUP_PREFILL_ATTN:-}${SOUP_VERIFY_ATTN:-}" ]] && python "$HERE/../scripts/patch_triton_prefill_tile.py"
 
 for pid in "${STAGE_PIDS[@]}"; do
   wait "$pid" || { log "weight copy failed:"; cat "$LOG_DIR"/stage_*.log; exit 1; }

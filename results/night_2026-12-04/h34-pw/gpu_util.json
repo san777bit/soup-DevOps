@@ -1,0 +1,29 @@
+{
+ "S3": {
+  "avg_util": {
+   "0": 76.4,
+   "1": 81.2
+  },
+  "samples": 596,
+  "required": null,
+  "pass": null
+ },
+ "S1": {
+  "avg_util": {
+   "0": 93.8,
+   "1": 94.6
+  },
+  "samples": 478,
+  "required": 50.0,
+  "pass": true
+ },
+ "S4": {
+  "avg_util": {
+   "0": 90.0,
+   "1": 90.6
+  },
+  "samples": 240,
+  "required": 50.0,
+  "pass": true
+ }
+}

@@ -1,0 +1,400 @@
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247] Failed to reload cubin file statically launchable autotuner triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247] Traceback (most recent call last):
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/triton_bundler.py", line 245, in load_autotuners
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]     compile_result.reload_cubin_path()
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 3037, in reload_cubin_path
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]     raise RuntimeError(
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]         "Cubin file saved by TritonBundler not found at %s", cubin_location
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247]     )
+[rank1]:W1203 23:56:05.017000 6166 torch/_inductor/triton_bundler.py:247] RuntimeError: ('Cubin file saved by TritonBundler not found at %s', '/root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/inductor_cache/triton/1/SGCXS5SH6DKHKJTQESOUSFGKSIJMVGMEI54O246ZCV2UV4STBUPQ/triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2.cubin')
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247] Failed to reload cubin file statically launchable autotuner triton_red_fused_cat_rms_norm_1
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247] Traceback (most recent call last):
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/triton_bundler.py", line 245, in load_autotuners
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]     compile_result.reload_cubin_path()
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 3037, in reload_cubin_path
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]     raise RuntimeError(
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]         "Cubin file saved by TritonBundler not found at %s", cubin_location
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247]     )
+[rank0]:W1203 23:56:05.017000 6165 torch/_inductor/triton_bundler.py:247] RuntimeError: ('Cubin file saved by TritonBundler not found at %s', '/root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/inductor_cache/triton/0/F36G42CL4TXHIMOROPSA3OE3IGGQXVZWF6VWMEDGFRLAGFKZ553Q/triton_red_fused_cat_rms_norm_1.cubin')
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247] Failed to reload cubin file statically launchable autotuner triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247] Traceback (most recent call last):
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/triton_bundler.py", line 245, in load_autotuners
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]     compile_result.reload_cubin_path()
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 3037, in reload_cubin_path
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]     raise RuntimeError(
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]         "Cubin file saved by TritonBundler not found at %s", cubin_location
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247]     )
+[rank0]:W1203 23:56:05.018000 6165 torch/_inductor/triton_bundler.py:247] RuntimeError: ('Cubin file saved by TritonBundler not found at %s', '/root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/inductor_cache/triton/0/SGCXS5SH6DKHKJTQESOUSFGKSIJMVGMEI54O246ZCV2UV4STBUPQ/triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_2.cubin')
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247] Failed to reload cubin file statically launchable autotuner triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_3
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247] Traceback (most recent call last):
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/triton_bundler.py", line 245, in load_autotuners
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]     compile_result.reload_cubin_path()
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 3037, in reload_cubin_path
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]     raise RuntimeError(
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]         "Cubin file saved by TritonBundler not found at %s", cubin_location
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247]     )
+[rank1]:W1203 23:56:05.018000 6166 torch/_inductor/triton_bundler.py:247] RuntimeError: ('Cubin file saved by TritonBundler not found at %s', '/root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/inductor_cache/triton/1/6ZOODCMKNVU7Y4OC3W5H2CW3Z5OLGUWRUSRNNCBE52R62RUYKLMA/triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_3.cubin')
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247] Failed to reload cubin file statically launchable autotuner triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_3
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247] Traceback (most recent call last):
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/triton_bundler.py", line 245, in load_autotuners
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]     compile_result.reload_cubin_path()
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 3037, in reload_cubin_path
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]     raise RuntimeError(
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]         "Cubin file saved by TritonBundler not found at %s", cubin_location
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247]     )
+[rank0]:W1203 23:56:05.019000 6165 torch/_inductor/triton_bundler.py:247] RuntimeError: ('Cubin file saved by TritonBundler not found at %s', '/root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/inductor_cache/triton/0/6ZOODCMKNVU7Y4OC3W5H2CW3Z5OLGUWRUSRNNCBE52R62RUYKLMA/triton_poi_fused_add_cat_index_select_mul_split_split_with_sizes_sub_unsqueeze_view_3.cubin')
+(Worker_TP1 pid=6166) INFO 12-03 23:56:05 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=2 num_submods=2
+(Worker_TP0 pid=6165) INFO 12-03 23:56:05 [caching.py:368] reconstructed serializable fn from standalone compile artifacts. num_artifacts=2 num_submods=2
+(Worker_TP0 pid=6165) INFO 12-03 23:56:05 [decorators.py:326] [eagle_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/rank_0_0/model
+(Worker_TP0 pid=6165) INFO 12-03 23:56:05 [monitor.py:62] [eagle_head] torch.compile took 0.13 s in total
+(Worker_TP1 pid=6166) INFO 12-03 23:56:05 [decorators.py:326] [eagle_head] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/866930c3af27f0506deae27b63250f6c432780e2ed06fda7b2c28db85ad78f93/rank_1_0/model
+(Worker_TP1 pid=6166) INFO 12-03 23:56:05 [monitor.py:62] [eagle_head] torch.compile took 0.13 s in total
+(Worker_TP1 pid=6166) INFO 12-03 23:56:05 [monitor.py:91] [eagle_head] Initial profiling/warmup run took 0.00 s
+(Worker_TP0 pid=6165) INFO 12-03 23:56:05 [monitor.py:91] [eagle_head] Initial profiling/warmup run took 0.01 s
+(Worker_TP0 pid=6165) INFO 12-03 23:56:14 [gpu_worker.py:795] Available KV cache memory: 7.41 GiB
+(Worker_TP0 pid=6165) INFO 12-03 23:56:14 [kernel_warmup.py:294] JIT kernel warmup starting.
+(Worker_TP1 pid=6166) INFO 12-03 23:56:14 [kernel_warmup.py:294] JIT kernel warmup starting.
+JIT kernel warmup (44 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (44 compile keys):  25%|██▌       | 1/4 [00:00<00:00,  8.72kernel/s, _DecoratedTritonJitKernel (12 keys)](Worker_TP1 pid=6166) INFO 12-03 23:57:14 [kernel_warmup.py:304] JIT kernel warmup finished in 59.29s.
+JIT kernel warmup (44 compile keys): 100%|██████████| 4/4 [01:00<00:00, 15.05s/kernel, _DecoratedTritonJitKernel (8 keys)] 
+(Worker_TP0 pid=6165) INFO 12-03 23:57:15 [kernel_warmup.py:304] JIT kernel warmup finished in 60.69s.
+(EngineCore pid=6115) INFO 12-03 23:57:15 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP1 pid=6166) INFO 12-03 23:57:47 [model_runner.py:1216] Graph capturing finished in 19 secs, took 1.16 GiB
+(Worker_TP1 pid=6166) INFO 12-03 23:57:47 [gpu_worker.py:1175] Free memory on device (14.3/14.56 GiB) on startup. Desired GPU memory utilization is (0.92, 13.4 GiB). Actual usage is 5.71 GiB for consumed memory (weights + non-torch), 0.28 GiB for peak activation, and 1.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6548087870` (6.1 GiB) to fit into requested memory, or `--kv-cache-memory=7521229312` (7.0 GiB) to fully utilize gpu memory. Current kv cache memory in use is 7.41 GiB.
+(Worker_TP0 pid=6165) INFO 12-03 23:57:47 [model_runner.py:1216] Graph capturing finished in 19 secs, took 1.16 GiB
+(Worker_TP0 pid=6165) INFO 12-03 23:57:47 [gpu_worker.py:1175] Free memory on device (14.3/14.56 GiB) on startup. Desired GPU memory utilization is (0.92, 13.4 GiB). Actual usage is 5.71 GiB for consumed memory (weights + non-torch), 0.28 GiB for peak activation, and 1.16 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6548087870` (6.1 GiB) to fit into requested memory, or `--kv-cache-memory=7521229312` (7.0 GiB) to fully utilize gpu memory. Current kv cache memory in use is 7.41 GiB.
+(Worker_TP0 pid=6165) INFO 12-03 23:57:48 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=6166) INFO 12-03 23:57:48 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=6166) INFO 12-03 23:57:49 [extensible_kv_cache.py:693] Memory after warmup: 7.33 GiB free, 0.07 GiB committed to the KV cache, 0.95 GiB kept for transient activations (0.92 GiB allocated at peak, 0.95 GiB of torch reservation growth); 1200 KV cache blocks (5.42 GiB) fit within the requested 13.4 GiB. Torch may reserve up to 7.75 GiB.
+(Worker_TP0 pid=6165) INFO 12-03 23:57:49 [extensible_kv_cache.py:693] Memory after warmup: 7.33 GiB free, 0.07 GiB committed to the KV cache, 0.95 GiB kept for transient activations (0.92 GiB allocated at peak, 0.95 GiB of torch reservation growth); 1200 KV cache blocks (5.42 GiB) fit within the requested 13.4 GiB. Torch may reserve up to 7.75 GiB.
+(EngineCore pid=6115) INFO 12-03 23:57:49 [kv_cache_utils.py:1168] GPU KV cache size: 76,800 tokens, Maximum concurrency for 8,192 tokens per request: 9.38x
+(Worker_TP0 pid=6165) INFO 12-03 23:57:49 [extensible_kv_cache.py:536] Extended KV cache to 1200 blocks (5.42 GiB).
+(Worker_TP1 pid=6166) INFO 12-03 23:57:49 [extensible_kv_cache.py:536] Extended KV cache to 1200 blocks (5.42 GiB).
+(EngineCore pid=6115) INFO 12-03 23:57:49 [core.py:451] init engine (profile, create kv cache, warmup model) took 108.12 s (compilation: 0.51 s)
+(EngineCore pid=6115) INFO 12-03 23:57:50 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=6115) WARNING 12-03 23:57:50 [vllm.py:2282] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=6046) INFO 12-03 23:57:50 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=6046) INFO 12-03 23:57:51 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=6046) INFO 12-03 23:57:52 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=6046) WARNING 12-03 23:57:52 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=6046) INFO 12-03 23:57:52 [entry.py:139] Starting vLLM server on http://127.0.0.1:8001
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:188] Available routes are:
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /docs, Methods: GET, HEAD
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=6046) INFO 12-03 23:57:52 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [6046]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:46820 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46866 - "GET /health HTTP/1.1" 200 OK
+(Worker_TP0 pid=6165) WARNING 12-03 23:57:57 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO:     127.0.0.1:46868 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46848 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46856 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34108 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34122 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:03 [loggers.py:335] Engine 000: Avg prompt throughput: 198.1 tokens/s, Avg generation throughput: 2.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%, Prefix cache hit rate: 0.0%
+(APIServer pid=6046) INFO 12-03 23:58:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.84, Accepted throughput: 1.32 tokens/s, Drafted throughput: 4.70 tokens/s, Accepted: 16 tokens, Drafted: 57 tokens, Per-position acceptance rate: 0.474, 0.211, 0.158, Avg Draft acceptance rate: 28.1%
+INFO:     127.0.0.1:46824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34170 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46848 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46856 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34134 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34146 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34156 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43276 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46832 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43282 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:13 [loggers.py:335] Engine 000: Avg prompt throughput: 1050.0 tokens/s, Avg generation throughput: 0.9 tokens/s, Running: 1 reqs, Waiting: 2 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:43290 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46848 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52566 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46856 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:23 [loggers.py:335] Engine 000: Avg prompt throughput: 700.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:52594 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46856 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52854 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46824 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52606 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52612 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52626 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52640 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52656 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52668 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52862 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52678 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52680 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52694 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52700 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52730 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52738 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54470 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:33 [loggers.py:335] Engine 000: Avg prompt throughput: 1399.9 tokens/s, Avg generation throughput: 2.2 tokens/s, Running: 5 reqs, Waiting: 2 reqs, GPU KV cache usage: 3.1%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:52776 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52796 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54484 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52678 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52680 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52694 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52700 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52730 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52738 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52776 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52796 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54628 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54498 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54534 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54556 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54560 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54576 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54588 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54604 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40640 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40646 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:43 [loggers.py:335] Engine 000: Avg prompt throughput: 1450.7 tokens/s, Avg generation throughput: 75.9 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 16.0%, Prefix cache hit rate: 14.5%
+(APIServer pid=6046) INFO 12-03 23:58:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.94, Accepted throughput: 8.32 tokens/s, Drafted throughput: 26.62 tokens/s, Accepted: 333 tokens, Drafted: 1065 tokens, Per-position acceptance rate: 0.476, 0.307, 0.155, Avg Draft acceptance rate: 31.3%
+INFO:     127.0.0.1:40660 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52796 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40606 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54576 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40670 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52776 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54604 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54498 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54560 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52730 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52738 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54534 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54556 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40676 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54588 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52996 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52842 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53016 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:58:53 [loggers.py:335] Engine 000: Avg prompt throughput: 150.0 tokens/s, Avg generation throughput: 337.7 tokens/s, Running: 2 reqs, Waiting: 29 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 13.4%
+(APIServer pid=6046) INFO 12-03 23:58:53 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.20, Accepted throughput: 185.59 tokens/s, Drafted throughput: 465.87 tokens/s, Accepted: 1856 tokens, Drafted: 4659 tokens, Per-position acceptance rate: 0.513, 0.404, 0.278, Avg Draft acceptance rate: 39.8%
+INFO:     127.0.0.1:40606 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53022 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54576 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53030 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53558 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40620 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53564 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:03 [loggers.py:335] Engine 000: Avg prompt throughput: 1200.0 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 2 reqs, Waiting: 21 reqs, GPU KV cache usage: 3.2%, Prefix cache hit rate: 11.2%
+INFO:     127.0.0.1:52776 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53566 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52812 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53572 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54604 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54498 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53582 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37886 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54560 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37900 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:13 [loggers.py:335] Engine 000: Avg prompt throughput: 1050.0 tokens/s, Avg generation throughput: 0.7 tokens/s, Running: 2 reqs, Waiting: 14 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 9.8%
+INFO:     127.0.0.1:52730 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52738 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37924 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54534 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54556 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43496 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52736 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43502 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:23 [loggers.py:335] Engine 000: Avg prompt throughput: 1200.0 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 2 reqs, Waiting: 6 reqs, GPU KV cache usage: 3.2%, Prefix cache hit rate: 8.6%
+INFO:     127.0.0.1:54588 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43506 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43512 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43528 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48140 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53004 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53006 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48400 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:33 [loggers.py:335] Engine 000: Avg prompt throughput: 1202.8 tokens/s, Avg generation throughput: 1.0 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 64.1%, Prefix cache hit rate: 36.2%
+(APIServer pid=6046) INFO 12-03 23:59:33 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.00, Accepted throughput: 0.00 tokens/s, Drafted throughput: 0.08 tokens/s, Accepted: 0 tokens, Drafted: 3 tokens, Per-position acceptance rate: 0.000, 0.000, 0.000, Avg Draft acceptance rate: 0.0%
+INFO:     127.0.0.1:48416 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48424 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49880 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49890 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48226 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48256 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48372 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48216 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49902 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48204 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:43 [loggers.py:335] Engine 000: Avg prompt throughput: 86.8 tokens/s, Avg generation throughput: 294.5 tokens/s, Running: 23 reqs, Waiting: 0 reqs, GPU KV cache usage: 48.6%, Prefix cache hit rate: 36.2%
+(APIServer pid=6046) INFO 12-03 23:59:43 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.05, Accepted throughput: 149.78 tokens/s, Drafted throughput: 428.66 tokens/s, Accepted: 1498 tokens, Drafted: 4287 tokens, Per-position acceptance rate: 0.501, 0.353, 0.194, Avg Draft acceptance rate: 34.9%
+INFO:     127.0.0.1:48178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48378 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48298 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48240 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49918 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54518 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48326 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48390 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48288 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48282 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48142 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49926 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48184 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48168 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48196 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36856 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48268 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54502 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53004 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53006 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48294 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48342 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48360 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36862 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=6046) INFO 12-03 23:59:52 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=6046) INFO 12-03 23:59:52 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=6046) INFO 12-03 23:59:52 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=6046) INFO 12-03 23:59:52 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=6046) INFO 12-03 23:59:52 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=6115) INFO 12-03 23:59:52 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=6046) WARNING 12-03 23:59:52 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(EngineCore pid=6115) INFO 12-03 23:59:52 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=6115) INFO 12-03 23:59:52 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6115) INFO 12-03 23:59:52 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=6115) INFO 12-03 23:59:52 [multiproc_executor.py:614] [shutdown] Executor: waiting for worker exit count=2
+(APIServer pid=6046) WARNING 12-03 23:59:52 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 6115
+(Worker_TP0 pid=6165) INFO 12-03 23:59:52 [multiproc_executor.py:978] Parent process exited, terminating worker queues
+(APIServer pid=6046) WARNING 12-03 23:59:52 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP0 pid 6165
+(APIServer pid=6046) WARNING 12-03 23:59:52 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP1 pid 6166
+(APIServer pid=6046) INFO 12-03 23:59:52 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=6046) INFO 12-03 23:59:52 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=6046) INFO 12-03 23:59:52 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=6046) INFO 12-03 23:59:52 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=6046) INFO 12-03 23:59:52 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=6046) INFO 12-03 23:59:52 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/loky-6166-o4ja9cfb', '/loky-6165-4it9t434'}
+  warnings.warn(
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 4 leaked shared_memory objects to clean up at shutdown: {'/psm_5b1c904c', '/psm_44e0d4df', '/psm_f945a019', '/psm_2d7a6a25'}
+  warnings.warn(

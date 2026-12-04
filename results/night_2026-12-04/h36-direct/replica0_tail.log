@@ -1,0 +1,400 @@
+INFO:     127.0.0.1:53660 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53690 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53700 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55962 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:34:51 [loggers.py:335] Engine 000: Avg prompt throughput: 800.3 tokens/s, Avg generation throughput: 1.0 tokens/s, Running: 4 reqs, Waiting: 60 reqs, GPU KV cache usage: 16.0%, Prefix cache hit rate: 67.7%
+(APIServer pid=15000) INFO 12-04 01:34:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.00, Accepted throughput: 0.40 tokens/s, Drafted throughput: 1.20 tokens/s, Accepted: 4 tokens, Drafted: 12 tokens, Per-position acceptance rate: 0.500, 0.250, 0.250, Avg Draft acceptance rate: 33.3%
+INFO:     127.0.0.1:55978 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55994 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55998 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53048 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1715.5 tokens/s, Avg generation throughput: 7.0 tokens/s, Running: 8 reqs, Waiting: 56 reqs, GPU KV cache usage: 37.5%, Prefix cache hit rate: 65.0%
+(APIServer pid=15000) INFO 12-04 01:35:01 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.97, Accepted throughput: 3.20 tokens/s, Drafted throughput: 9.90 tokens/s, Accepted: 32 tokens, Drafted: 99 tokens, Per-position acceptance rate: 0.576, 0.303, 0.091, Avg Draft acceptance rate: 32.3%
+INFO:     127.0.0.1:53050 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53054 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53076 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42128 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:11 [loggers.py:335] Engine 000: Avg prompt throughput: 1417.9 tokens/s, Avg generation throughput: 12.2 tokens/s, Running: 12 reqs, Waiting: 52 reqs, GPU KV cache usage: 56.4%, Prefix cache hit rate: 62.4%
+(APIServer pid=15000) INFO 12-04 01:35:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.97, Accepted throughput: 5.80 tokens/s, Drafted throughput: 18.00 tokens/s, Accepted: 58 tokens, Drafted: 180 tokens, Per-position acceptance rate: 0.567, 0.267, 0.133, Avg Draft acceptance rate: 32.2%
+INFO:     127.0.0.1:42138 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42148 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42158 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42162 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34860 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:21 [loggers.py:335] Engine 000: Avg prompt throughput: 1349.1 tokens/s, Avg generation throughput: 17.1 tokens/s, Running: 17 reqs, Waiting: 47 reqs, GPU KV cache usage: 74.9%, Prefix cache hit rate: 59.6%
+(APIServer pid=15000) INFO 12-04 01:35:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.90, Accepted throughput: 7.90 tokens/s, Drafted throughput: 26.40 tokens/s, Accepted: 79 tokens, Drafted: 264 tokens, Per-position acceptance rate: 0.534, 0.273, 0.091, Avg Draft acceptance rate: 29.9%
+INFO:     127.0.0.1:34874 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34886 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34894 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44532 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:31 [loggers.py:335] Engine 000: Avg prompt throughput: 1309.7 tokens/s, Avg generation throughput: 20.7 tokens/s, Running: 17 reqs, Waiting: 43 reqs, GPU KV cache usage: 74.5%, Prefix cache hit rate: 57.5%
+(APIServer pid=15000) INFO 12-04 01:35:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.06, Accepted throughput: 10.60 tokens/s, Drafted throughput: 30.00 tokens/s, Accepted: 106 tokens, Drafted: 300 tokens, Per-position acceptance rate: 0.610, 0.310, 0.140, Avg Draft acceptance rate: 35.3%
+INFO:     127.0.0.1:44538 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44550 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44562 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34784 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:41 [loggers.py:335] Engine 000: Avg prompt throughput: 1395.7 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 20 reqs, Waiting: 39 reqs, GPU KV cache usage: 88.4%, Prefix cache hit rate: 55.6%
+(APIServer pid=15000) INFO 12-04 01:35:41 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.92, Accepted throughput: 10.30 tokens/s, Drafted throughput: 33.60 tokens/s, Accepted: 103 tokens, Drafted: 336 tokens, Per-position acceptance rate: 0.562, 0.250, 0.107, Avg Draft acceptance rate: 30.7%
+INFO:     127.0.0.1:34796 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34802 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34814 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34824 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:35:51 [loggers.py:335] Engine 000: Avg prompt throughput: 1370.4 tokens/s, Avg generation throughput: 22.2 tokens/s, Running: 19 reqs, Waiting: 33 reqs, GPU KV cache usage: 78.8%, Prefix cache hit rate: 54.5%
+(APIServer pid=15000) INFO 12-04 01:35:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.89, Accepted throughput: 10.40 tokens/s, Drafted throughput: 35.10 tokens/s, Accepted: 104 tokens, Drafted: 351 tokens, Per-position acceptance rate: 0.530, 0.291, 0.068, Avg Draft acceptance rate: 29.6%
+INFO:     127.0.0.1:56632 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56648 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56660 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56670 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42240 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1376.0 tokens/s, Avg generation throughput: 26.0 tokens/s, Running: 20 reqs, Waiting: 29 reqs, GPU KV cache usage: 83.2%, Prefix cache hit rate: 52.7%
+(APIServer pid=15000) INFO 12-04 01:36:01 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.07, Accepted throughput: 13.20 tokens/s, Drafted throughput: 36.90 tokens/s, Accepted: 132 tokens, Drafted: 369 tokens, Per-position acceptance rate: 0.626, 0.333, 0.114, Avg Draft acceptance rate: 35.8%
+INFO:     127.0.0.1:42254 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42258 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42264 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42266 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36772 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:11 [loggers.py:335] Engine 000: Avg prompt throughput: 1512.8 tokens/s, Avg generation throughput: 27.0 tokens/s, Running: 18 reqs, Waiting: 26 reqs, GPU KV cache usage: 78.2%, Prefix cache hit rate: 51.4%
+(APIServer pid=15000) INFO 12-04 01:36:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.07, Accepted throughput: 13.90 tokens/s, Drafted throughput: 39.00 tokens/s, Accepted: 139 tokens, Drafted: 390 tokens, Per-position acceptance rate: 0.592, 0.362, 0.115, Avg Draft acceptance rate: 35.6%
+INFO:     127.0.0.1:36786 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36794 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36812 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38866 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:21 [loggers.py:335] Engine 000: Avg prompt throughput: 1079.3 tokens/s, Avg generation throughput: 20.2 tokens/s, Running: 18 reqs, Waiting: 22 reqs, GPU KV cache usage: 81.2%, Prefix cache hit rate: 49.7%
+(APIServer pid=15000) INFO 12-04 01:36:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.01, Accepted throughput: 10.20 tokens/s, Drafted throughput: 30.30 tokens/s, Accepted: 102 tokens, Drafted: 303 tokens, Per-position acceptance rate: 0.604, 0.327, 0.079, Avg Draft acceptance rate: 33.7%
+INFO:     127.0.0.1:38876 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38888 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38890 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38898 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51154 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:31 [loggers.py:335] Engine 000: Avg prompt throughput: 1404.1 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 20 reqs, Waiting: 18 reqs, GPU KV cache usage: 90.7%, Prefix cache hit rate: 48.3%
+(APIServer pid=15000) INFO 12-04 01:36:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.91, Accepted throughput: 10.70 tokens/s, Drafted throughput: 35.40 tokens/s, Accepted: 107 tokens, Drafted: 354 tokens, Per-position acceptance rate: 0.500, 0.288, 0.119, Avg Draft acceptance rate: 30.2%
+INFO:     127.0.0.1:51170 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51174 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51186 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34036 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:41 [loggers.py:335] Engine 000: Avg prompt throughput: 1431.4 tokens/s, Avg generation throughput: 22.0 tokens/s, Running: 19 reqs, Waiting: 15 reqs, GPU KV cache usage: 91.7%, Prefix cache hit rate: 47.2%
+(APIServer pid=15000) INFO 12-04 01:36:41 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.85, Accepted throughput: 10.00 tokens/s, Drafted throughput: 35.10 tokens/s, Accepted: 100 tokens, Drafted: 351 tokens, Per-position acceptance rate: 0.564, 0.239, 0.051, Avg Draft acceptance rate: 28.5%
+INFO:     127.0.0.1:34044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34060 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34062 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34070 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55634 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:36:51 [loggers.py:335] Engine 000: Avg prompt throughput: 1541.8 tokens/s, Avg generation throughput: 23.9 tokens/s, Running: 18 reqs, Waiting: 10 reqs, GPU KV cache usage: 86.1%, Prefix cache hit rate: 46.2%
+(APIServer pid=15000) INFO 12-04 01:36:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.08, Accepted throughput: 12.70 tokens/s, Drafted throughput: 35.40 tokens/s, Accepted: 127 tokens, Drafted: 354 tokens, Per-position acceptance rate: 0.585, 0.339, 0.153, Avg Draft acceptance rate: 35.9%
+INFO:     127.0.0.1:55638 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55642 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55650 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37880 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1400.3 tokens/s, Avg generation throughput: 23.5 tokens/s, Running: 18 reqs, Waiting: 4 reqs, GPU KV cache usage: 75.9%, Prefix cache hit rate: 45.6%
+(APIServer pid=15000) INFO 12-04 01:37:01 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.94, Accepted throughput: 11.30 tokens/s, Drafted throughput: 36.00 tokens/s, Accepted: 113 tokens, Drafted: 360 tokens, Per-position acceptance rate: 0.492, 0.325, 0.125, Avg Draft acceptance rate: 31.4%
+INFO:     127.0.0.1:37894 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37918 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41788 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:11 [loggers.py:335] Engine 000: Avg prompt throughput: 1123.8 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 19 reqs, Waiting: 1 reqs, GPU KV cache usage: 82.7%, Prefix cache hit rate: 44.7%
+(APIServer pid=15000) INFO 12-04 01:37:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 1.94, Accepted throughput: 9.80 tokens/s, Drafted throughput: 31.20 tokens/s, Accepted: 98 tokens, Drafted: 312 tokens, Per-position acceptance rate: 0.587, 0.260, 0.096, Avg Draft acceptance rate: 31.4%
+INFO:     127.0.0.1:41804 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41810 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41818 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41834 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57344 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:21 [loggers.py:335] Engine 000: Avg prompt throughput: 691.8 tokens/s, Avg generation throughput: 62.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 44.4%
+(APIServer pid=15000) INFO 12-04 01:37:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.06, Accepted throughput: 33.20 tokens/s, Drafted throughput: 93.59 tokens/s, Accepted: 332 tokens, Drafted: 936 tokens, Per-position acceptance rate: 0.596, 0.330, 0.138, Avg Draft acceptance rate: 35.5%
+INFO:     127.0.0.1:57350 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57420 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57446 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57466 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57844 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:31 [loggers.py:335] Engine 000: Avg prompt throughput: 310.1 tokens/s, Avg generation throughput: 128.4 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.2%, Prefix cache hit rate: 44.4%
+(APIServer pid=15000) INFO 12-04 01:37:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.68, Accepted throughput: 79.98 tokens/s, Drafted throughput: 143.07 tokens/s, Accepted: 800 tokens, Drafted: 1431 tokens, Per-position acceptance rate: 0.763, 0.560, 0.354, Avg Draft acceptance rate: 55.9%
+INFO:     127.0.0.1:57862 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57868 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57908 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57950 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57978 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34292 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:41 [loggers.py:335] Engine 000: Avg prompt throughput: 278.0 tokens/s, Avg generation throughput: 360.9 tokens/s, Running: 19 reqs, Waiting: 0 reqs, GPU KV cache usage: 11.8%, Prefix cache hit rate: 44.7%
+(APIServer pid=15000) INFO 12-04 01:37:41 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.59, Accepted throughput: 220.80 tokens/s, Drafted throughput: 417.89 tokens/s, Accepted: 2208 tokens, Drafted: 4179 tokens, Per-position acceptance rate: 0.723, 0.528, 0.335, Avg Draft acceptance rate: 52.8%
+INFO:     127.0.0.1:34314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34328 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34358 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34444 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44176 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:37:51 [loggers.py:335] Engine 000: Avg prompt throughput: 631.0 tokens/s, Avg generation throughput: 281.8 tokens/s, Running: 29 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.2%, Prefix cache hit rate: 44.7%
+(APIServer pid=15000) INFO 12-04 01:37:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.58, Accepted throughput: 171.58 tokens/s, Drafted throughput: 326.37 tokens/s, Accepted: 1716 tokens, Drafted: 3264 tokens, Per-position acceptance rate: 0.730, 0.512, 0.335, Avg Draft acceptance rate: 52.6%
+INFO:     127.0.0.1:44204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44218 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44232 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44266 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44290 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47358 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:01 [loggers.py:335] Engine 000: Avg prompt throughput: 446.8 tokens/s, Avg generation throughput: 366.7 tokens/s, Running: 40 reqs, Waiting: 0 reqs, GPU KV cache usage: 22.9%, Prefix cache hit rate: 44.7%
+(APIServer pid=15000) INFO 12-04 01:38:01 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.64, Accepted throughput: 227.39 tokens/s, Drafted throughput: 415.79 tokens/s, Accepted: 2274 tokens, Drafted: 4158 tokens, Per-position acceptance rate: 0.739, 0.545, 0.357, Avg Draft acceptance rate: 54.7%
+INFO:     127.0.0.1:34288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47454 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47502 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56642 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56654 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:11 [loggers.py:335] Engine 000: Avg prompt throughput: 550.2 tokens/s, Avg generation throughput: 396.9 tokens/s, Running: 50 reqs, Waiting: 1 reqs, GPU KV cache usage: 28.9%, Prefix cache hit rate: 44.7%
+(APIServer pid=15000) INFO 12-04 01:38:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.68, Accepted throughput: 248.29 tokens/s, Drafted throughput: 443.08 tokens/s, Accepted: 2483 tokens, Drafted: 4431 tokens, Per-position acceptance rate: 0.741, 0.544, 0.395, Avg Draft acceptance rate: 56.0%
+INFO:     127.0.0.1:56662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56670 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56712 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56744 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56776 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57842 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57250 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:21 [loggers.py:335] Engine 000: Avg prompt throughput: 507.6 tokens/s, Avg generation throughput: 376.3 tokens/s, Running: 61 reqs, Waiting: 0 reqs, GPU KV cache usage: 34.8%, Prefix cache hit rate: 44.9%
+(APIServer pid=15000) INFO 12-04 01:38:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.61, Accepted throughput: 231.60 tokens/s, Drafted throughput: 431.41 tokens/s, Accepted: 2316 tokens, Drafted: 4314 tokens, Per-position acceptance rate: 0.725, 0.529, 0.357, Avg Draft acceptance rate: 53.7%
+INFO:     127.0.0.1:57280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57306 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57320 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57320 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51312 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:31 [loggers.py:335] Engine 000: Avg prompt throughput: 340.7 tokens/s, Avg generation throughput: 501.9 tokens/s, Running: 62 reqs, Waiting: 0 reqs, GPU KV cache usage: 37.7%, Prefix cache hit rate: 45.0%
+(APIServer pid=15000) INFO 12-04 01:38:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.74, Accepted throughput: 318.73 tokens/s, Drafted throughput: 549.94 tokens/s, Accepted: 3194 tokens, Drafted: 5511 tokens, Per-position acceptance rate: 0.750, 0.566, 0.423, Avg Draft acceptance rate: 58.0%
+INFO:     127.0.0.1:34338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51314 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51324 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51342 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51368 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47880 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:41 [loggers.py:335] Engine 000: Avg prompt throughput: 311.6 tokens/s, Avg generation throughput: 477.3 tokens/s, Running: 61 reqs, Waiting: 0 reqs, GPU KV cache usage: 34.9%, Prefix cache hit rate: 45.2%
+(APIServer pid=15000) INFO 12-04 01:38:41 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.76, Accepted throughput: 305.05 tokens/s, Drafted throughput: 521.02 tokens/s, Accepted: 3051 tokens, Drafted: 5211 tokens, Per-position acceptance rate: 0.771, 0.577, 0.408, Avg Draft acceptance rate: 58.5%
+INFO:     127.0.0.1:34390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47890 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47920 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40030 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:38:51 [loggers.py:335] Engine 000: Avg prompt throughput: 328.1 tokens/s, Avg generation throughput: 504.9 tokens/s, Running: 55 reqs, Waiting: 0 reqs, GPU KV cache usage: 35.9%, Prefix cache hit rate: 45.1%
+(APIServer pid=15000) INFO 12-04 01:38:51 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.69, Accepted throughput: 318.34 tokens/s, Drafted throughput: 564.13 tokens/s, Accepted: 3186 tokens, Drafted: 5646 tokens, Per-position acceptance rate: 0.740, 0.569, 0.384, Avg Draft acceptance rate: 56.4%
+INFO:     127.0.0.1:40044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56654 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56760 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40044 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43054 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:39:01 [loggers.py:335] Engine 000: Avg prompt throughput: 259.5 tokens/s, Avg generation throughput: 485.3 tokens/s, Running: 46 reqs, Waiting: 0 reqs, GPU KV cache usage: 31.8%, Prefix cache hit rate: 45.1%
+(APIServer pid=15000) INFO 12-04 01:39:01 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.68, Accepted throughput: 305.09 tokens/s, Drafted throughput: 545.45 tokens/s, Accepted: 3054 tokens, Drafted: 5460 tokens, Per-position acceptance rate: 0.733, 0.557, 0.388, Avg Draft acceptance rate: 55.9%
+INFO:     127.0.0.1:43054 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43058 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43058 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43062 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55594 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:39:11 [loggers.py:335] Engine 000: Avg prompt throughput: 97.6 tokens/s, Avg generation throughput: 536.3 tokens/s, Running: 24 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.9%, Prefix cache hit rate: 45.1%
+(APIServer pid=15000) INFO 12-04 01:39:11 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.85, Accepted throughput: 349.45 tokens/s, Drafted throughput: 568.12 tokens/s, Accepted: 3495 tokens, Drafted: 5682 tokens, Per-position acceptance rate: 0.778, 0.606, 0.461, Avg Draft acceptance rate: 61.5%
+INFO:     127.0.0.1:55602 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55608 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55622 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55632 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55632 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:39:21 [loggers.py:335] Engine 000: Avg prompt throughput: 219.6 tokens/s, Avg generation throughput: 391.9 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 45.1%
+(APIServer pid=15000) INFO 12-04 01:39:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.52, Accepted throughput: 237.38 tokens/s, Drafted throughput: 467.37 tokens/s, Accepted: 2374 tokens, Drafted: 4674 tokens, Per-position acceptance rate: 0.720, 0.485, 0.320, Avg Draft acceptance rate: 50.8%
+INFO:     127.0.0.1:46458 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46472 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46476 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46490 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51482 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=15000) INFO 12-04 01:39:31 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 120.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 45.1%
+(APIServer pid=15000) INFO 12-04 01:39:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.31, Accepted throughput: 68.70 tokens/s, Drafted throughput: 157.80 tokens/s, Accepted: 687 tokens, Drafted: 1578 tokens, Per-position acceptance rate: 0.648, 0.432, 0.226, Avg Draft acceptance rate: 43.5%
+INFO:     127.0.0.1:51496 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51500 - "GET /router/stats HTTP/1.1" 404 Not Found
+(APIServer pid=15000) INFO 12-04 01:39:33 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=15000) INFO 12-04 01:39:33 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=15000) INFO 12-04 01:39:33 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=15000) INFO 12-04 01:39:33 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=15000) INFO 12-04 01:39:33 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=15000) WARNING 12-04 01:39:33 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=15000) WARNING 12-04 01:39:33 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 15068
+(EngineCore pid=15068) INFO 12-04 01:39:33 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=15068) INFO 12-04 01:39:33 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=15068) INFO 12-04 01:39:33 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=15068) INFO 12-04 01:39:33 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=15068) INFO 12-04 01:39:33 [multiproc_executor.py:614] [shutdown] Executor: waiting for worker exit count=2
+(APIServer pid=15000) WARNING 12-04 01:39:33 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP0 pid 15115
+(APIServer pid=15000) WARNING 12-04 01:39:33 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP1 pid 15116
+(APIServer pid=15000) INFO 12-04 01:39:33 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=15000) INFO 12-04 01:39:33 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=15000) INFO 12-04 01:39:33 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=15000) INFO 12-04 01:39:33 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=15000) INFO 12-04 01:39:33 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=15000) INFO 12-04 01:39:33 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/loky-15116-qrktm7dp', '/loky-15115-cqvkx6q6'}
+  warnings.warn(
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 4 leaked shared_memory objects to clean up at shutdown: {'/psm_082a7ca2', '/psm_81be9f82', '/psm_959b6566', '/psm_341c752a'}
+  warnings.warn(

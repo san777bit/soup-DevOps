@@ -1,0 +1,20 @@
+{
+ "S1": {
+  "avg_util": {
+   "0": 94.0,
+   "1": 94.3
+  },
+  "samples": 478,
+  "required": 50.0,
+  "pass": true
+ },
+ "S4": {
+  "avg_util": {
+   "0": 90.9,
+   "1": 90.6
+  },
+  "samples": 240,
+  "required": 50.0,
+  "pass": true
+ }
+}

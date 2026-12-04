@@ -1,0 +1,10 @@
+[03:33:03] cold: vllm ModuleNotFoundError: No module named 'vllm', caches removed
+[03:37:44] cold: ready after 281 s; installing vllm from /kaggle/input/datasets/bidauletsanzhar/soup-vllm-wheels/wheels ready: http://localhost:8000 (logs in /kaggle/working/runs/cold/serve_logs) 
+[03:43:01] cold: hidden quality 75.8 {'gsm8k': 0.95, 'cruxeval': 0.6533333333333333, 'triviaqa': 0.6066666666666667}
+[03:44:54] q-nosdpa: ready after 110 s; ready: http://localhost:8000 (logs in /kaggle/working/runs/q-nosdpa/serve_logs) 
+[03:49:45] q-nosdpa: hidden quality 75.8 {'gsm8k': 0.95, 'cruxeval': 0.6566666666666666, 'triviaqa': 0.6033333333333334}
+[03:54:35] q-base: ready
+[04:01:27] q-base: hidden quality 76.0 {'gsm8k': 0.95, 'cruxeval': 0.6633333333333333, 'triviaqa': 0.6033333333333334}
+[04:05:56] q-fp16: ready after 267 s; ready: http://localhost:8000 (logs in /kaggle/working/runs/q-fp16/serve_logs) 
+[04:11:03] q-fp16: hidden quality 76.0 {'gsm8k': 0.95, 'cruxeval': 0.6633333333333333, 'triviaqa': 0.6033333333333334}
+[04:11:05] NIGHT G DONE

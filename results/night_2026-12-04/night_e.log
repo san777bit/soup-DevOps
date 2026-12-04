@@ -1,0 +1,5 @@
+[01:51:00] h37-v2d: S1 91.50, S2 0, S3 0, S4 85.50; quality:  SCORE: +30.9 (pass threshold +20) 
+[01:58:28] h38-spec4: S1 0, S2 0, S3 10.00, S4 0; quality:  SCORE: +35.4 (pass threshold +20) 
+[01:58:29] final: final-sdpa (ROUTER_LONG_ORDER=sjf SOUP_PREFILL_SDPA=1)
+[02:16:47] final-sdpa: S1 90.25, S2 6.40, S3 10.00, S4 81.50; quality: 74.7 SCORE: +106.2 (pass threshold +20) 
+[02:16:47] NIGHT E DONE

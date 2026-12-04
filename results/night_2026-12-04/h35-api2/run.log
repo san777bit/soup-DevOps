@@ -1,0 +1,13 @@
+[01:19:29] h35-api2: launch (GPUS_PER_REPLICA=2 MODEL_REPO=Qwen/Qwen3-8B MODEL_REV=b968826d9c46dd6066d109eabc6255188de91218 MODEL_DIR=/tmp/models/Qwen3-8B DRAFT_REPO=RedHatAI/Qwen3-8B-speculator.eagle3 DRAFT_REV=08610ffa01dd9f16731fe8f627b85905b6aa51c4 DRAFT_DIR=/tmp/models/eagle3 SPEC_CONFIG={"method":"eagle3","model":"{DRAFT_DIR}","num_speculative_tokens":3} ROUTER_LONG_CHARS=8000 ROUTER_LONG_CONCURRENCY=2 MODEL_REPO=JunHowie/Qwen3-8B-GPTQ-Int8 MODEL_REV=e131f54dea2ba1f99bbee218f75548ed00646cb9 MODEL_DIR=/tmp/models/Qwen3-8B-GPTQ-Int8 ROUTER_LONG_ORDER=sjf SOUP_PREFILL_SDPA=1 VLLM_EXTRA_ARGS=--api-server-count 2)
+[01:21:25] h35-api2: +116s] ready
+         requests   good  good/min  errors   TTFT p50/p95, s   TPOT p50/p95, ms  E2E p50, s
+    S1        390    358     89.50       0     0.83/1.79            79/106             20.0
+    S4        170    166     83.00       0     0.89/1.47            96/144             26.4
+    S1: 89.50 good/min vs 54.50 for the baseline -> x1.64
+    S4: 83.00 good/min vs 55.00 for the baseline -> x1.51
+    errors E = 0.0%; quality: not checked
+    ! missing scenarios S2,S3: the score is computed without them and is not comparable
+    SCORE: +29.2 (pass threshold +20)
+    S1: GPU0 94%, GPU1 94%  ok
+    S4: GPU0 93%, GPU1 93%  ok
+[01:28:18] RUN DONE h35-api2

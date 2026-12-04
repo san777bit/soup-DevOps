@@ -1,0 +1,33 @@
+[launch +3s] starting replica 0 on GPU 0,1, port 8001
+[launch +3s] starting router on :8000 -> http://127.0.0.1:8001
+[launch +203s] a replica exited during startup, last logs:
+(APIServer pid=7610) WARNING 12-04 00:09:50 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 7678
+(EngineCore pid=7678) INFO 12-04 00:09:50 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=7678) INFO 12-04 00:09:50 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=7678) INFO 12-04 00:09:50 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=7678) INFO 12-04 00:09:50 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=7678) INFO 12-04 00:09:50 [multiproc_executor.py:614] [shutdown] Executor: waiting for worker exit count=2
+(Worker_TP0 pid=7735) INFO 12-04 00:09:50 [multiproc_executor.py:978] Parent process exited, terminating worker queues
+(APIServer pid=7610) WARNING 12-04 00:09:50 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP0 pid 7735
+(APIServer pid=7610) WARNING 12-04 00:09:50 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP1 pid 7736
+(APIServer pid=7610) INFO 12-04 00:09:50 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=7610) INFO 12-04 00:09:50 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=7610) INFO 12-04 00:09:50 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957] AsyncLLM output_handler failed.
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957] Traceback (most recent call last):
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/async_llm.py", line 894, in output_handler
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957]     outputs = await engine_core.get_output_async()
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957]   File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/core_client.py", line 1310, in get_output_async
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957]     raise self._format_exception(outputs) from None
+(APIServer pid=7610) ERROR 12-04 00:09:50 [async_llm.py:957] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+(APIServer pid=7610) INFO 12-04 00:09:50 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=7610) INFO 12-04 00:09:50 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=7610) INFO 12-04 00:09:50 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/loky-7735-j4ufccuk', '/loky-7736-psj4eb64'}
+  warnings.warn(
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 4 leaked shared_memory objects to clean up at shutdown: {'/psm_18894fb5', '/psm_8640ccd0', '/psm_fd816573', '/psm_da279a1c'}
+  warnings.warn(

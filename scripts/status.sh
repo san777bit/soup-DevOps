@@ -2,7 +2,7 @@
 # Progress of the latest (or the given) run on the Kaggle session; called through kjupyter.py:
 #   .venv\Scripts\python scripts\kjupyter.py sh "bash /kaggle/working/soup/scripts/status.sh [TAG]"
 R=/kaggle/working/runs
-D=$R/${1:-$(ls -t "$R" 2>/dev/null | grep -v summary | head -1)}
+D=$R/${1:-$(cd "$R" 2>/dev/null && ls -td */ | head -1)}; D=${D%/}
 echo "== $(date +%H:%M:%S)  run: $(basename "$D")"
 cut -c1-200 "$D/run.log" 2>/dev/null
 if [ -f "$D/loadgen.log" ] && ! grep -q "RUN DONE" "$D/run.log" 2>/dev/null; then

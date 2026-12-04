@@ -1,0 +1,16 @@
+23:13 a-ref SCORE: +32.3 (pass threshold +20) | quality: not checked
+23:22 h29-norouter SCORE: +25.9 (pass threshold +20) | quality: not checked
+23:44 h30-exllama SCORE: +55.8 (pass threshold +20) | quality: not checked
+23:52 h31-api2 SCORE: +26.1 (pass threshold +20) | quality: not checked
+00:31 h33-sdpa SCORE: +106.9 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
+00:45 b-ref SCORE: +33.1 (pass threshold +20) | quality: not checked
+01:05 h34-vsdpa SCORE: +47.9 (pass threshold +20) | quality: not checked
+01:19 h34-pw SCORE: +60.8 (pass threshold +20) | quality: not checked
+01:28 h35-api2 SCORE: +29.2 (pass threshold +20) | quality: not checked
+01:39 h36-direct SCORE: +52.9 (pass threshold +20) | quality: not checked
+01:50 h37-v2d SCORE: +30.9 (pass threshold +20) | quality: not checked
+01:58 h38-spec4 SCORE: +35.4 (pass threshold +20) | quality: not checked
+02:16 final-sdpa SCORE: +106.2 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
+02:26 r2-h33 SCORE: +29.4 (pass threshold +20) | quality: not checked
+02:35 r2-h37 SCORE: +30.6 (pass threshold +20) | quality: not checked
+02:53 final-sdpa-v2d SCORE: +108.3 (pass threshold +20) | quality: 74.7% vs 75.3% for the baseline -> passes
