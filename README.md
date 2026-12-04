@@ -8,7 +8,7 @@ bash server/launch.sh                          # Qwen3-8B, served as qwen3-8b on
 PRESET=qwen3-30b-a3b bash server/launch.sh     # bonus model, served as qwen3-30b-a3b
 ```
 
-Public notebook: [bidauletsanzhar/soup-qwen3-8b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-8b-inference-2xt4) (`notebooks/solution.ipynb`); bonus model: [bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4) (`notebooks/solution_30b.ipynb`, weights from HF). Both clone the tag `v1-final` (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
+Public notebook: [bidauletsanzhar/soup-qwen3-8b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-8b-inference-2xt4) (`notebooks/solution.ipynb`); bonus model: [bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4](https://www.kaggle.com/code/bidauletsanzhar/soup-qwen3-30b-a3b-inference-2xt4) (`notebooks/solution_30b.ipynb`, weights from HF). The 8B notebook clones the tag `v2-sdpa` (submitted version), the bonus one `v1-final` (GPU T4 x2; inputs: the contest kit, the vLLM wheels dataset and the two public
 weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 - **Weights:** own W8A16 GPTQ of Qwen3-8B (int8 weights, fp16 activations, Marlin kernel), from the attached public
@@ -26,6 +26,7 @@ weight datasets below). Defaults of `server/launch.sh` (`PRESET=qwen3-8b`):
 
 | run (full, kit loadgen + quality, one Kaggle session) | S1 | S2 | S3 | S4 | quality | errors | SCORE |
 |---|---|---|---|---|---|---|---|
+| **Qwen3-8B, public notebook on tag `v2-sdpa` (submitted), clean batch session (ready at 552 s)** | 91.5 (×1.68) | 6.4 (×1.94) | 10.0 (×4.55) | 86.5 (×1.57) | 75.7 % (baseline 75.3 %) | 0 | **+109.7** |
 | Qwen3-8B, public notebook on tag `v1-final`, clean batch session (ready at 671 s) | 83.75 (×1.54) | 4.2 (×1.27) | 9.8 (×4.45) | 82.0 (×1.49) | 75.67 % | 0 | **+80.3** |
 | Qwen3-30B-A3B, public bonus notebook on `v1-final`, clean batch session (ready at 704 s) | 90.5 (×1.23) | 4.3 (×1.59) | 14.0 (×1.27) | 97.5 (×1.18) | 78.33 % | 0 | **+30.9** |
 | Qwen3-8B, public notebook, clean batch session (ready at 632 s) | 91.75 (×1.68) | 4.5 (×1.36) | 10.0 (×4.55) | 89.5 (×1.63) | 75.0 % (baseline 75.33 %) | 0 | **+93.5** |

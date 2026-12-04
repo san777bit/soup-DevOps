@@ -414,3 +414,17 @@ weights, inside noise; fp16 would cost speed (2× weight reads) for no measurabl
 Cold start: 281 s from `bash server/launch.sh` (wheel install 20 s here because the dependencies were already
 installed, patch < 1 s, engine with empty torch.compile / Triton caches 261 s). The clean notebook earlier measured
 clone 12 s + pip 299–313 s + engine 321–342 s = 632–671 s; the SDPA patch adds no compile work, so ≈ 11 min of 15.
+
+### Public notebook on `v2-sdpa`, clean batch session (2026-12-04) — **SCORE +109.7**
+
+Weights copied from the attached datasets in parallel with the package install (W8A16 8.90 GiB in 43 s), install +
+patch 240 s, engine ready at 552 s (`time` of the launch cell 9 min 12 s). Own W8A16 weights + SDPA prefill + 2D verify.
+
+| | good/min | ×baseline | TTFT p50/p95, s | TPOT p50/p95, ms | GPU0 / GPU1 |
+|---|---|---|---|---|---|
+| S1 | 91.5 | ×1.68 | 0.80 / 1.71 | 78 / 105 | 94 / 94 % |
+| S2 | 6.4 | ×1.94 | 84.5 / 163.1 | 60 / 88 | 92 / 92 % |
+| S3 | 10.0 | ×4.55 | 0.24 / 0.32 | 11 / 14 | 99 / 99 % |
+| S4 | 86.5 | ×1.57 | 0.84 / 1.41 | 91 / 135 | 93 / 94 % |
+
+Errors 0 %, quality 75.7 % vs 75.3 % baseline (passes), SCORE +109.7.
